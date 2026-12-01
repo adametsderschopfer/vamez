@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight, Github, Instagram, Linkedin, Youtube } from 'lucide-vue-next'
+import { ArrowUpRight, AtSign, Github, Instagram, Linkedin, Youtube } from 'lucide-vue-next'
 
 const { t } = useI18n()
 const socials = [
@@ -26,6 +26,12 @@ const socials = [
     handle: '@v_adamets',
     href: 'https://www.instagram.com/v_adamets/',
     icon: Instagram
+  },
+  {
+    name: 'Threads',
+    handle: '@v_adamets',
+    href: 'https://www.threads.com/@v_adamets?igshid=NTc4MTIwNjQ2YQ==',
+    icon: AtSign
   }
 ] as const
 </script>

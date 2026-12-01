@@ -118,26 +118,63 @@ const circleCurves: Curve[] = handCurves.map((_, index) => {
   ]
 })
 
-function deformedPoint(circle: Point, hand: Point, progress: number, time: number): string {
-  const amplitude = progress * 0.4
+// Walk the I-beam clockwise from the left of its stem, matching the other outlines.
+const beamOffsets: Point[] = [
+  [-1, 0],
+  [-1, -8],
+  [-4, -8],
+  [-4, -10],
+  [0, -10],
+  [4, -10],
+  [4, -8],
+  [1, -8],
+  [1, 0],
+  [1, 8],
+  [4, 8],
+  [4, 10],
+  [0, 10],
+  [-4, 10],
+  [-4, 8],
+  [-1, 8]
+]
+const beamScale = 1.5
+const beamPoints = beamOffsets.map<Point>(([x, y]) => [
+  inkCursorHotspot.x + x * beamScale,
+  inkCursorHotspot.y + y * beamScale
+])
+const beamCurves = beamPoints.map((point, index) =>
+  line(point, beamPoints[(index + 1) % beamPoints.length]!)
+)
+
+function deformedPoint(
+  circle: Point,
+  hand: Point,
+  handWeight: number,
+  time: number,
+  beam: Point = circle,
+  beamWeight = 0
+): string {
+  const amplitude = handWeight * 0.4
   const handX = inkCursorHotspot.x + (hand[0] - inkCursorHotspot.x) * handScale
   const handY = inkCursorHotspot.y + (hand[1] - inkCursorHotspot.y) * handScale
-  const x = circle[0] + (handX - circle[0]) * progress
-  const y = circle[1] + (handY - circle[1]) * progress
+  const x = circle[0] + (handX - circle[0]) * handWeight + (beam[0] - circle[0]) * beamWeight
+  const y = circle[1] + (handY - circle[1]) * handWeight + (beam[1] - circle[1]) * beamWeight
   const waveX = Math.sin(time * 0.003 + y * 0.12) * amplitude
   const waveY = Math.cos(time * 0.0025 + x * 0.1) * amplitude
   return `${(x + waveX).toFixed(2)},${(y + waveY).toFixed(2)}`
 }
 
-export function getInkCursorPath(progress: number, time: number): string {
-  const point = (circle: Point, hand: Point) => deformedPoint(circle, hand, progress, time)
+export function getInkCursorPath(handWeight: number, beamWeight: number, time: number): string {
+  const point = (circle: Point, hand: Point, beam: Point) =>
+    deformedPoint(circle, hand, handWeight, time, beam, beamWeight)
 
   const curves = handCurves.map((hand, index) => {
     const circle = circleCurves[index]!
-    return `C${point(circle[0], hand[0])} ${point(circle[1], hand[1])} ${point(circle[2], hand[2])}`
+    const beam = beamCurves[index]!
+    return `C${point(circle[0], hand[0], beam[0])} ${point(circle[1], hand[1], beam[1])} ${point(circle[2], hand[2], beam[2])}`
   })
 
-  return `M${point(circleStart, handStart)}${curves.join('')}Z`
+  return `M${point(circleStart, handStart, beamPoints[0]!)}${curves.join('')}Z`
 }
 
 export function getInkCursorCreases(progress: number, time: number): string {

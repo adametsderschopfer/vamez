@@ -28,11 +28,9 @@ const companies = computed(() => [
 
 <template>
   <section class="company-marquee" aria-labelledby="company-marquee-title">
-    <div class="company-marquee__header">
-      <h3 id="company-marquee-title" class="company-marquee__title">
-        {{ t('home.companyMarquee.title') }}
-      </h3>
-    </div>
+    <h2 id="company-marquee-title" class="company-marquee__title">
+      {{ t('home.companyMarquee.title') }}
+    </h2>
     <div
       class="company-marquee__viewport"
       @pointerenter="setHover($event, true)"
@@ -77,28 +75,43 @@ const companies = computed(() => [
 <style scoped>
 .company-marquee {
   --marquee-width: 100cqw;
-  --marquee-logo-height: clamp(2.5rem, 4vw, 3.75rem);
-  --marquee-logo-max-width: min(18rem, 75cqw);
-  --marquee-item-padding: clamp(1rem, 2vw, 1.75rem);
+  --marquee-logo-height: clamp(1.875rem, 3vw, 2.625rem);
+  --marquee-logo-max-width: min(13rem, 65cqw);
+  --marquee-item-padding: clamp(0.875rem, 2vw, 1.75rem);
   --marquee-cycle: 42s;
 
-  padding-block: clamp(1rem, 2vw, 1.5rem) 0.5rem;
-  border-top: 1px solid var(--cases-divider);
-}
-
-.company-marquee__header {
-  padding-inline: var(--cases-padding);
-  margin-bottom: 0.5rem;
+  display: grid;
+  grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+  gap: var(--grid-gap);
+  align-items: center;
+  padding-block: var(--grid-gap);
+  margin-bottom: var(--section-space);
+  border-block: 1px solid var(--line);
 }
 
 .company-marquee__title {
   margin: 0;
-  font-size: clamp(1.15rem, 1.55vw, 1.5rem);
-  font-weight: 600;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-label);
+  line-height: 1.4;
+  color: var(--ink-muted);
+  text-wrap: balance;
 }
 
 .company-marquee__viewport {
+  container-type: inline-size;
   overflow: clip;
+}
+
+@media (max-width: 42rem) {
+  .company-marquee {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .company-marquee__title {
+    font-size: var(--font-size-label);
+  }
 }
 
 .company-marquee__track {

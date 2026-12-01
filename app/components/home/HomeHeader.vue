@@ -2,6 +2,7 @@
 import SiteControls from './SiteControls.vue'
 
 const { t } = useI18n()
+const localePath = useLocalePath()
 const { scrollToSection } = useSectionScroll()
 </script>
 
@@ -17,16 +18,20 @@ const { scrollToSection } = useSectionScroll()
     </a>
     <nav class="home-header__nav" :aria-label="t('home.navigation')">
       <a
-        class="home-header__link"
+        class="home-header__link home-header__link--section"
         href="#personal-projects"
         @click="scrollToSection('personal-projects', $event)"
       >
         {{ t('home.personalProjects.navigation') }}
       </a>
-      <a class="home-header__link" href="#cases" @click="scrollToSection('cases', $event)">
+      <NuxtLink class="home-header__link" :to="localePath('/projects')">
         {{ t('home.cases.navigation') }}
-      </a>
-      <a class="home-header__link" href="#contacts" @click="scrollToSection('contacts', $event)">
+      </NuxtLink>
+      <a
+        class="home-header__link home-header__link--section"
+        href="#contacts"
+        @click="scrollToSection('contacts', $event)"
+      >
         {{ t('home.contacts.title') }}
       </a>
     </nav>
@@ -111,12 +116,12 @@ const { scrollToSection } = useSectionScroll()
 }
 
 @media (max-width: 600px) {
-  .home-header__nav {
+  .home-header__link--section {
     display: none;
   }
 
-  .home-header :deep(.site-controls) {
-    margin-left: auto;
+  .home-header {
+    gap: 0.75rem;
   }
 }
 </style>

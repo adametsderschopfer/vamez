@@ -15,6 +15,7 @@ const projectScreenshot = image.extend({
 
 export default defineContentConfig({
   collections: {
+    privacy: defineCollection({ type: 'page', source: 'privacy/*.md' }),
     legal: defineCollection({
       type: 'data',
       source: 'legal/*.json',

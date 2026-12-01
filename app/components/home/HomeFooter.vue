@@ -2,6 +2,7 @@
 import { ArrowUp } from 'lucide-vue-next'
 
 const { t } = useI18n()
+const localePath = useLocalePath()
 const { scrollToSection } = useSectionScroll()
 const year = new Date().getFullYear()
 </script>
@@ -11,6 +12,9 @@ const year = new Date().getFullYear()
     <div class="home-footer__wordmark" aria-hidden="true">vamez.</div>
     <div class="home-footer__meta">
       <span class="home-footer__copyright">© {{ year }} · {{ t('footer.rightsReserved') }}</span>
+      <NuxtLink class="home-footer__privacy" :to="localePath('/privacy')">
+        {{ t('privacy.title') }}
+      </NuxtLink>
       <a class="home-footer__top" href="#top" @click="scrollToSection('top', $event)">
         {{ t('home.footer.backToTop') }}
         <ArrowUp class="home-footer__top-arrow" :size="18" :stroke-width="1.7" aria-hidden="true" />
@@ -37,12 +41,14 @@ const year = new Date().getFullYear()
 
 .home-footer__meta {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   align-items: center;
   justify-content: space-between;
 }
 
 .home-footer__copyright,
+.home-footer__privacy,
 .home-footer__top {
   font-size: var(--font-size-label);
   font-weight: var(--font-weight-label);
@@ -85,9 +91,9 @@ const year = new Date().getFullYear()
   }
 
   .home-footer__copyright,
+  .home-footer__privacy,
   .home-footer__top {
     font-size: clamp(0.6875rem, 2.6vw, 0.875rem);
-    white-space: nowrap;
   }
 }
 </style>

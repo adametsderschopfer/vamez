@@ -15,7 +15,7 @@ defineProps<{ interactive?: boolean }>()
 
 <style scoped>
 .project-card-frame {
-  --preview-height: clamp(12rem, 20vw, 19rem);
+  --preview-height: var(--project-card-preview-height, clamp(12rem, 20vw, 19rem));
   --project-card-radius: 1.25rem;
 
   position: relative;
@@ -47,7 +47,7 @@ defineProps<{ interactive?: boolean }>()
 }
 
 .project-card-frame__body {
-  padding: 0.75rem 1.25rem 1.5rem;
+  padding: var(--project-card-body-padding, 0.75rem 1.25rem 1.5rem);
 }
 
 @media (hover: hover) {
@@ -59,7 +59,7 @@ defineProps<{ interactive?: boolean }>()
 
 @media (max-width: 600px) {
   .project-card-frame {
-    --preview-height: 15rem;
+    --preview-height: var(--project-card-preview-height, 15rem);
   }
 }
 </style>

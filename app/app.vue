@@ -25,11 +25,22 @@ onNuxtReady(() => {
   analyticsReady.value = !import.meta.dev
 })
 const localeLanguage = computed(() => (locale.value === 'ru' ? 'ru-RU' : 'en-US'))
-const isProjectsPage = computed(() => route.meta.seoPage === 'projects')
-const pageTitle = computed(() => t(isProjectsPage.value ? 'portfolio.seo.title' : 'seo.ogTitle'))
-const pageDescription = computed(() =>
-  t(isProjectsPage.value ? 'portfolio.seo.description' : 'seo.description')
-)
+const pageMeta = computed(() => {
+  switch (route.meta.seoPage) {
+    case 'privacy':
+      return { title: 'privacy.title', description: 'privacy.description', type: 'WebPage' }
+    case 'projects':
+      return {
+        title: 'portfolio.seo.title',
+        description: 'portfolio.seo.description',
+        type: 'CollectionPage'
+      }
+    default:
+      return { title: 'seo.ogTitle', description: 'seo.description', type: 'ProfilePage' }
+  }
+})
+const pageTitle = computed(() => t(pageMeta.value.title))
+const pageDescription = computed(() => t(pageMeta.value.description))
 const personId = computed(() => `${baseUrl.value}/#person`)
 const personSchema = await usePersonSchema(baseUrl)
 const structuredData = computed(() => ({
@@ -46,9 +57,9 @@ const structuredData = computed(() => ({
     },
     {
       '@id': `${canonicalUrl.value}#webpage`,
-      '@type': isProjectsPage.value ? 'CollectionPage' : 'ProfilePage',
+      '@type': pageMeta.value.type,
       about: { '@id': personId.value },
-      ...(isProjectsPage.value ? {} : { mainEntity: { '@id': personId.value } }),
+      ...(pageMeta.value.type === 'ProfilePage' ? { mainEntity: { '@id': personId.value } } : {}),
       description: pageDescription.value,
       inLanguage: localeLanguage.value,
       isPartOf: { '@id': `${baseUrl.value}/#website` },

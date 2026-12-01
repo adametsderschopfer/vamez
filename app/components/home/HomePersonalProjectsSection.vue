@@ -11,6 +11,11 @@ const { data: projects, error } = await useAsyncData('personal-projects', () =>
 )
 
 if (error.value) throw createError(error.value)
+
+function emptySlots(columns: number) {
+  const count = projects.value?.length ?? 0
+  return (columns - (count % columns)) % columns
+}
 </script>
 
 <template>
@@ -29,7 +34,12 @@ if (error.value) throw createError(error.value)
       <li v-for="project in projects" :key="project.key" class="personal-projects__item">
         <ProjectCard :project="project" show-website @select="selected = project" />
       </li>
-      <li class="personal-projects__item">
+      <li
+        v-for="slot in emptySlots(4)"
+        :key="`upcoming-${slot}`"
+        class="personal-projects__item personal-projects__item--upcoming"
+        :class="{ 'personal-projects__item--wide-only': slot > emptySlots(2) }"
+      >
         <HomeUpcomingProjectCard />
       </li>
     </ul>
@@ -39,7 +49,9 @@ if (error.value) throw createError(error.value)
 
 <style scoped>
 .personal-projects {
-  --personal-gap: clamp(1rem, 2vw, 2rem);
+  --personal-gap: clamp(0.875rem, 1.5vw, 1.5rem);
+  --project-card-preview-height: clamp(8rem, 11vw, 11rem);
+  --project-card-body-padding: 0.375rem 0.875rem 1rem;
 
   padding: var(--section-space) 0;
 }
@@ -81,17 +93,19 @@ if (error.value) throw createError(error.value)
   min-width: 0;
 }
 
-@media (min-width: 1200px) {
+@media (max-width: 999px) {
+  .personal-projects__item--wide-only {
+    display: none;
+  }
+}
+
+@media (min-width: 1000px) {
   .personal-projects__list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 799px) {
-  .personal-projects__list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .personal-projects__intro {
     flex-direction: column;
     align-items: flex-start;
@@ -99,6 +113,14 @@ if (error.value) throw createError(error.value)
 }
 
 @media (max-width: 599px) {
+  .personal-projects__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .personal-projects__item--upcoming {
+    display: none;
+  }
+
   .personal-projects__title {
     font-size: clamp(2.25rem, 10vw, 3.5rem);
   }

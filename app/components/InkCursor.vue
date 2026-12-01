@@ -80,7 +80,7 @@ useHead(() => ({
         </defs>
         <path
           class="ink-cursor__outline"
-          :d="getInkCursorPath(0, 0)"
+          :d="getInkCursorPath(0, 0, 0)"
           :mask="`url(#${detailMaskId})`"
         />
       </svg>

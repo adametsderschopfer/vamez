@@ -77,10 +77,12 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
 }
 
 .project-card__cover {
+  --cover-padding: 1.5rem;
+
   display: grid;
   place-items: center;
   height: var(--preview-height);
-  padding: 1.5rem;
+  padding: var(--cover-padding);
   font-size: clamp(1.5rem, 2.4vw, 2.5rem);
   font-weight: 700;
   text-align: center;
@@ -91,7 +93,7 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
 
 .project-card__logo {
   max-width: 80%;
-  max-height: 8rem;
+  max-height: min(8rem, calc(var(--preview-height) - 2 * var(--cover-padding)));
 }
 
 .project-card__open {

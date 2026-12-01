@@ -20,7 +20,7 @@
   },
   "home": {
     "companyMarquee": {
-      "title": "Who trusted me with their projects",
+      "title": "Company collaborations",
       "labteacher": "Teacher’s Lab"
     },
     "legal": {
@@ -103,8 +103,8 @@
     },
     "hero": {
       "role": "Author and engineer.",
-      "description": "I bring ideas to life through systems, code, and interfaces.{lineBreak}For {experience}, I've been turning complex challenges into {outcome}.",
-      "outcome": "clear solutions",
+      "description": "I bring ideas to life through systems, code, and interfaces.",
+      "experience": "For {duration}, I've been turning complex challenges into clear solutions.",
       "contactAction": "Discuss a project"
     },
     "contact": {
@@ -191,5 +191,10 @@
       "title": "Company Projects — Vladislav Adamets, Fullstack Developer",
       "description": "Vladislav Adamets’s portfolio: web services, mobile apps, and backend development. Projects at Mozen, CodePoint, and more, with roles and technologies."
     }
+  },
+  "privacy": {
+    "title": "Personal data processing policy",
+    "description": "How vamez.ru processes visitor data and how to contact the controller.",
+    "version": "Version dated 1 December 2026"
   }
 }

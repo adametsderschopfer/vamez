@@ -21,7 +21,8 @@ const minimumPressDuration = 160
 const pointerEnterResponse = 90
 const pointerLeaveResponse = 70
 const trailRadius = 72
-const idlePath = getInkCursorPath(0, 0)
+const idlePath = getInkCursorPath(0, 0, 0)
+const textPath = getInkCursorPath(0, 1, 0)
 const clickableSelector = [
   'a[href]',
   'button',
@@ -33,6 +34,19 @@ const clickableSelector = [
   'input[type="reset"]',
   '[data-cursor="pointer"]'
 ].join(',')
+
+const textSelector = [
+  'h1, h2, h3, h4, h5, h6',
+  'p, dt, dd, blockquote, figcaption, pre, code, time',
+  'textarea',
+  'input:not([type]), input:is([type="text"], [type="search"], [type="email"], [type="url"], [type="tel"], [type="password"], [type="number"])'
+].join(',')
+
+function approachWeight(current: number, active: boolean, blend: number) {
+  const target = active ? 1 : 0
+  const next = current + (target - current) * blend
+  return Math.abs(next - target) < 0.001 ? target : next
+}
 
 export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
   const visible = shallowRef(false)
@@ -71,23 +85,10 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
     let pressed = false
     let pressUntil = 0
     let cursorScale = 1
-    let pointing = false
+    let targetShape: 'idle' | 'hand' | 'text' = 'idle'
     let pointerProgress = 0
-    let lastPointerProgress = -1
-
-    function updateTarget(target: EventTarget | null) {
-      const element = target instanceof Element ? target.closest(clickableSelector) : null
-      pointing = Boolean(element && !element.closest(':disabled, [aria-disabled="true"], [inert]'))
-    }
-
-    function updateHover(event: PointerEvent) {
-      if (event.pointerType === 'mouse') updateTarget(event.target)
-    }
-
-    function updateScrollTarget() {
-      if (!visible.value) return
-      updateTarget(document.elementFromPoint(mouseX + particleSize / 2, mouseY + particleSize / 2))
-    }
+    let textProgress = 0
+    let lastPath = ''
 
     function hide() {
       if (frame !== undefined) cancelAnimationFrame(frame)
@@ -96,9 +97,10 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
       pressed = false
       pressUntil = 0
       cursorScale = 1
-      pointing = false
+      targetShape = 'idle'
       pointerProgress = 0
-      lastPointerProgress = -1
+      textProgress = 0
+      lastPath = ''
       visible.value = false
     }
 
@@ -107,24 +109,27 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
       previousTime = time
       const frameRatio = elapsed / frameDuration
       const following = Math.pow(followingRatio, frameRatio)
-      const targetScale = pressed || time < pressUntil ? pressedScale : 1
+      const response = targetShape === 'idle' ? pointerLeaveResponse : pointerEnterResponse
+      const blend = 1 - Math.exp(-elapsed / response)
+      pointerProgress = approachWeight(pointerProgress, targetShape === 'hand', blend)
+      textProgress = approachWeight(textProgress, targetShape === 'text', blend)
+      const targetScale =
+        pressed || time < pressUntil ? 1 + (pressedScale - 1) * (1 - textProgress) : 1
       cursorScale += (targetScale - cursorScale) * (1 - Math.exp(-elapsed / pressResponse))
-      const pointerResponse = pointing ? pointerEnterResponse : pointerLeaveResponse
-      pointerProgress +=
-        ((pointing ? 1 : 0) - pointerProgress) * (1 - Math.exp(-elapsed / pointerResponse))
-      if (Math.abs(pointerProgress - (pointing ? 1 : 0)) < 0.001) pointerProgress = pointing ? 1 : 0
-      if (pointerProgress > 0 || pointerProgress !== lastPointerProgress) {
-        outline!.setAttribute(
-          'd',
-          pointerProgress ? getInkCursorPath(pointerProgress, time) : idlePath
-        )
-        lastPointerProgress = pointerProgress
+      let path = idlePath
+      if (textProgress === 1) path = textPath
+      else if (pointerProgress || textProgress)
+        path = getInkCursorPath(pointerProgress, textProgress, time)
+      if (path !== lastPath) {
+        outline!.setAttribute('d', path)
+        lastPath = path
       }
       if (pointerProgress > 0.75)
         creases?.setAttribute('d', getInkCursorCreases(pointerProgress, time))
       creases?.setAttribute('opacity', String(Math.max(0, (pointerProgress - 0.75) / 0.25)))
       cursorElement.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`
       shape!.style.transform = `translate(${particleSize / 2 - inkCursorHotspot.x}px, ${particleSize / 2 - inkCursorHotspot.y}px) scale(${cursorScale})`
+      const trailWeight = Math.max(0, 1 - pointerProgress - textProgress)
       let x = mouseX
       let y = mouseY
 
@@ -145,7 +150,7 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
         const localY = particle.y - mouseY + offsetY
         const distance = Math.hypot(localX, localY)
         const clamp = distance > trailRadius ? trailRadius / distance : 1
-        particle.element.style.transform = `translate(${localX * clamp}px, ${localY * clamp}px) scale(${particle.scale * cursorScale * (1 - pointerProgress)})`
+        particle.element.style.transform = `translate(${localX * clamp}px, ${localY * clamp}px) scale(${particle.scale * cursorScale * trailWeight})`
 
         const next = particles[index + 1]
         if (!next) continue
@@ -156,12 +161,25 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
       frame = requestAnimationFrame(render)
     }
 
-    function move(event: PointerEvent) {
-      if (!media.matches || event.pointerType !== 'mouse' || document.hidden) return
-      mouseX = event.clientX - particleSize / 2
-      mouseY = event.clientY - particleSize / 2
-      pressed = (event.buttons & 1) !== 0
-      updateTarget(event.target)
+    function updateTarget(target: EventTarget | null) {
+      const element = target instanceof Element ? target : null
+      const control = element?.closest(clickableSelector)
+      if (control) {
+        targetShape = control.closest(':disabled, [aria-disabled="true"], [inert]')
+          ? 'idle'
+          : 'hand'
+      } else if (
+        element?.closest(textSelector) ||
+        (element instanceof HTMLElement && element.isContentEditable) ||
+        (element?.matches('span, li, td, th') &&
+          Array.from(element.childNodes).some(
+            (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim()
+          ))
+      ) {
+        targetShape = 'text'
+      } else {
+        targetShape = 'idle'
+      }
 
       if (!visible.value) {
         for (const particle of particles) {
@@ -172,6 +190,19 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
 
       visible.value = true
       if (frame === undefined) frame = requestAnimationFrame(render)
+    }
+
+    function move(event: PointerEvent) {
+      if (!media.matches || event.pointerType !== 'mouse' || document.hidden) return
+      mouseX = event.clientX - particleSize / 2
+      mouseY = event.clientY - particleSize / 2
+      pressed = (event.buttons & 1) !== 0
+      updateTarget(event.target)
+    }
+
+    function updateScrollTarget() {
+      if (!visible.value) return
+      updateTarget(document.elementFromPoint(mouseX + particleSize / 2, mouseY + particleSize / 2))
     }
 
     function leave(event: PointerEvent) {
@@ -195,7 +226,7 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
     }
 
     window.addEventListener('pointermove', move, { passive: true })
-    window.addEventListener('pointerover', updateHover, { passive: true })
+    window.addEventListener('pointerover', move, { passive: true })
     window.addEventListener('scroll', updateScrollTarget, { passive: true, capture: true })
     window.addEventListener('pointerdown', press, { passive: true, capture: true })
     window.addEventListener('pointerup', release, { passive: true, capture: true })
@@ -210,7 +241,7 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
     dispose = () => {
       hide()
       window.removeEventListener('pointermove', move)
-      window.removeEventListener('pointerover', updateHover)
+      window.removeEventListener('pointerover', move)
       window.removeEventListener('scroll', updateScrollTarget, true)
       window.removeEventListener('pointerdown', press, true)
       window.removeEventListener('pointerup', release, true)

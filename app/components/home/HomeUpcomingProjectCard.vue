@@ -27,7 +27,9 @@ const { t } = useI18n()
             transform="rotate(12 199.5 54.5)"
           />
         </svg>
-        <h3 class="upcoming-project__title">{{ t('home.personalProjects.nextProject') }}</h3>
+        <h3 class="upcoming-project__title">
+          {{ t('home.personalProjects.nextProject') }}
+        </h3>
       </div>
     </template>
   </ProjectCardFrame>
@@ -51,7 +53,7 @@ const { t } = useI18n()
 }
 
 .upcoming-project__shapes {
-  width: min(100%, 14rem);
+  width: min(100%, 9rem);
   color: var(--card-accent);
 }
 

@@ -25,7 +25,7 @@ export default defineNuxtConfig({
     prerender: {
       concurrency: 10,
       crawlLinks: true,
-      routes: ['/', '/en', '/projects', '/en/projects', '/sitemap.xml']
+      routes: ['/', '/en', '/projects', '/en/projects', '/privacy', '/en/privacy', '/sitemap.xml']
     }
   },
   routeRules: {
