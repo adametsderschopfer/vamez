@@ -65,7 +65,6 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'author', content: 'Vladislav Adamets' },
         { name: 'theme-color', content: '#171717' },
-        { name: 'robots', content: 'index, follow' },
         { name: 'yandex-verification', content: '408e9c6c152e0036' }
       ],
       link: [

@@ -80,7 +80,7 @@ useHead(() => ({
       crossorigin: 'anonymous' as const,
       href
     })),
-    ...(i18nHead.value.link || [])
+    ...(i18nHead.value.link?.filter((link) => link.rel !== 'alternate') || [])
   ],
   noscript: [
     {
@@ -102,6 +102,7 @@ useHead(() => ({
   ],
   meta: [
     ...(i18nHead.value.meta || []),
+    { name: 'robots', content: locale.value === 'en' ? 'noindex, follow' : 'index, follow' },
     { name: 'description', content: pageDescription.value },
     { name: 'image', content: socialImageUrl.value },
     { property: 'og:type', content: 'website' },
