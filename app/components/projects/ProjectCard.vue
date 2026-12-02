@@ -28,9 +28,7 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
         />
         <span v-else>{{ project.title[language] }}</span>
       </div>
-      <span v-if="project.url || showWebsite" class="project-card__open" aria-hidden="true"
-        ><ArrowUpRight :size="22"
-      /></span>
+      <span class="project-card__open" aria-hidden="true"><ArrowUpRight :size="22" /></span>
     </template>
     <template #default>
       <span v-if="project.isPlaceholder" class="project-card__meta">{{
@@ -73,7 +71,7 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
 .project-card :deep(.project-preview) {
   height: var(--preview-height);
   border: 0;
-  border-radius: 0.8rem;
+  border-radius: calc(var(--project-card-radius) - var(--image-inset));
 }
 
 .project-card__cover {
@@ -87,8 +85,8 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
   font-weight: 700;
   text-align: center;
   letter-spacing: -0.04em;
-  background: var(--card-soft);
-  border-radius: 0.8rem;
+  background: var(--accent-soft);
+  border-radius: calc(var(--project-card-radius) - var(--image-inset));
 }
 
 .project-card__logo {
@@ -105,15 +103,16 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
   width: 2.5rem;
   height: 2.5rem;
   color: var(--ink);
-  background: var(--card-surface);
+  background: var(--surface);
   border-radius: 50%;
 }
 
 .project-card__title {
   margin: 0;
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.4;
+  font-size: clamp(1.125rem, 1.75vw, 1.5rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
 }
 
 .project-card__trigger {
@@ -139,7 +138,7 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
 }
 
 .project-card__trigger:focus-visible::after {
-  outline: 2px solid var(--card-accent);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -153,7 +152,7 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
   margin-top: 0.25rem;
   font-size: var(--font-size-meta);
   font-weight: var(--font-weight-label);
-  color: var(--card-accent);
+  color: var(--accent);
 }
 
 .project-card__sparkles {
@@ -161,7 +160,7 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
   height: 0.65em;
   margin-inline-start: 0.1em;
   vertical-align: 0.3em;
-  color: var(--card-accent);
+  color: var(--accent);
 }
 
 .project-card__description {
@@ -171,7 +170,7 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
   -webkit-line-clamp: 2;
   font-size: 0.875rem;
   line-height: 1.6;
-  color: var(--ink-muted);
+  color: var(--muted);
   -webkit-box-orient: vertical;
 }
 
@@ -179,15 +178,16 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
   display: block;
   margin-bottom: 0.5rem;
   font-size: 0.75rem;
-  color: var(--ink-muted);
+  color: var(--muted);
 }
 
 .project-card__meta--label {
   display: inline-block;
-  padding: 0.15rem 0.55rem;
+  padding: 0.2rem 0.65rem;
   font-weight: 500;
   line-height: 1.5;
-  border: 1px solid var(--line);
+  color: var(--accent);
+  background: var(--accent-soft);
   border-radius: 1rem;
 }
 

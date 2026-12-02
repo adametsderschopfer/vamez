@@ -90,8 +90,8 @@ const { active, navigate } = useCompanyScroll(root, () =>
 
 <style scoped>
 .project-gallery {
-  --gallery-gap: clamp(1rem, 2vw, 2rem);
-  --company-group-gap: 3.5rem;
+  --gallery-gap: clamp(1rem, 1.8vw, 1.5rem);
+  --company-group-gap: clamp(2.5rem, 5vw, 4.5rem);
   --company-picker-height: 2.75rem;
   --company-picker-space: 0.5rem;
 
@@ -100,7 +100,7 @@ const { active, navigate } = useCompanyScroll(root, () =>
 
 .project-gallery__layout {
   display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
+  grid-template-columns: minmax(12rem, 0.28fr) minmax(0, 1fr);
   gap: var(--gallery-gap);
   align-items: start;
 }
@@ -120,20 +120,26 @@ const { active, navigate } = useCompanyScroll(root, () =>
 .project-gallery__company {
   display: flex;
   gap: 0.75rem;
-  align-items: baseline;
+  align-items: center;
   margin: 0 0 1.25rem;
-  font-size: 1.25rem;
-  font-weight: 500;
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
 }
 
 .project-gallery__company span {
+  padding: 0.35rem 0.65rem;
   font-size: 0.875rem;
-  color: var(--ink-muted);
+  color: var(--accent);
+  letter-spacing: 0;
+  background: var(--accent-soft);
+  border-radius: 2rem;
 }
 
 .project-gallery__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gallery-gap);
   padding: 0;
   margin: 0;
@@ -141,19 +147,10 @@ const { active, navigate } = useCompanyScroll(root, () =>
 }
 
 .project-gallery__empty {
-  padding: 4rem 0;
-}
-
-@media (max-width: 1400px) {
-  .project-gallery__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 1000px) {
-  .project-gallery__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  padding: 3rem 1rem;
+  text-align: center;
+  background: var(--surface-soft);
+  border-radius: var(--card-radius);
 }
 
 @media (max-width: 799px) {

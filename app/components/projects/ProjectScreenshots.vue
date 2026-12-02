@@ -75,7 +75,7 @@ function move(offset: number) {
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 1rem;
-  color: var(--ink-muted);
+  color: var(--muted);
 }
 
 .project-screenshots__caption {
@@ -92,9 +92,14 @@ function move(offset: number) {
   padding: 0;
   color: var(--ink);
   cursor: pointer;
-  background: var(--card-soft);
-  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  border: 0;
   border-radius: 50%;
+}
+
+.project-screenshots__button:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -38,6 +38,10 @@ const { t } = useI18n()
 <style scoped>
 .upcoming-project {
   --project-card-border-style: dashed;
+  --project-card-border: var(--line);
+
+  color: var(--muted);
+  background: var(--surface-soft);
 }
 
 .upcoming-project__cover {
@@ -48,13 +52,11 @@ const { t } = useI18n()
   min-height: var(--preview-height);
   padding: 1rem;
   text-align: center;
-  background: var(--card-soft);
-  border-radius: 0.8rem;
 }
 
 .upcoming-project__shapes {
-  width: min(100%, 9rem);
-  color: var(--card-accent);
+  width: min(70%, 8rem);
+  color: var(--muted);
 }
 
 .upcoming-project__title {
@@ -62,6 +64,6 @@ const { t } = useI18n()
   font-size: var(--font-size-label);
   font-weight: var(--font-weight-label);
   line-height: 1.4;
-  color: var(--ink);
+  color: var(--muted);
 }
 </style>

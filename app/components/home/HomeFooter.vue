@@ -8,92 +8,94 @@ const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="home-footer">
-    <div class="home-footer__wordmark" aria-hidden="true">vamez.</div>
+  <footer class="home-footer site-container">
+    <div class="home-footer__main">
+      <span class="home-footer__wordmark" aria-label="Vamez">
+        vamez<span class="home-footer__dot">.</span>
+      </span>
+      <a class="home-footer__top" href="#top" @click="scrollToSection('top', $event)">
+        {{ t('home.footer.backToTop') }}
+        <ArrowUp :size="18" :stroke-width="2" aria-hidden="true" />
+      </a>
+    </div>
     <div class="home-footer__meta">
-      <span class="home-footer__copyright">© {{ year }} · {{ t('footer.rightsReserved') }}</span>
+      <span>© {{ year }} · {{ t('footer.rightsReserved') }}</span>
       <NuxtLink class="home-footer__privacy" :to="localePath('/privacy')">
         {{ t('privacy.title') }}
       </NuxtLink>
-      <a class="home-footer__top" href="#top" @click="scrollToSection('top', $event)">
-        {{ t('home.footer.backToTop') }}
-        <ArrowUp class="home-footer__top-arrow" :size="18" :stroke-width="1.7" aria-hidden="true" />
-      </a>
     </div>
   </footer>
 </template>
 
 <style scoped>
 .home-footer {
-  display: grid;
-  gap: clamp(2rem, 5vw, 5rem);
-  padding: 0 0 2rem;
-  container-type: inline-size;
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
 }
 
-.home-footer__wordmark {
-  font-size: clamp(4rem, 28cqw, 32rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.075em;
-  white-space: nowrap;
-}
-
+.home-footer__main,
 .home-footer__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
   align-items: center;
   justify-content: space-between;
 }
 
-.home-footer__copyright,
-.home-footer__privacy,
-.home-footer__top {
-  font-size: var(--font-size-label);
-  font-weight: var(--font-weight-label);
-  line-height: 1.5;
-  color: var(--ink-muted);
+.home-footer__main {
+  gap: 1rem;
+  margin-block-end: clamp(2rem, 5vw, 4rem);
+}
+
+.home-footer__wordmark {
+  font-size: clamp(3.75rem, 10vw, 8.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.08em;
+}
+
+.home-footer__dot {
+  color: var(--accent);
 }
 
 .home-footer__top {
   display: inline-flex;
-  flex: none;
-  gap: 0.4rem;
+  gap: 0.5rem;
   align-items: center;
+  min-height: 2.75rem;
+  padding: 0.7rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
   color: var(--ink);
+  text-decoration: none;
+  background: var(--surface-soft);
+  border-radius: 100vmax;
+}
+
+.home-footer__meta {
+  gap: 0.3rem 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.home-footer__privacy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
   text-decoration: none;
 }
 
-.home-footer__top:focus-visible {
-  color: var(--card-accent);
-}
-
-.home-footer__top-arrow {
-  transition: transform var(--motion-fast) var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .home-footer__top:hover {
-    color: var(--card-accent);
-  }
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .home-footer__top:hover .home-footer__top-arrow {
-    transform: translateY(-0.25rem);
-  }
-}
-
-@media (max-width: 560px) {
-  .home-footer__meta {
-    gap: 0.75rem;
+    color: var(--accent);
+    background: var(--accent-soft);
   }
 
-  .home-footer__copyright,
-  .home-footer__privacy,
-  .home-footer__top {
-    font-size: clamp(0.6875rem, 2.6vw, 0.875rem);
+  .home-footer__privacy:hover {
+    color: var(--accent);
+    text-decoration: underline;
   }
 }
 </style>

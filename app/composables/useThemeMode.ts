@@ -2,12 +2,12 @@ export type ThemeMode = 'light' | 'dark'
 
 export function useThemeMode() {
   const themeCookie = useCookie<ThemeMode>('theme-mode', {
-    default: () => 'dark',
+    default: () => 'light',
     sameSite: 'lax',
     maxAge: 60 * 60 * 24 * 365
   })
   const themeMode = useState<ThemeMode>('theme-mode', () =>
-    themeCookie.value === 'light' ? 'light' : 'dark'
+    themeCookie.value === 'dark' ? 'dark' : 'light'
   )
 
   useHead(() => ({
@@ -19,9 +19,9 @@ export function useThemeMode() {
         innerHTML: `
           try {
             const cookie = document.cookie.match(/(?:^|; )theme-mode=(dark|light)(?:;|$)/)
-            document.documentElement.dataset.theme = cookie ? cookie[1] : 'dark'
+            document.documentElement.dataset.theme = cookie ? cookie[1] : 'light'
           } catch {
-            document.documentElement.dataset.theme = 'dark'
+            document.documentElement.dataset.theme = 'light'
           }
         `
       }
@@ -29,7 +29,7 @@ export function useThemeMode() {
     meta: [
       {
         name: 'theme-color',
-        content: themeMode.value === 'dark' ? '#171717' : '#e5e5e0'
+        content: themeMode.value === 'dark' ? '#101724' : '#ffffff'
       }
     ]
   }))
@@ -50,7 +50,7 @@ export function useThemeMode() {
 
   onMounted(() => {
     // Prerendered HTML carries the default theme; the early script reads the actual cookie.
-    themeMode.value = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
+    themeMode.value = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
     applyTheme(themeMode.value)
   })
 

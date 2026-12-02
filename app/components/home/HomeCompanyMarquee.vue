@@ -36,46 +36,48 @@ const companies = computed(() => [
 </script>
 
 <template>
-  <section class="company-marquee" aria-labelledby="company-marquee-title">
-    <h2 id="company-marquee-title" class="company-marquee__title">
-      {{ t('home.companyMarquee.title') }}
-    </h2>
-    <div
-      class="company-marquee__viewport"
-      @pointerenter="setHover($event, true)"
-      @pointerleave="setHover($event, false)"
-      @wheel="scrollLogos"
-    >
-      <div ref="track" class="company-marquee__track">
-        <ul
-          v-for="copy in 2"
-          :key="copy"
-          class="company-marquee__group"
-          :class="{ 'company-marquee__group--clone': copy === 2 }"
-          :aria-hidden="copy === 2 ? true : undefined"
-        >
-          <li v-for="company in companies" :key="company.key" class="company-marquee__item">
-            <component
-              :is="company.key === 'geptop' ? 'span' : 'a'"
-              class="company-marquee__logo"
-              :class="{ 'company-marquee__logo--labteacher': company.key === 'labteacher' }"
-              :href="company.key === 'geptop' ? undefined : company.url"
-              :target="company.key === 'geptop' ? undefined : '_blank'"
-              :rel="company.key === 'geptop' ? undefined : 'noopener'"
-              :aria-label="company.key === 'geptop' ? undefined : company.name"
-              :tabindex="copy === 2 && company.key !== 'geptop' ? -1 : undefined"
-            >
-              <HomeCaseLogo
-                :src="company.logo"
-                :src-dark="company.logoDark ?? company.logo"
-                :name="company.name"
-                :kind="company.logoKind"
-                :monochrome="company.logoMonochrome"
-                natural-size
-              />
-            </component>
-          </li>
-        </ul>
+  <section class="company-marquee site-container" aria-labelledby="company-marquee-title">
+    <div class="company-marquee__strip">
+      <h2 id="company-marquee-title" class="company-marquee__title">
+        {{ t('home.companyMarquee.title') }}
+      </h2>
+      <div
+        class="company-marquee__viewport"
+        @pointerenter="setHover($event, true)"
+        @pointerleave="setHover($event, false)"
+        @wheel="scrollLogos"
+      >
+        <div ref="track" class="company-marquee__track">
+          <ul
+            v-for="copy in 2"
+            :key="copy"
+            class="company-marquee__group"
+            :class="{ 'company-marquee__group--clone': copy === 2 }"
+            :aria-hidden="copy === 2 ? true : undefined"
+          >
+            <li v-for="company in companies" :key="company.key" class="company-marquee__item">
+              <component
+                :is="company.key === 'geptop' ? 'span' : 'a'"
+                class="company-marquee__logo"
+                :class="{ 'company-marquee__logo--labteacher': company.key === 'labteacher' }"
+                :href="company.key === 'geptop' ? undefined : company.url"
+                :target="company.key === 'geptop' ? undefined : '_blank'"
+                :rel="company.key === 'geptop' ? undefined : 'noopener'"
+                :aria-label="company.key === 'geptop' ? undefined : company.name"
+                :tabindex="copy === 2 && company.key !== 'geptop' ? -1 : undefined"
+              >
+                <HomeCaseLogo
+                  :src="company.logo"
+                  :src-dark="company.logoDark ?? company.logo"
+                  :name="company.name"
+                  :kind="company.logoKind"
+                  :monochrome="company.logoMonochrome"
+                  natural-size
+                />
+              </component>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -84,26 +86,38 @@ const companies = computed(() => [
 <style scoped>
 .company-marquee {
   --marquee-width: 100cqw;
-  --marquee-logo-height: clamp(1.875rem, 3vw, 2.625rem);
-  --marquee-logo-max-width: min(13rem, 65cqw);
+  --marquee-logo-height: clamp(1.35rem, 2.25vw, 2rem);
+  --marquee-logo-max-width: min(10rem, 60cqw);
   --marquee-item-padding: clamp(0.875rem, 2vw, 1.75rem);
   --marquee-cycle: 42s;
 
+  padding-block-start: clamp(1rem, 2vw, 1.75rem);
+}
+
+.company-marquee__strip {
   display: grid;
-  gap: clamp(0.5rem, 1vw, 1rem);
-  padding-block-start: clamp(1.25rem, 3vw, 3rem);
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(0.75rem, 2vw, 2rem);
+  align-items: center;
+  padding: clamp(0.5rem, 1vw, 0.75rem) clamp(1rem, 2.5vw, 2.25rem);
+  background: var(--surface-soft);
+  border-radius: var(--card-radius);
 }
 
 .company-marquee__title {
+  max-width: 16ch;
+  padding-inline-end: clamp(1rem, 2vw, 2rem);
   margin: 0;
-  font-size: clamp(1.125rem, 2vw, 1.625rem);
-  font-weight: var(--font-weight-label);
-  line-height: 1.2;
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--muted);
   letter-spacing: -0.025em;
-  text-wrap: balance;
+  border-inline-end: 1px solid var(--line);
 }
 
 .company-marquee__viewport {
+  min-width: 0;
   container-type: inline-size;
   overflow: clip;
 }
@@ -133,7 +147,8 @@ const companies = computed(() => [
   position: relative;
   display: grid;
   place-items: center;
-  padding: var(--marquee-item-padding);
+  min-height: 2.75rem;
+  padding: 0.625rem var(--marquee-item-padding);
   color: inherit;
   text-decoration: none;
   outline-offset: -3px;
@@ -175,12 +190,9 @@ const companies = computed(() => [
 }
 
 .company-marquee__logo :deep(.case-logo--symbol) {
-  flex-wrap: wrap;
-}
-
-.company-marquee__logo--labteacher :deep(.case-logo--symbol) {
   flex-wrap: nowrap;
   max-width: calc(var(--marquee-width) - 2 * var(--marquee-item-padding));
+  min-height: var(--marquee-logo-height);
 }
 
 .company-marquee__logo--labteacher :deep(.case-logo__image) {
@@ -188,7 +200,8 @@ const companies = computed(() => [
 }
 
 .company-marquee__logo :deep(.case-logo__name) {
-  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+  white-space: nowrap;
 }
 
 @keyframes company-marquee-slide {
@@ -236,6 +249,21 @@ const companies = computed(() => [
 
 .company-marquee__viewport:has(:focus-visible) .company-marquee__group--clone {
   display: none;
+}
+
+@media (max-width: 650px) {
+  .company-marquee__strip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    padding: 0.875rem 0.5rem 0.25rem;
+  }
+
+  .company-marquee__title {
+    max-width: none;
+    padding: 0;
+    text-align: center;
+    border: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

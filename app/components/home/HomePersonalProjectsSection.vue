@@ -21,7 +21,7 @@ function emptySlots(columns: number) {
 <template>
   <section
     id="personal-projects"
-    class="personal-projects"
+    class="personal-projects site-container"
     aria-labelledby="personal-projects-title"
   >
     <div class="personal-projects__intro">
@@ -31,7 +31,12 @@ function emptySlots(columns: number) {
       <p class="personal-projects__description">{{ t('home.personalProjects.description') }}</p>
     </div>
     <ul v-if="projects?.length" class="personal-projects__list">
-      <li v-for="project in projects" :key="project.key" class="personal-projects__item">
+      <li
+        v-for="project in projects"
+        :key="project.key"
+        class="personal-projects__item"
+        :data-project="project.key"
+      >
         <ProjectCard :project="project" show-website @select="selected = project" />
       </li>
       <li
@@ -49,34 +54,35 @@ function emptySlots(columns: number) {
 
 <style scoped>
 .personal-projects {
-  --personal-gap: clamp(0.875rem, 1.5vw, 1.5rem);
-  --project-card-preview-height: clamp(8rem, 11vw, 11rem);
-  --project-card-body-padding: 0.375rem 0.875rem 1rem;
+  --personal-gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  --project-card-preview-height: clamp(8.25rem, 11vw, 11rem);
+  --project-card-body-padding: 0.4rem clamp(1rem, 1.6vw, 1.5rem) 1.5rem;
 
-  padding: var(--section-space) 0;
+  padding-block: var(--section-gap) 0;
 }
 
 .personal-projects__intro {
-  display: flex;
-  gap: var(--personal-gap);
-  align-items: flex-end;
-  justify-content: space-between;
+  display: grid;
+  justify-items: center;
+  margin: 0 auto;
+  text-align: center;
 }
 
 .personal-projects__title {
-  max-width: 12ch;
   margin: 0;
-  font-size: clamp(2.75rem, 6vw, 6rem);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.06em;
 }
 
 .personal-projects__description {
-  max-width: 30ch;
-  margin: 0;
-  font-size: var(--font-size-body);
-  line-height: 1.6;
+  max-width: 45ch;
+  margin: 0.875rem 0 0;
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: balance;
 }
 
 .personal-projects__list {
@@ -84,13 +90,35 @@ function emptySlots(columns: number) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--personal-gap);
   padding: 0;
-  margin: clamp(2rem, 5vw, 4rem) 0 0;
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
   list-style: none;
 }
 
 .personal-projects__item {
+  --screen-angle: -3deg;
+  --screen-background: color-mix(in srgb, var(--surface) 42%, #8b9bf1);
+
   display: flex;
   min-width: 0;
+}
+
+.personal-projects__item[data-project='zachli'] {
+  --screen-angle: 3deg;
+  --screen-background: color-mix(in srgb, var(--surface) 38%, #93d5ac);
+}
+
+.personal-projects__item :deep(.project-preview) {
+  background: var(--screen-background);
+}
+
+.personal-projects__item :deep(.project-preview__image) {
+  inset: 15% auto auto 8%;
+  width: 85%;
+  height: auto;
+  padding: 0;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1.25rem rgb(15 30 65 / 20%);
+  transform: rotate(var(--screen-angle));
 }
 
 @media (max-width: 999px) {
@@ -105,24 +133,17 @@ function emptySlots(columns: number) {
   }
 }
 
-@media (max-width: 799px) {
-  .personal-projects__intro {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
 @media (max-width: 599px) {
+  .personal-projects {
+    --project-card-preview-height: clamp(10rem, 52vw, 15rem);
+  }
+
   .personal-projects__list {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .personal-projects__item--upcoming {
     display: none;
-  }
-
-  .personal-projects__title {
-    font-size: clamp(2.25rem, 10vw, 3.5rem);
   }
 }
 </style>

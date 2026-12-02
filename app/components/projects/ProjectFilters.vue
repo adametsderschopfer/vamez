@@ -89,10 +89,9 @@ async function removeTechnology(technology: string, index: number, event: MouseE
   gap: 0 var(--filters-gap);
   align-items: center;
   padding: clamp(0.625rem, 2vw, 1rem);
-  margin-block: 1.5rem clamp(1.5rem, 4vw, 2.5rem);
-  background: var(--card-surface);
-  border: 1px solid var(--line);
-  border-radius: 1.125rem;
+  margin-block: clamp(1rem, 2vw, 1.5rem) clamp(2rem, 4vw, 3rem);
+  background: var(--surface-soft);
+  border-radius: 1.5rem;
 }
 
 .project-filters__kinds {
@@ -100,8 +99,8 @@ async function removeTechnology(technology: string, index: number, event: MouseE
   grid-area: kinds;
   gap: 0.25rem;
   padding: 0.25rem;
-  background: var(--card-soft);
-  border-radius: 0.875rem;
+  background: var(--surface);
+  border-radius: 2rem;
 }
 
 .project-filters__button {
@@ -113,17 +112,17 @@ async function removeTechnology(technology: string, index: number, event: MouseE
   padding-inline: clamp(0.5rem, 1.5vw, 0.875rem);
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--ink-muted);
+  color: var(--muted);
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: 0.625rem;
+  border-radius: 2rem;
   transition: background-color var(--motion-fast) ease;
 }
 
 .project-filters__button[aria-pressed='true'] {
-  color: var(--ink-on-accent);
-  background: var(--card-accent);
+  color: var(--on-accent);
+  background: var(--accent);
 }
 
 .project-filters__technologies {
@@ -151,9 +150,9 @@ async function removeTechnology(technology: string, index: number, event: MouseE
   min-height: 2rem;
   padding: 0.3rem 0.65rem;
   font-size: 0.875rem;
-  color: var(--ink);
+  color: var(--accent);
   cursor: pointer;
-  background: var(--card-soft);
+  background: var(--accent-soft);
   border: 1px solid var(--line);
   border-radius: 2rem;
 }
@@ -162,7 +161,7 @@ async function removeTechnology(technology: string, index: number, event: MouseE
   min-height: 2rem;
   padding: 0.3rem 0.5rem;
   font-size: 0.875rem;
-  color: var(--card-accent);
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 0.2em;
   cursor: pointer;
@@ -176,7 +175,7 @@ async function removeTechnology(technology: string, index: number, event: MouseE
   padding-inline: 0.375rem;
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
-  color: var(--ink-muted);
+  color: var(--muted);
 }
 
 @media (max-width: 600px) {
@@ -192,6 +191,15 @@ async function removeTechnology(technology: string, index: number, event: MouseE
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     margin-bottom: var(--filters-gap);
+    border-radius: 1.2rem;
+  }
+
+  .project-filters__button {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.4rem 0.25rem;
+    font-size: 0.75rem;
+    border-radius: 1rem;
   }
 
   .project-filters__count {
@@ -201,17 +209,17 @@ async function removeTechnology(technology: string, index: number, event: MouseE
 
 @media (hover: hover) and (pointer: fine) {
   .project-filters__chip:hover {
-    border-color: var(--card-accent);
+    border-color: var(--accent);
   }
 
   .project-filters__button:hover {
     color: var(--ink);
-    background: var(--card-surface);
+    background: var(--surface);
   }
 
   .project-filters__button[aria-pressed='true']:hover {
-    color: var(--ink-on-accent);
-    background: color-mix(in srgb, var(--card-accent) 88%, var(--ink-on-accent));
+    color: var(--on-accent);
+    background: color-mix(in srgb, var(--accent) 88%, var(--on-accent));
   }
 }
 </style>

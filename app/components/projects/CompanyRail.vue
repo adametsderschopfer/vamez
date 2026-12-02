@@ -57,12 +57,10 @@ function selectCompany(event: Event) {
           />
         </span>
         <span class="company-rail__details">
-          <span class="company-rail__details-content"
-            ><strong>{{ company.name }}</strong
-            ><span v-if="company.role">{{ company.role[language] }}</span
-            ><span v-if="company.period">{{ company.period[language] }}</span>
-            <DevelopmentBadge v-if="company.developmentMode" :mode="company.developmentMode" />
-          </span>
+          <strong>{{ company.name }}</strong>
+          <span v-if="company.role">{{ company.role[language] }}</span>
+          <span v-if="company.period">{{ company.period[language] }}</span>
+          <DevelopmentBadge v-if="company.developmentMode" :mode="company.developmentMode" />
         </span>
       </button>
     </div>
@@ -71,123 +69,84 @@ function selectCompany(event: Event) {
 
 <style scoped>
 .company-rail {
-  --rail-width: 5.5rem;
-  --rail-expanded-width: min(24rem, calc(100vw - 2rem));
-
   position: sticky;
   top: calc(var(--header-height) + 1rem);
   z-index: 5;
   align-self: start;
-  width: var(--rail-width);
 }
 
 .company-rail__panel {
-  width: var(--rail-width);
+  display: grid;
+  gap: 0.25rem;
   max-height: calc(100dvh - var(--header-height) - 2rem);
   padding: 0.5rem;
-  overflow: hidden auto;
-  scrollbar-width: none;
-  background: var(--page-background);
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  transition:
-    width var(--motion-state) var(--ease-out),
-    box-shadow var(--motion-state);
+  overflow-y: auto;
+  background: var(--surface-soft);
+  border-radius: 1.5rem;
 }
 
 .company-rail__mobile {
   display: none;
 }
 
-.company-rail__panel:hover,
-.company-rail__panel:focus-within {
-  width: var(--rail-expanded-width);
-  box-shadow: 1rem 1rem 3rem rgb(0 0 0 / 30%);
-}
-
 .company-rail__item {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
   width: 100%;
-  min-height: 4.25rem;
-  padding: 0.5rem;
-  color: var(--ink-muted);
+  padding: 1rem 0.75rem;
+  color: var(--muted);
   text-align: left;
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: 0.5rem;
-  transition:
-    background-color var(--motion-fast) ease,
-    color var(--motion-fast) ease;
+  border-radius: 1rem;
+  transition: background-color var(--motion-fast) ease;
 }
 
+.company-rail__item:hover,
 .company-rail__item[aria-current='true'] {
-  color: var(--ink);
-  background: var(--card-soft);
+  background: var(--surface);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .company-rail__item:hover {
-    color: var(--ink);
-    background: var(--card-soft);
-  }
-
-  .company-rail__panel:has(.company-rail__item:hover)
-    .company-rail__item[aria-current='true']:not(:hover) {
-    background: transparent;
-  }
+.company-rail__item:focus-visible {
+  outline-offset: -2px;
 }
 
 .company-rail__mark {
   display: grid;
-  flex: none;
   place-items: center;
-  width: 3.25rem;
+  min-height: 2rem;
 }
 
 .company-rail__mark :deep(.case-logo) {
-  max-width: 3rem;
+  max-width: 100%;
 }
 
 .company-rail__details {
   display: grid;
-  flex: none;
-  grid-template-rows: 0fr;
-  width: calc(var(--rail-expanded-width) - 7rem);
+  gap: 0.375rem;
+  min-width: 0;
   font-size: 0.75rem;
-  line-height: 1.35;
-  opacity: 0;
-  transition:
-    grid-template-rows var(--motion-state) var(--ease-out),
-    opacity var(--motion-state) ease;
-}
-
-.company-rail__details-content {
-  display: grid;
-  gap: 0.3rem;
-  min-height: 0;
-  overflow: hidden;
+  line-height: 1.4;
 }
 
 .company-rail__details strong {
-  font-size: 0.875rem;
+  font-size: 1rem;
+  line-height: 1.2;
   color: var(--ink);
 }
 
-.company-rail__panel:hover .company-rail__details,
-.company-rail__panel:focus-within .company-rail__details {
-  grid-template-rows: 1fr;
-  opacity: 1;
+.company-rail__item[aria-current='true'] strong {
+  color: var(--accent);
 }
 
 @media (max-width: 799px) {
   .company-rail {
     top: var(--header-height);
-    width: 100%;
     padding-block: var(--company-picker-space);
-    background: var(--page-background);
+    background: var(--page-bg);
   }
 
   .company-rail__panel {
@@ -204,19 +163,20 @@ function selectCompany(event: Event) {
     height: var(--company-picker-height);
     padding-inline: 1rem 2.5rem;
     font: inherit;
+    font-weight: 600;
     color: var(--ink);
     appearance: none;
     cursor: pointer;
-    background: var(--card-surface);
+    background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 0.75rem;
+    border-radius: 1rem;
   }
 
   .company-rail__chevron {
     position: absolute;
     inset-block-start: 50%;
     inset-inline-end: 1rem;
-    color: var(--ink-muted);
+    color: var(--muted);
     pointer-events: none;
     transform: translateY(-50%);
   }

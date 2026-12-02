@@ -38,17 +38,17 @@ const { t } = useI18n()
   line-height: 1.3;
   white-space: nowrap;
   border: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
-  border-radius: 0.3rem;
+  border-radius: 0.5rem;
 }
 
 .development-badges__item--manual {
   color: var(--ink);
-  background: color-mix(in srgb, var(--ink) 10%, var(--page-background));
+  background: var(--surface-soft);
 }
 
 .development-badges__item--ai {
-  color: var(--card-accent);
-  background: color-mix(in srgb, var(--card-accent) 18%, var(--page-background));
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .development-badges__share {

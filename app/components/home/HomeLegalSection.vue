@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { ChevronDown, FileText } from 'lucide-vue-next'
 import HomeLegalField from './HomeLegalField.vue'
 
 const { t, locale } = useI18n()
-const isExpanded = ref(false)
+const isExpanded = shallowRef(false)
 const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
 const { data: business, error } = await useLegalBusiness()
 
@@ -90,8 +91,8 @@ const groups = computed<{ key: string; fields: LegalField[] }[]>(() => {
 </script>
 
 <template>
-  <section v-if="business" class="home-legal" aria-labelledby="home-legal-title">
-    <div class="home-legal__accordion" :class="{ 'home-legal__accordion--open': isExpanded }">
+  <section v-if="business" class="home-legal site-container" aria-labelledby="home-legal-title">
+    <div class="home-legal__accordion">
       <h2 id="home-legal-title" class="home-legal__title">
         <button
           id="home-legal-trigger"
@@ -101,42 +102,38 @@ const groups = computed<{ key: string; fields: LegalField[] }[]>(() => {
           aria-controls="home-legal-panel"
           @click="isExpanded = !isExpanded"
         >
+          <FileText class="home-legal__icon" :size="24" aria-hidden="true" />
           <span>{{ t('home.legal.title') }}</span>
-          <span class="home-legal__toggle" aria-hidden="true" />
+          <ChevronDown class="home-legal__toggle" :size="20" aria-hidden="true" />
         </button>
       </h2>
       <div
+        v-show="isExpanded"
         id="home-legal-panel"
         class="home-legal__panel"
         role="region"
         aria-labelledby="home-legal-trigger"
-        :aria-hidden="!isExpanded"
-        :inert="!isExpanded"
       >
-        <div class="home-legal__clip">
-          <div class="home-legal__content">
-            <section
-              v-for="group in groups"
-              :key="group.key"
-              class="home-legal__group"
-              :aria-labelledby="`legal-${group.key}`"
-            >
-              <h3 :id="`legal-${group.key}`" class="home-legal__group-title">
-                {{ t(`home.legal.${group.key}`) }}
-              </h3>
-              <dl class="home-legal__fields">
-                <HomeLegalField
-                  v-for="field in group.fields"
-                  :key="`${field.key}-${field.value}`"
-                  :class="{ 'home-legal__field--wide': field.wide }"
-                  :label="t(`home.legal.${field.key}`)"
-                  :value="field.value"
-                  :datetime="field.datetime"
-                />
-              </dl>
-            </section>
-          </div>
-        </div>
+        <section
+          v-for="group in groups"
+          :key="group.key"
+          class="home-legal__group"
+          :aria-labelledby="`legal-${group.key}`"
+        >
+          <h3 :id="`legal-${group.key}`" class="home-legal__group-title">
+            {{ t(`home.legal.${group.key}`) }}
+          </h3>
+          <dl class="home-legal__fields">
+            <HomeLegalField
+              v-for="field in group.fields"
+              :key="`${field.key}-${field.value}`"
+              :class="{ 'home-legal__field--wide': field.wide }"
+              :label="t(`home.legal.${field.key}`)"
+              :value="field.value"
+              :datetime="field.datetime"
+            />
+          </dl>
+        </section>
       </div>
     </div>
   </section>
@@ -144,14 +141,14 @@ const groups = computed<{ key: string; fields: LegalField[] }[]>(() => {
 
 <style scoped>
 .home-legal {
-  --legal-toggle-size: 2.5rem;
-  --legal-group-gap: 2rem;
+  --legal-padding: clamp(1rem, 2.25vw, 2rem);
 
-  margin-bottom: 2rem;
+  margin-block: clamp(2.25rem, 4vw, 4rem);
 }
 
 .home-legal__accordion {
-  border-block: 1px solid var(--line);
+  background: var(--surface-soft);
+  border-radius: var(--card-radius);
 }
 
 .home-legal__title {
@@ -160,125 +157,67 @@ const groups = computed<{ key: string; fields: LegalField[] }[]>(() => {
 
 .home-legal__trigger {
   display: flex;
-  gap: 1rem;
+  gap: 0.875rem;
   align-items: center;
-  justify-content: space-between;
   width: 100%;
-  padding: 1.5rem 0;
-  font: inherit;
-  font-size: var(--font-size-body);
-  font-weight: var(--font-weight-label);
-  line-height: 1.5;
+  padding: var(--legal-padding);
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 650;
+  line-height: 1.15;
   color: var(--ink);
   text-align: left;
+  letter-spacing: -0.03em;
   cursor: pointer;
   background: transparent;
   border: 0;
-  transition: color var(--motion-fast) ease;
+  border-radius: var(--card-radius);
 }
 
-.home-legal__trigger:focus-visible {
-  outline: 2px solid var(--card-accent);
-  outline-offset: 0.25rem;
+.home-legal__icon {
+  flex: none;
+  color: var(--muted);
 }
 
 .home-legal__toggle {
-  position: relative;
+  box-sizing: content-box;
   flex: none;
-  width: var(--legal-toggle-size);
-  height: var(--legal-toggle-size);
-  border: 1px solid var(--line);
+  padding: 0.5rem;
+  margin-inline-start: auto;
+  background: var(--surface);
   border-radius: 50%;
-  transition:
-    color var(--motion-fast) ease,
-    background-color var(--motion-fast) ease,
-    border-color var(--motion-fast) ease,
-    transform var(--motion-fast) var(--ease-out);
+  transition: transform var(--motion-state) var(--ease-out);
 }
 
-.home-legal__toggle::before,
-.home-legal__toggle::after {
-  position: absolute;
-  inset: 0;
-  width: 0.875rem;
-  height: 2px;
-  margin: auto;
-  content: '';
-  background: currentcolor;
-  border-radius: 1px;
-  transition:
-    opacity var(--motion-fast) var(--ease-out),
-    transform var(--motion-state) var(--ease-out);
-}
-
-.home-legal__toggle::after {
-  transform: rotate(90deg);
-}
-
-.home-legal__accordion--open .home-legal__toggle {
-  color: var(--page-background);
-  background-color: var(--card-accent);
-  border-color: var(--card-accent);
-}
-
-.home-legal__accordion--open .home-legal__toggle::after {
-  opacity: 0;
+.home-legal__trigger[aria-expanded='true'] .home-legal__toggle {
   transform: rotate(180deg);
-}
-
-.home-legal__trigger:active .home-legal__toggle {
-  transform: scale(0.94);
 }
 
 .home-legal__panel {
   display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition:
-    grid-template-rows var(--motion-state) var(--ease-out),
-    opacity var(--motion-fast) var(--ease-out);
-}
-
-.home-legal__accordion--open .home-legal__panel {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-
-.home-legal__clip {
-  min-height: 0;
-  overflow: hidden;
-}
-
-.home-legal__content {
-  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--legal-group-gap);
-  padding: 0.5rem 0.5rem 2rem;
-  transform: translateY(-0.375rem);
-  transition: transform var(--motion-state) var(--ease-out);
-}
-
-.home-legal__accordion--open .home-legal__content {
-  transform: translateY(0);
+  gap: 0.75rem;
+  padding: 0 var(--legal-padding) var(--legal-padding);
 }
 
 .home-legal__group {
   min-width: 0;
-  padding-top: var(--legal-group-gap);
-  border-top: 1px solid var(--line);
+  padding: var(--legal-padding);
+  background: var(--surface);
+  border-radius: calc(var(--card-radius) * 0.6);
 }
 
 .home-legal__group-title {
-  margin: 0 0 1.25rem;
-  font-size: var(--font-size-body);
-  font-weight: var(--font-weight-label);
-  line-height: 1.5;
+  margin: 0 0 1rem;
+  font-size: clamp(1.125rem, 1.75vw, 1.375rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
 }
 
 .home-legal__fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem 2rem;
+  gap: 1.125rem 1rem;
   margin: 0;
 }
 
@@ -286,40 +225,21 @@ const groups = computed<{ key: string; fields: LegalField[] }[]>(() => {
   grid-column: 1 / -1;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .home-legal__trigger:hover {
-    color: var(--card-accent);
-  }
-
-  .home-legal__trigger:hover .home-legal__toggle {
-    border-color: var(--card-accent);
+    color: var(--accent);
   }
 }
 
-@media (max-width: 1000px) {
-  .home-legal__content {
-    grid-template-columns: 1fr;
+@media (max-width: 780px) {
+  .home-legal__panel {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 430px) {
   .home-legal__fields {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-legal__toggle,
-  .home-legal__toggle::before,
-  .home-legal__toggle::after,
-  .home-legal__panel,
-  .home-legal__content {
-    transition: none;
-  }
-
-  .home-legal__content,
-  .home-legal__trigger:active .home-legal__toggle {
-    transform: none;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

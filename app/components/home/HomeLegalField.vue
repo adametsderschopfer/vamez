@@ -3,7 +3,7 @@ import { Check, Copy, CircleAlert } from 'lucide-vue-next'
 
 const props = defineProps<{ label: string; value: string; datetime?: string }>()
 const { t } = useI18n()
-const status = ref<'copied' | 'failed' | null>(null)
+const status = shallowRef<'copied' | 'failed' | null>(null)
 let resetTimer: ReturnType<typeof setTimeout> | undefined
 
 async function copyValue() {
@@ -30,7 +30,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
         type="button"
         class="legal-field__button"
         :class="{ 'legal-field__button--feedback': status }"
-        :aria-label="t('home.legal.copy', { field: label })"
+        :aria-label="`${t('home.legal.copy', { field: label })} — ${value}`"
         @click="copyValue"
       >
         <time v-if="datetime" :datetime="datetime">{{ value }}</time>
@@ -52,10 +52,10 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
 
 <style scoped>
 .legal-field__label {
-  font-size: var(--font-size-label);
-  font-weight: var(--font-weight-label);
+  font-size: 0.8125rem;
+  font-weight: 550;
   line-height: 1.5;
-  color: var(--ink-muted);
+  color: var(--muted);
 }
 
 .legal-field__content {
@@ -69,7 +69,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
   align-items: center;
   padding: 0;
   font: inherit;
-  font-size: var(--font-size-body);
+  font-size: 1rem;
   font-weight: var(--font-weight-body);
   line-height: 1.5;
   color: var(--ink);
@@ -82,7 +82,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
 }
 
 .legal-field__button:focus-visible {
-  outline: 2px solid var(--card-accent);
+  outline: 2px solid var(--accent);
   outline-offset: 0.25rem;
 }
 
@@ -91,7 +91,8 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
   flex: 0 0 1.125rem;
   width: 1.125rem;
   height: 1.125rem;
-  opacity: 0;
+  color: var(--muted);
+  opacity: 0.7;
   transition: opacity var(--motion-fast) var(--ease-out);
 }
 
@@ -108,7 +109,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
 
 .legal-field__button:hover,
 .legal-field__button--feedback {
-  color: var(--card-accent);
+  color: var(--accent);
 }
 
 .legal-field__status {
@@ -117,7 +118,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
   left: 0;
   font-size: 0.75rem;
   line-height: 1.5;
-  color: var(--card-accent);
+  color: var(--accent);
 }
 
 .copy-feedback-enter-active {

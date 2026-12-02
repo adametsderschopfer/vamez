@@ -16,7 +16,7 @@ let animation: Animation | undefined
 
 function slide(closing: boolean) {
   const frames = [
-    { transform: 'translateY(100%)', opacity: 0 },
+    { transform: 'translateY(2rem)', opacity: 0 },
     { transform: 'translateY(0)', opacity: 1 }
   ]
   animation = dialog.value?.animate(closing ? frames.reverse() : frames, {
@@ -153,28 +153,23 @@ onBeforeUnmount(() => {
   --dialog-padding: clamp(1.25rem, 4vw, 3rem);
 
   position: fixed;
-  inset: auto 0 0;
-  width: min(56rem, 100%);
+  inset: 0;
+  width: min(53rem, calc(100% - 2rem));
   max-width: 100%;
   max-height: 92dvh;
   padding: 0;
-  margin: 0 auto;
+  margin: auto;
   overscroll-behavior: contain;
   color: var(--ink);
-  scrollbar-width: none;
-  background: var(--card-surface);
-  border: 1px solid var(--line);
-  border-bottom: 0;
-  border-radius: 1.5rem 1.5rem 0 0;
-  box-shadow: 0 -1rem 5rem rgb(0 0 0 / 30%);
-}
-
-.project-dialog::-webkit-scrollbar {
-  display: none;
+  scrollbar-width: thin;
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--card-radius);
+  box-shadow: 0 2rem 6rem rgb(12 25 52 / 25%);
 }
 
 .project-dialog::backdrop {
-  background: rgb(0 0 0 / 65%);
+  background: rgb(12 25 52 / 55%);
   backdrop-filter: blur(6px);
 }
 
@@ -186,8 +181,10 @@ onBeforeUnmount(() => {
   gap: 1rem;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1rem;
-  background: var(--card-surface);
+  padding: 0.75rem 1rem 0.75rem var(--dialog-padding);
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
 }
 
 .project-dialog__close {
@@ -198,11 +195,11 @@ onBeforeUnmount(() => {
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  color: var(--ink-muted);
+  color: var(--muted);
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: 0.75rem;
+  border-radius: 50%;
   isolation: isolate;
   transition: color var(--motion-fast) ease;
 }
@@ -212,9 +209,9 @@ onBeforeUnmount(() => {
   inset: 0.25rem;
   z-index: -1;
   content: '';
-  background: color-mix(in srgb, var(--card-soft) 55%, transparent);
+  background: color-mix(in srgb, var(--surface-soft) 55%, transparent);
   border: 1px solid var(--line);
-  border-radius: 0.625rem;
+  border-radius: 50%;
   transition: background-color var(--motion-fast) ease;
 }
 
@@ -224,7 +221,7 @@ onBeforeUnmount(() => {
   }
 
   .project-dialog__close:hover::before {
-    background: var(--card-soft);
+    background: var(--surface-soft);
   }
 }
 
@@ -238,29 +235,32 @@ onBeforeUnmount(() => {
 }
 
 .project-dialog__title {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1rem;
   font-size: clamp(2rem, 4vw, 3.5rem);
   line-height: 1.1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
 }
 
 .project-dialog__text {
   margin: 0;
   line-height: 1.75;
-  color: var(--ink-muted);
+  color: var(--muted);
 }
 
 .project-dialog__facts {
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem 3rem;
+  padding: 1.25rem 1.5rem;
   margin: 2rem 0;
+  background: var(--surface-soft);
+  border-radius: 1.25rem;
 }
 
 .project-dialog__facts dt {
   margin-bottom: 0.5rem;
   font-size: 0.875rem;
-  color: var(--ink-muted);
+  color: var(--muted);
 }
 
 .project-dialog__facts dd {
@@ -292,8 +292,9 @@ onBeforeUnmount(() => {
 .project-dialog__stack li {
   padding: 0.5rem 0.75rem;
   font-size: 0.875rem;
-  background: var(--card-soft);
-  border-radius: 0.5rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 2rem;
 }
 
 .project-dialog__links {
@@ -307,6 +308,26 @@ onBeforeUnmount(() => {
   display: inline-flex;
   gap: 0.5rem;
   align-items: center;
-  color: var(--ink);
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--on-accent);
+  text-decoration: none;
+  background: var(--accent);
+  border-radius: 2rem;
+}
+
+.project-dialog__link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .project-dialog {
+    inset: auto 0 0;
+    width: 100%;
+    margin: 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+  }
 }
 </style>

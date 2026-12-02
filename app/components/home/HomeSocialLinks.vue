@@ -56,8 +56,8 @@ const socials = [
           </span>
           <ArrowUpRight
             class="home-socials__arrow"
-            :size="24"
-            :stroke-width="1.6"
+            :size="16"
+            :stroke-width="1.8"
             aria-hidden="true"
           />
         </a>
@@ -68,90 +68,99 @@ const socials = [
 
 <style scoped>
 .home-socials {
-  --socials-gap: 0.5rem;
-  --socials-padding: clamp(1rem, 2vw, 1.5rem);
-
+  display: grid;
+  gap: 1rem;
   min-width: 0;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
 }
 
 .home-socials__title {
-  margin: 0 0 1.25rem;
-  font-size: var(--font-size-label);
-  font-weight: 500;
-  color: var(--ink-muted);
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
 }
 
 .home-socials__list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--socials-gap);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
-.home-socials__item {
-  min-width: 0;
-}
-
 .home-socials__link {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
+  position: relative;
+  display: grid;
+  gap: 1.125rem;
+  align-content: space-between;
   height: 100%;
-  padding: var(--socials-padding);
+  padding: clamp(1rem, 1.8vw, 1.5rem);
   color: var(--ink);
   text-decoration: none;
-  background: var(--card-surface);
-  transition:
-    color var(--motion-fast) ease,
-    background-color var(--motion-fast) ease;
+  background: var(--surface-soft);
+  border-radius: calc(var(--card-radius) * 0.65);
+  transition: background-color var(--motion-fast) ease;
 }
 
 .home-socials__icon {
-  flex: none;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .home-socials__text {
   display: grid;
-  flex: 1;
-  gap: 0.375rem;
+  gap: 0.2rem;
   min-width: 0;
 }
 
 .home-socials__name {
-  font-size: var(--font-size-body);
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 650;
 }
 
 .home-socials__handle {
-  font-size: var(--font-size-label);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted);
   overflow-wrap: anywhere;
 }
 
 .home-socials__arrow {
-  flex: none;
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  color: var(--muted);
 }
 
-.home-socials__link:focus-visible {
-  outline: 2px solid var(--card-accent);
-  outline-offset: -2px;
-}
-
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .home-socials__link:hover {
-    color: var(--card-accent);
-    background: color-mix(in srgb, var(--card-accent) 12%, var(--card-surface));
+    color: var(--accent);
+    background: var(--accent-soft);
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .home-socials__list {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-socials__link {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.875rem;
+    align-items: center;
+    padding: 0.875rem 1rem;
+  }
+
+  .home-socials__arrow {
+    position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .home-socials__list {
+    grid-template-columns: 1fr;
   }
 }
 </style>

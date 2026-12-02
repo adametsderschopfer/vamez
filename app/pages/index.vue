@@ -10,17 +10,15 @@ import HomeFooter from '@/components/home/HomeFooter.vue'
 
 <template>
   <div id="top" class="home-page">
-    <div class="home-page__content">
-      <HomeHeader />
-      <main id="main-content">
-        <HomeHeroSection />
-        <HomeCompanyMarquee />
-        <HomePersonalProjectsSection />
-        <HomeContactSection />
-        <HomeLegalSection />
-      </main>
-      <HomeFooter />
-    </div>
+    <HomeHeader />
+    <main id="main-content">
+      <HomeHeroSection />
+      <HomeCompanyMarquee />
+      <HomePersonalProjectsSection />
+      <HomeContactSection />
+      <HomeLegalSection />
+    </main>
+    <HomeFooter />
   </div>
 </template>
 
@@ -29,11 +27,5 @@ import HomeFooter from '@/components/home/HomeFooter.vue'
   min-height: 100dvh;
   container-type: inline-size;
   background: var(--page-background);
-}
-
-.home-page__content {
-  width: min(100%, var(--content-width));
-  padding: 0 var(--page-gutter);
-  margin: 0 auto;
 }
 </style>

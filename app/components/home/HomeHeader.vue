@@ -1,41 +1,89 @@
 <script setup lang="ts">
+import { Menu, X } from 'lucide-vue-next'
 import SiteControls from './SiteControls.vue'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
-const { scrollToSection } = useSectionScroll()
+const route = useRoute()
+const assetBase = useRuntimeConfig().app.baseURL
+const menuOpen = shallowRef(false)
+const menuButton = useTemplateRef<HTMLButtonElement>('menuButton')
+const navigation = useTemplateRef<HTMLElement>('navigation')
+const isHome = computed(() => route.path === localePath('/'))
+const links = computed(() => [
+  { label: t('home.personalProjects.navigation'), to: localePath('/') + '#personal-projects' },
+  { label: t('home.cases.navigation'), to: localePath('/projects') },
+  { label: t('home.contacts.title'), to: localePath('/') + '#contacts' }
+])
+
+async function toggleMenu() {
+  menuOpen.value = !menuOpen.value
+  if (menuOpen.value) {
+    await nextTick()
+    navigation.value?.querySelector('a')?.focus()
+  }
+}
+
+function closeMenuOnEscape(event: KeyboardEvent) {
+  if (event.key !== 'Escape' || !menuOpen.value) return
+  menuOpen.value = false
+  menuButton.value?.focus()
+}
+
+function closeMenuOnBlur(event: FocusEvent) {
+  const header = event.currentTarget as HTMLElement
+  if (!header.contains(event.relatedTarget as Node | null)) menuOpen.value = false
+}
+
+watch(
+  () => route.fullPath,
+  () => {
+    menuOpen.value = false
+  }
+)
 </script>
 
 <template>
-  <header class="home-header">
-    <a
-      class="home-header__brand"
-      href="#top"
-      :aria-label="`Vamez — ${t('home.footer.backToTop')}`"
-      @click="scrollToSection('top', $event)"
-    >
-      vamez<span class="home-header__brand-dot">.</span>
-    </a>
-    <nav class="home-header__nav" :aria-label="t('home.navigation')">
-      <a
-        class="home-header__link home-header__link--section"
-        href="#personal-projects"
-        @click="scrollToSection('personal-projects', $event)"
+  <header class="home-header" @keydown="closeMenuOnEscape" @focusout="closeMenuOnBlur">
+    <div class="home-header__inner site-container">
+      <NuxtLink
+        class="home-header__brand"
+        :to="isHome ? localePath('/') + '#top' : localePath('/')"
+        :aria-label="`Vamez — ${t('nav.home')}`"
       >
-        {{ t('home.personalProjects.navigation') }}
-      </a>
-      <NuxtLink class="home-header__link" :to="localePath('/projects')">
-        {{ t('home.cases.navigation') }}
+        <img :src="assetBase + 'favicon.svg'" width="34" height="34" alt="" />
+        <span>vamez<span class="home-header__dot">.</span></span>
       </NuxtLink>
-      <a
-        class="home-header__link home-header__link--section"
-        href="#contacts"
-        @click="scrollToSection('contacts', $event)"
+      <nav
+        id="site-navigation"
+        ref="navigation"
+        class="home-header__nav"
+        :class="{ 'home-header__nav--open': menuOpen }"
+        :aria-label="t('home.navigation')"
       >
-        {{ t('home.contacts.title') }}
-      </a>
-    </nav>
-    <SiteControls />
+        <NuxtLink
+          v-for="link in links"
+          :key="link.to"
+          class="home-header__link"
+          :to="link.to"
+          @click="menuOpen = false"
+        >
+          {{ link.label }}
+        </NuxtLink>
+      </nav>
+      <SiteControls />
+      <button
+        ref="menuButton"
+        class="home-header__toggle"
+        type="button"
+        aria-controls="site-navigation"
+        :aria-expanded="menuOpen"
+        :aria-label="t(menuOpen ? 'controls.closeMenu' : 'controls.openMenu')"
+        @click="toggleMenu"
+      >
+        <component :is="menuOpen ? X : Menu" :size="20" aria-hidden="true" />
+      </button>
+    </div>
   </header>
 </template>
 
@@ -44,84 +92,96 @@ const { scrollToSection } = useSectionScroll()
   position: sticky;
   top: 0;
   z-index: 10;
+  background: var(--page-bg);
+}
+
+.home-header__inner {
+  position: relative;
   display: flex;
-  gap: var(--grid-gap);
+  gap: clamp(0.5rem, 2vw, 1.5rem);
   align-items: center;
   min-height: var(--header-height);
-  background: var(--page-background);
-  border-bottom: 1px solid var(--ink);
 }
 
 .home-header__brand {
-  font-size: 1.7rem;
-  font-weight: 800;
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-right: auto;
+  font-size: 1.75rem;
+  font-weight: 770;
   line-height: 1;
   color: var(--ink);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.07em;
   text-decoration: none;
 }
 
-.home-header__brand:hover,
-.home-header__brand:focus-visible {
-  color: var(--card-accent);
+.home-header__brand img {
+  border-radius: 0.65rem;
 }
 
-.home-header__brand-dot {
-  color: var(--card-accent);
+.home-header__dot {
+  color: var(--accent);
 }
 
 .home-header__nav {
   display: flex;
-  gap: clamp(1rem, 3vw, 3rem);
+  gap: clamp(0.75rem, 2vw, 1.625rem);
   align-items: center;
-  margin-left: auto;
 }
 
 .home-header__link {
-  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  font-size: var(--font-size-label);
-  font-weight: var(--font-weight-label);
+  font-size: 0.9375rem;
+  font-weight: 550;
   color: var(--ink);
   text-decoration: none;
 }
 
-.home-header__link::after {
-  position: absolute;
-  right: 0;
-  bottom: 0.4rem;
-  left: 0;
-  height: 1px;
-  content: '';
-  background: var(--card-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--motion-fast) var(--ease-out);
+.home-header__link:hover,
+.home-header__link:focus-visible {
+  color: var(--accent);
 }
 
-.home-header__link:focus-visible::after {
-  transform: scaleX(1);
+.home-header__toggle {
+  display: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--ink);
+  cursor: pointer;
+  background: var(--surface-soft);
+  border: 0;
+  border-radius: var(--control-radius);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .home-header__link:hover {
-    color: var(--card-accent);
+@media (max-width: 680px) {
+  .home-header__toggle {
+    display: grid;
   }
 
-  .home-header__link:hover::after {
-    transform: scaleX(1);
-  }
-}
-
-@media (max-width: 600px) {
-  .home-header__link--section {
+  .home-header__nav {
+    position: absolute;
+    inset: 100% 0 auto;
     display: none;
+    gap: 0;
+    align-items: stretch;
+    padding: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--control-radius);
+    box-shadow: 0 0.875rem 2rem rgb(15 32 60 / 12%);
   }
 
-  .home-header {
-    gap: 0.75rem;
+  .home-header__nav--open {
+    display: grid;
+  }
+
+  .home-header__link {
+    padding-inline: 1rem;
   }
 }
 </style>

@@ -52,9 +52,11 @@ const themeActionLabel = computed(() =>
 
   display: inline-flex;
   flex: none;
+  gap: 0.125rem;
   align-items: center;
   color: var(--ink);
-  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  border-radius: var(--control-radius);
 }
 
 .site-controls__button {
@@ -71,6 +73,7 @@ const themeActionLabel = computed(() =>
   cursor: pointer;
   background: transparent;
   border: 0;
+  border-radius: var(--control-radius);
   transition: transform var(--motion-fast) var(--ease-out);
 }
 
@@ -104,8 +107,8 @@ const themeActionLabel = computed(() =>
 }
 
 .site-controls__divider {
-  align-self: stretch;
   width: 1px;
+  height: 1.125rem;
   background: var(--line);
 }
 </style>

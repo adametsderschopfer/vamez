@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { ArrowDown } from 'lucide-vue-next'
-import HomeHeroPrimitives from './HomeHeroPrimitives.vue'
+import { ArrowDown, ArrowUpRight } from 'lucide-vue-next'
+import HomeHeroArtwork from './HomeHeroArtwork.vue'
 
 const { t, locale } = useI18n()
+const localePath = useLocalePath()
 const { scrollToSection } = useSectionScroll()
 const hero = useTemplateRef<HTMLElement>('hero')
 const name = useTemplateRef<HTMLElement>('name')
@@ -29,15 +30,10 @@ onMounted(() => {
 </script>
 
 <template>
-  <section ref="hero" class="home-hero" aria-labelledby="home-hero-title">
-    <div class="home-hero__body" :inert="entering">
-      <div class="home-hero__identity">
-        <div class="home-hero__signature">
-          <HomeHeroPrimitives />
-          <p class="home-hero__role" data-hero-enter data-hero-react="detail">
-            {{ t('home.hero.role') }}
-          </p>
-        </div>
+  <section ref="hero" class="home-hero site-container" aria-labelledby="home-hero-title">
+    <div class="home-hero__panel">
+      <div class="home-hero__body" :inert="entering">
+        <p class="home-hero__role" data-hero-enter>{{ t('home.hero.role') }}</p>
         <h1
           id="home-hero-title"
           ref="name"
@@ -65,61 +61,74 @@ onMounted(() => {
             ></span
           >
         </h1>
-      </div>
-      <div class="home-hero__summary">
-        <div class="home-hero__copy" data-hero-enter data-hero-react="detail">
+        <div class="home-hero__copy" data-hero-enter>
           <p class="home-hero__description">{{ t('home.hero.description') }}</p>
           <i18n-t keypath="home.hero.experience" tag="p" class="home-hero__detail" scope="global">
-            <template #duration>
-              <strong class="home-hero__experience">{{ experienceDuration }}</strong>
-            </template>
+            <template #duration>{{ experienceDuration }}</template>
           </i18n-t>
         </div>
-        <div class="home-hero__action" data-hero-enter data-hero-react="detail">
+        <div class="home-hero__actions" data-hero-enter>
+          <NuxtLink
+            class="home-hero__button home-hero__button--primary"
+            :to="localePath('/projects')"
+          >
+            {{ t('home.hero.projectsAction') }} <ArrowUpRight :size="19" aria-hidden="true" />
+          </NuxtLink>
           <a
-            class="home-hero__contact"
+            class="home-hero__button home-hero__button--secondary"
             href="#contacts"
             @click="scrollToSection('contacts', $event)"
           >
-            {{ t('home.hero.contactAction') }}
-            <ArrowDown
-              class="home-hero__contact-arrow"
-              :size="18"
-              :stroke-width="1.8"
-              aria-hidden="true"
-            />
+            {{ t('home.hero.contactAction') }} <ArrowDown :size="17" aria-hidden="true" />
           </a>
         </div>
       </div>
+      <HomeHeroArtwork />
     </div>
   </section>
 </template>
 
 <style scoped>
 .home-hero {
-  --hero-row-gap: clamp(1rem, 1.5vw, 1.5rem);
+  --hero-padding: clamp(1.5rem, 4.4vw, 4rem);
+  --hero-enter-delay: 0ms;
+}
 
-  padding-block: clamp(1.5rem, 3vw, 3rem);
+.home-hero__panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  align-items: center;
+  min-height: clamp(29rem, 40vw, 35rem);
+  overflow: hidden;
+  color: var(--hero-text);
+  background: var(--hero-blue);
+  border-radius: var(--card-radius);
+  isolation: isolate;
 }
 
 .home-hero__body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-  gap: var(--hero-row-gap) var(--grid-gap);
-  align-items: end;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding: var(--hero-padding) 0 var(--hero-padding) var(--hero-padding);
 }
 
-.home-hero__identity,
-.home-hero__summary {
-  display: grid;
-  gap: var(--hero-row-gap);
-  justify-items: start;
-}
-
-.home-hero__signature {
+.home-hero__role {
   display: flex;
-  gap: 0.875rem;
+  gap: 0.5rem;
   align-items: center;
+  margin: 0 0 clamp(1rem, 1.8vw, 1.625rem);
+  font-size: 0.9rem;
+  font-weight: 570;
+}
+
+.home-hero__role::before {
+  width: 0.525rem;
+  height: 0.525rem;
+  content: '';
+  background: var(--hero-action);
+  border-radius: 50%;
 }
 
 .home-hero__name {
@@ -127,121 +136,110 @@ onMounted(() => {
   justify-items: start;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 5.75vw, 5.75rem);
-  font-weight: 700;
-  line-height: 0.97;
-  letter-spacing: -0.04em;
+  font-size: clamp(3.25rem, 6.6vw, 6.125rem);
+  font-weight: 750;
+  line-height: 0.95;
+  letter-spacing: -0.068em;
 }
 
 .home-hero__first-name,
-.home-hero__last-name {
-  display: inline-block;
-}
-
+.home-hero__last-name,
 .home-hero__letter {
   display: inline-block;
 }
 
 .home-hero__first-name {
-  --hero-enter-delay: var(--motion-stagger);
+  --hero-enter-delay: 40ms;
 }
 
 .home-hero__last-name {
-  --hero-enter-delay: calc(var(--motion-stagger) * 2);
-}
-
-.home-hero__action {
-  --hero-enter-delay: calc(var(--motion-stagger) * 8);
-}
-
-.home-hero__role {
-  --hero-enter-delay: 0ms;
-
-  margin: 0;
-  font-size: var(--font-size-label);
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  --hero-enter-delay: 80ms;
 }
 
 .home-hero__copy {
-  --hero-enter-delay: calc(var(--motion-stagger) * 6);
+  --hero-enter-delay: 120ms;
 
   display: grid;
-  gap: clamp(0.75rem, 1vw, 1rem);
+  gap: 0.55rem;
+  max-width: 36rem;
+  margin-top: clamp(1.25rem, 2vw, 1.875rem);
 }
 
 .home-hero__description {
-  max-width: 31ch;
+  max-width: 26ch;
   margin: 0;
-  font-size: clamp(1.25rem, 1.85vw, 1.75rem);
-  font-weight: 550;
-  line-height: 1.22;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.15rem, 1.75vw, 1.55rem);
+  font-weight: 520;
+  line-height: 1.23;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 .home-hero__detail {
-  max-width: 44ch;
+  max-width: 36ch;
   margin: 0;
-  font-size: var(--font-size-label);
-  line-height: 1.5;
-  color: var(--ink-muted);
-  text-wrap: pretty;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--hero-secondary);
 }
 
-.home-hero__experience {
-  font-weight: 600;
-  color: var(--card-accent);
-  white-space: nowrap;
-}
+.home-hero__actions {
+  --hero-enter-delay: 160ms;
 
-.home-hero__contact {
-  display: inline-flex;
-  gap: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   align-items: center;
-  min-height: 2.75rem;
-  padding-inline: 0.875rem;
-  font-size: var(--font-size-label);
-  font-weight: var(--font-weight-label);
-  color: var(--card-accent);
+  margin-top: clamp(1.375rem, 2.3vw, 2.25rem);
+}
+
+.home-hero__button {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 620;
+  line-height: 1.2;
   text-decoration: none;
-  border: 1px solid var(--line);
-  border-radius: 0.375rem;
+  border-radius: var(--control-radius);
+  transition: background-color var(--motion-fast);
 }
 
-.home-hero__contact-arrow {
-  flex: none;
-  transition: transform var(--motion-fast) var(--ease-out);
+.home-hero__button--primary {
+  color: var(--hero-action-ink);
+  background: var(--hero-action);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .home-hero__contact:hover {
-    color: var(--ink);
-    border-color: currentcolor;
-  }
+.home-hero__button--secondary {
+  color: var(--hero-text);
+  background: rgb(0 17 79 / 27%);
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .home-hero__contact:hover .home-hero__contact-arrow {
-    transform: translateY(0.25rem);
-  }
+.home-hero__button--primary:hover {
+  background: #ffc49a;
+}
+
+.home-hero__button--secondary:hover {
+  background: rgb(0 17 79 / 48%);
+}
+
+.home-hero__button:focus-visible {
+  outline-color: var(--hero-text);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   [data-hero-enter] {
-    animation: hero-appear var(--motion-entrance) var(--ease-out) var(--hero-enter-delay) backwards;
-  }
-
-  .home-hero__contact:active {
-    transform: scale(0.97);
+    animation: hero-appear 500ms var(--ease-out) var(--hero-enter-delay) backwards;
   }
 }
 
 @keyframes hero-appear {
   from {
     opacity: 0;
-    transform: translateY(1.25rem);
+    transform: translateY(0.75rem);
   }
 
   to {
@@ -250,16 +248,36 @@ onMounted(() => {
   }
 }
 
-@media (max-width: 700px) {
-  .home-hero__body {
+@media (max-width: 740px) {
+  .home-hero__panel {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .home-hero__body {
+    padding: var(--hero-padding) var(--hero-padding) 0;
+  }
+
   .home-hero__name {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 0.22em;
-    font-size: clamp(2rem, 8.65vw, 3.5rem);
+    font-size: clamp(2.75rem, 10.8vw, 4.6rem);
+  }
+
+  .home-hero__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
+    align-items: stretch;
+    max-width: 21rem;
+  }
+
+  .home-hero__button {
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    padding-inline: 0.6rem;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .home-hero__button svg {
+    flex: none;
   }
 }
 </style>

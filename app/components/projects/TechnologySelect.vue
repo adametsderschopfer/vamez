@@ -134,9 +134,9 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside))
   padding: 0.65rem 1rem;
   color: var(--ink);
   cursor: pointer;
-  background: var(--card-surface);
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 0.75rem;
+  border-radius: 2rem;
   transition:
     border-color var(--motion-fast),
     background-color var(--motion-fast) ease;
@@ -148,7 +148,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside))
 }
 
 .technology-select__trigger--open {
-  border-color: var(--card-accent);
+  border-color: var(--accent);
 }
 
 .technology-select__chevron {
@@ -171,10 +171,10 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside))
   max-height: min(22rem, 50dvh);
   padding: 0.5rem;
   overflow-y: auto;
-  background: var(--card-surface);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 1rem;
-  box-shadow: 0 1rem 3rem rgb(0 0 0 / 25%);
+  box-shadow: 0 1rem 3rem color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
 .technology-select__option {
@@ -198,14 +198,14 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside))
   padding: 0.625rem 0.75rem;
   margin-bottom: 0.25rem;
   color: var(--ink);
-  background: var(--page-background);
+  background: var(--surface-soft);
   border: 1px solid var(--line);
   border-radius: 0.5rem;
 }
 
 .technology-select__option:focus-within,
 .technology-select__option:has(:checked) {
-  background: var(--card-soft);
+  background: var(--surface-soft);
 }
 
 .technology-select__checkbox {
@@ -213,20 +213,20 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside))
   width: 1rem;
   height: 1rem;
   margin: 0;
-  accent-color: var(--card-accent);
+  accent-color: var(--accent);
 }
 
 .technology-select__empty {
   padding: 0 0.75rem;
   font-size: 0.875rem;
-  color: var(--ink-muted);
+  color: var(--muted);
 }
 
 .technology-select__clear {
   width: 100%;
   padding: 0.625rem 0.75rem;
   font-size: 0.875rem;
-  color: var(--card-accent);
+  color: var(--accent);
   text-align: left;
   cursor: pointer;
   background: transparent;
@@ -235,7 +235,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside))
 }
 
 .technology-select__clear:disabled {
-  color: var(--ink-muted);
+  color: var(--muted);
   cursor: default;
 }
 
@@ -243,7 +243,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside))
   .technology-select__trigger:hover,
   .technology-select__option:hover,
   .technology-select__clear:enabled:hover {
-    background: var(--card-soft);
+    background: var(--surface-soft);
   }
 }
 

@@ -37,5 +37,15 @@
   "stack": ["Rust", "Iced", "Git", "GitHub Actions", "GitLab CI", "Nuxt", "TypeScript"],
   "url": "https://qiwe-code.ru/",
   "repositoryUrl": "https://github.com/iwe-code/iwe-code",
-  "logo": { "src": "/images/projects/qiwe-code.webp", "width": 96, "height": 96 }
+  "logo": { "src": "/images/projects/qiwe-code.webp", "width": 96, "height": 96 },
+  "preview": {
+    "kind": "app",
+    "src": "/images/projects/qiwe-code-workspace.webp",
+    "width": 1440,
+    "height": 1000,
+    "alt": {
+      "ru": "Редактор QIWE Code с деревом файлов и открытыми вкладками кода.",
+      "en": "QIWE Code showing a file tree and source code tabs."
+    }
+  }
 }

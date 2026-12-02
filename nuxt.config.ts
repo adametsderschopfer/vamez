@@ -58,13 +58,13 @@ export default defineNuxtConfig({
   app: {
     baseURL: appBaseURL,
     head: {
-      htmlAttrs: { 'data-theme': 'dark' },
+      htmlAttrs: { 'data-theme': 'light' },
       title: 'Vladislav Adamets',
       charset: 'utf-8',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'author', content: 'Vladislav Adamets' },
-        { name: 'theme-color', content: '#171717' },
+        { name: 'theme-color', content: '#ffffff' },
         { name: 'yandex-verification', content: '408e9c6c152e0036' }
       ],
       link: [

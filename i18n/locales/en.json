@@ -103,6 +103,7 @@
       "projectWebsite": "About the project"
     },
     "hero": {
+      "projectsAction": "View projects",
       "role": "Author and engineer.",
       "description": "I bring ideas to life through systems, code, and interfaces.",
       "experience": "For {duration}, I've been turning complex challenges into clear solutions.",
@@ -194,6 +195,7 @@
     }
   },
   "privacy": {
+    "contents": "Contents",
     "title": "Personal data processing policy",
     "description": "How vamez.ru processes visitor data and how to contact the controller.",
     "version": "Version dated 1 December 2026"
