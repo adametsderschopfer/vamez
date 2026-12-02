@@ -95,6 +95,9 @@ onMounted(() => {
 }
 
 .home-hero__panel {
+  --selection-background: var(--hero-text);
+  --selection-text: var(--hero-blue);
+
   position: relative;
   display: grid;
   grid-template-columns: 1.06fr 1fr;
@@ -209,6 +212,9 @@ onMounted(() => {
 }
 
 .home-hero__button--primary {
+  --selection-background: var(--hero-action-ink);
+  --selection-text: var(--hero-text);
+
   color: var(--hero-action-ink);
   background: var(--hero-action);
 }

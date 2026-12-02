@@ -3,7 +3,11 @@ defineProps<{ href?: string }>()
 </script>
 
 <template>
-  <component :is="href ? 'a' : 'article'" class="project-card-frame" :href="href">
+  <component
+    :is="href ? 'a' : 'article'"
+    class="project-card-frame"
+    v-bind="href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {}"
+  >
     <div class="project-card-frame__visual">
       <slot name="visual" />
     </div>

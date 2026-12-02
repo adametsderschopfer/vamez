@@ -61,6 +61,9 @@ onBeforeUnmount(() => clearTimeout(copyStatusTimer))
 }
 
 .home-contact-card__primary {
+  --selection-background: var(--hero-blue);
+  --selection-text: var(--hero-text);
+
   display: inline-flex;
   gap: 0.65rem;
   align-items: center;

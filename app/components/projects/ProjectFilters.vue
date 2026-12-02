@@ -120,6 +120,9 @@ async function removeTechnology(technology: string, index: number, event: MouseE
 }
 
 .project-filters__button[aria-pressed='true'] {
+  --selection-background: var(--on-accent);
+  --selection-text: var(--accent);
+
   color: var(--on-accent);
   background: var(--accent);
 }

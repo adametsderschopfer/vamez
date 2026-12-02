@@ -79,6 +79,9 @@ const themeActionLabel = computed(() =>
 
 .site-controls__button:focus-visible,
 .site-controls__button:active {
+  --selection-background: var(--on-accent);
+  --selection-text: var(--accent);
+
   color: var(--ink-on-accent);
   background: var(--card-accent);
 }
@@ -89,6 +92,9 @@ const themeActionLabel = computed(() =>
 
 @media (hover: hover) and (pointer: fine) {
   .site-controls__button:hover {
+    --selection-background: var(--on-accent);
+    --selection-text: var(--accent);
+
     color: var(--ink-on-accent);
     background: var(--card-accent);
   }

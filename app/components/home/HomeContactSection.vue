@@ -38,6 +38,9 @@ const { t } = useI18n()
 }
 
 .home-contact__panel {
+  --selection-background: var(--hero-text);
+  --selection-text: var(--hero-blue);
+
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);

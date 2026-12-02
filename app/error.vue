@@ -111,6 +111,9 @@ useHead(() => ({
 }
 
 .error-screen__home-link {
+  --selection-background: var(--on-accent);
+  --selection-text: var(--accent);
+
   display: inline-flex;
   gap: 0.5rem;
   align-items: center;
