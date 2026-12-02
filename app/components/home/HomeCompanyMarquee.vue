@@ -22,6 +22,15 @@ const companies = computed(() => [
     logoDark: '/images/companies/labteacher.svg',
     logoKind: 'symbol' as const,
     logoMonochrome: false
+  },
+  {
+    key: 'replaceapp',
+    name: t('home.companyMarquee.replaceapp'),
+    url: 'https://replaceapp.ru/',
+    logo: '/images/companies/replaceapp.webp',
+    logoDark: '/images/companies/replaceapp.webp',
+    logoKind: 'symbol' as const,
+    logoMonochrome: false
   }
 ])
 </script>

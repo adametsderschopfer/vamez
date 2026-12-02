@@ -21,7 +21,8 @@
   "home": {
     "companyMarquee": {
       "title": "Company collaborations",
-      "labteacher": "Teacher’s Lab"
+      "labteacher": "Teacher’s Lab",
+      "replaceapp": "ReplaceApp"
     },
     "legal": {
       "title": "Legal information",
