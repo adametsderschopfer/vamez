@@ -1,8 +1,8 @@
 {
-  "key": "iwe-code",
+  "key": "qiwe-code",
   "company": "personal",
   "order": 1,
-  "title": { "ru": "IWE Code", "en": "IWE Code" },
+  "title": { "ru": "QIWE Code", "en": "QIWE Code" },
   "description": {
     "ru": "Настольное приложение для работы с локальными проектами. Объединяет просмотр кода, историю Git, сравнение изменений и процессы сборки GitHub и GitLab.",
     "en": "A desktop workspace for local projects. Brings source previews, Git history, change comparisons, and GitHub and GitLab pipelines into one application."
@@ -35,7 +35,7 @@
     "en": "Designed and built the Rust and Iced application: workspaces, file previews, Git history, and pipeline integrations. Created the Nuxt website, automated package builds, and the update mechanism."
   },
   "stack": ["Rust", "Iced", "Git", "GitHub Actions", "GitLab CI", "Nuxt", "TypeScript"],
-  "url": "https://iwe-code.ru/",
-  "repositoryUrl": "https://github.com/adametsderschopfer/iwe-code",
-  "logo": { "src": "/images/projects/iwe-code.webp", "width": 144, "height": 144 }
+  "url": "https://qiwe-code.ru/",
+  "repositoryUrl": "https://github.com/iwe-code/iwe-code",
+  "logo": { "src": "/images/projects/qiwe-code.webp", "width": 96, "height": 96 }
 }

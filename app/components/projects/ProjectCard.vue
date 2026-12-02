@@ -48,7 +48,7 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
         >
           {{ project.title[language] }}
           <Sparkles
-            v-if="project.key === 'iwe-code'"
+            v-if="project.key === 'qiwe-code'"
             class="project-card__sparkles"
             aria-hidden="true"
           />
