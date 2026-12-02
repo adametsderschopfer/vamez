@@ -90,37 +90,22 @@ const companies = computed(() => [
   --marquee-cycle: 42s;
 
   display: grid;
-  grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
-  gap: var(--grid-gap);
-  align-items: center;
-  padding-block: var(--grid-gap);
-  margin-bottom: var(--section-space);
-  border-block: 1px solid var(--line);
+  gap: clamp(0.5rem, 1vw, 1rem);
+  padding-block-start: clamp(1.25rem, 3vw, 3rem);
 }
 
 .company-marquee__title {
   margin: 0;
-  font-size: var(--font-size-body);
+  font-size: clamp(1.125rem, 2vw, 1.625rem);
   font-weight: var(--font-weight-label);
-  line-height: 1.4;
-  color: var(--ink-muted);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 .company-marquee__viewport {
   container-type: inline-size;
   overflow: clip;
-}
-
-@media (max-width: 42rem) {
-  .company-marquee {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
-  }
-
-  .company-marquee__title {
-    font-size: var(--font-size-label);
-  }
 }
 
 .company-marquee__track {
