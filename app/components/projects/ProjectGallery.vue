@@ -1,16 +1,13 @@
 <script setup lang="ts">
-import type { WorkCase, WorkProject } from '@/types/workCases'
 import CompanyRail from './CompanyRail.vue'
 import ProjectFilters from './ProjectFilters.vue'
 import ProjectCard from './ProjectCard.vue'
-import ProjectDialog from './ProjectDialog.vue'
 
 const { t } = useI18n()
 const { data: companies, error } = await useWorkCases()
 if (error.value) throw createError(error.value)
 const kind = shallowRef('all')
 const selectedTechnologies = shallowRef<string[]>([])
-const selected = shallowRef<{ project: WorkProject; company: WorkCase } | null>(null)
 const root = useTemplateRef<HTMLElement>('root')
 const technologies = computed(() =>
   [
@@ -72,19 +69,13 @@ const { active, navigate } = useCompanyScroll(root, () =>
           </h2>
           <ul class="project-gallery__grid">
             <li v-for="project in company.projects" :key="project.key">
-              <ProjectCard :project="project" @select="selected = { project, company }" />
+              <ProjectCard :project="project" />
             </li>
           </ul>
         </section>
       </div>
     </div>
     <p v-else class="project-gallery__empty">{{ t('portfolio.empty') }}</p>
-    <ProjectDialog
-      v-if="selected"
-      :project="selected.project"
-      :company="selected.company"
-      @close="selected = null"
-    />
   </div>
 </template>
 
@@ -100,7 +91,7 @@ const { active, navigate } = useCompanyScroll(root, () =>
 
 .project-gallery__layout {
   display: grid;
-  grid-template-columns: minmax(12rem, 0.28fr) minmax(0, 1fr);
+  grid-template-columns: minmax(13.5rem, 0.3fr) minmax(0, 1fr);
   gap: var(--gallery-gap);
   align-items: start;
 }

@@ -10,10 +10,6 @@
     "ru": "С фермерского рынка домой. В приложении можно собрать корзину из свежих овощей, выпечки и фермерских продуктов или заказать готовые блюда с доставкой.",
     "en": "From the farmers’ market to your door. Shop for fresh produce, bread, and other farm goods, or order prepared meals for delivery."
   },
-  "contribution": {
-    "ru": "Самостоятельно разработал приложение на React Native. Для управления состоянием использовал MobX.",
-    "en": "Built the app independently with React Native and used MobX for state management."
-  },
   "stack": ["React Native", "MobX"],
   "url": "https://apps.apple.com/by/app/id6488028713?l=ru",
   "preview": {

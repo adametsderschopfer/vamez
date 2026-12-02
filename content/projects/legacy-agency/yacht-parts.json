@@ -10,10 +10,6 @@
     "ru": "Интернет-магазин запчастей и оборудования для яхт и катеров.",
     "en": "An online store for yacht and boat parts and equipment."
   },
-  "contribution": {
-    "ru": "Доработал шапку сайта, карточку товара, мобильное меню и корзину.",
-    "en": "Updated the site header, product page, mobile menu, and cart."
-  },
   "stack": ["1С-Битрикс", "PHP", "JavaScript", "CSS"],
   "preview": {
     "src": "/images/projects/legacy-yacht-parts.webp",

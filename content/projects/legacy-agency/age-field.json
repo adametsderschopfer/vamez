@@ -10,10 +10,6 @@
     "ru": "Приложение показывает возраст и знак зодиака клиента по дате рождения в карточке Битрикс24.",
     "en": "The app displays a customer’s age and zodiac sign from their birth date in Bitrix24."
   },
-  "contribution": {
-    "ru": "Добавил вывод знака зодиака и доработал интерфейс поля.",
-    "en": "Added the zodiac sign and updated the field’s interface."
-  },
   "stack": ["Битрикс24", "JavaScript"],
   "preview": {
     "src": "/images/projects/legacy-age-field.webp",

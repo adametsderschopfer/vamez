@@ -10,10 +10,6 @@
     "ru": "Модуль переводит учтённые часы в стоимость работ по заданным ставкам. В отчёте можно увидеть, сколько времени и денег ушло на проект. Разбивка по сотрудникам помогает понять, из чего сложилась итоговая сумма.",
     "en": "The module calculates labor cost from logged hours and hourly rates. The report shows how much time and money went into a project. A breakdown by employee shows how the total was calculated."
   },
-  "contribution": {
-    "ru": "Вёл проект и разработал представления отчёта по проектам и сотрудникам. Добавил выбор периода и форму настройки общих и проектных ставок сотрудников.",
-    "en": "I managed the project and built the project and employee report views. I added a date range selector and a form for setting base and project-specific employee rates."
-  },
   "stack": ["Vue 3", "TypeScript", "Pinia", "Vue Router", "Sass", "Vite"],
   "url": "https://www.bitrix24.ru/apps/app/dbogdanoff.superreport/",
   "label": {

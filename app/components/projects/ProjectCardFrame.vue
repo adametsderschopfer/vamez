@@ -1,16 +1,16 @@
 <script setup lang="ts">
-defineProps<{ interactive?: boolean }>()
+defineProps<{ href?: string }>()
 </script>
 
 <template>
-  <article class="project-card-frame" :class="{ 'project-card-frame--interactive': interactive }">
+  <component :is="href ? 'a' : 'article'" class="project-card-frame" :href="href">
     <div class="project-card-frame__visual">
       <slot name="visual" />
     </div>
     <div v-if="$slots.default" class="project-card-frame__body">
       <slot />
     </div>
-  </article>
+  </component>
 </template>
 
 <style scoped>
@@ -27,6 +27,7 @@ defineProps<{ interactive?: boolean }>()
   padding: 0;
   color: var(--ink);
   text-align: left;
+  text-decoration: none;
   background: var(--surface-soft);
   border: 1px var(--project-card-border-style, solid) var(--project-card-border, transparent);
   border-radius: var(--project-card-radius);
@@ -52,7 +53,7 @@ defineProps<{ interactive?: boolean }>()
 }
 
 @media (hover: hover) {
-  .project-card-frame--interactive:hover {
+  .project-card-frame[href]:hover {
     border-color: var(--accent);
     box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--accent) 10%, transparent);
   }

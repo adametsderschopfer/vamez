@@ -1,13 +1,24 @@
 <script setup lang="ts">
-import type { WorkProject } from '@/types/workCases'
 import ProjectCard from '@/components/projects/ProjectCard.vue'
-import ProjectDialog from '@/components/projects/ProjectDialog.vue'
 import HomeUpcomingProjectCard from './HomeUpcomingProjectCard.vue'
 
 const { t } = useI18n()
-const selected = shallowRef<WorkProject | null>(null)
 const { data: projects, error } = await useAsyncData('personal-projects', () =>
-  queryCollection('projects').where('company', '=', 'personal').order('order', 'ASC').all()
+  queryCollection('projects')
+    .where('company', '=', 'personal')
+    .order('order', 'ASC')
+    .select(
+      'key',
+      'company',
+      'title',
+      'description',
+      'preview',
+      'logo',
+      'label',
+      'url',
+      'isPlaceholder'
+    )
+    .all()
 )
 
 if (error.value) throw createError(error.value)
@@ -37,7 +48,7 @@ function emptySlots(columns: number) {
         class="personal-projects__item"
         :data-project="project.key"
       >
-        <ProjectCard :project="project" show-website @select="selected = project" />
+        <ProjectCard :project="project" show-website />
       </li>
       <li
         v-for="slot in emptySlots(4)"
@@ -48,7 +59,6 @@ function emptySlots(columns: number) {
         <HomeUpcomingProjectCard />
       </li>
     </ul>
-    <ProjectDialog v-if="selected" :project="selected" @close="selected = null" />
   </section>
 </template>
 

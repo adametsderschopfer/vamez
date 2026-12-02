@@ -1,10 +1,23 @@
 <script setup lang="ts">
 import { ChevronDown } from 'lucide-vue-next'
-import type { WorkCase } from '@/types/workCases'
+import type { WorkCase, WorkProject } from '@/types/workCases'
 import HomeCaseLogo from '@/components/home/HomeCaseLogo.vue'
 import DevelopmentBadge from './DevelopmentBadge.vue'
 
-defineProps<{ companies: WorkCase[]; active: string }>()
+type RailCompany = Pick<
+  WorkCase,
+  | 'key'
+  | 'name'
+  | 'role'
+  | 'period'
+  | 'developmentMode'
+  | 'logo'
+  | 'logoDark'
+  | 'logoKind'
+  | 'logoMonochrome'
+> & { projects: Pick<WorkProject, 'key'>[] }
+
+defineProps<{ companies: RailCompany[]; active: string }>()
 const emit = defineEmits<{ navigate: [key: string] }>()
 const { t, locale } = useI18n()
 const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
@@ -44,20 +57,22 @@ function selectCompany(event: Event) {
         "
         @click="$emit('navigate', company.key)"
       >
-        <span class="company-rail__mark" aria-hidden="true"
-          ><HomeCaseLogo
-            :src="company.key === 'mozen' ? '/images/companies/mozen-mark-ink.svg' : company.logo"
-            :src-dark="
-              company.key === 'mozen' ? '/images/companies/mozen-mark.svg' : company.logoDark
-            "
-            :name="company.name"
-            :kind="company.key === 'mozen' ? 'symbol' : company.logoKind"
-            :monochrome="company.logoMonochrome"
-            compact
-          />
+        <span class="company-rail__heading">
+          <span v-if="company.logo" class="company-rail__mark" aria-hidden="true">
+            <HomeCaseLogo
+              :src="company.key === 'mozen' ? '/images/companies/mozen-mark-ink.svg' : company.logo"
+              :src-dark="
+                company.key === 'mozen' ? '/images/companies/mozen-mark.svg' : company.logoDark
+              "
+              :name="company.name"
+              :kind="company.key === 'mozen' ? 'symbol' : company.logoKind"
+              :monochrome="company.logoMonochrome"
+              compact
+            />
+          </span>
+          <strong class="company-rail__name">{{ company.name }}</strong>
         </span>
         <span class="company-rail__details">
-          <strong>{{ company.name }}</strong>
           <span v-if="company.role">{{ company.role[language] }}</span>
           <span v-if="company.period">{{ company.period[language] }}</span>
           <DevelopmentBadge v-if="company.developmentMode" :mode="company.developmentMode" />
@@ -77,7 +92,7 @@ function selectCompany(event: Event) {
 
 .company-rail__panel {
   display: grid;
-  gap: 0.25rem;
+  gap: 0.5rem;
   max-height: calc(100dvh - var(--header-height) - 2rem);
   padding: 0.5rem;
   overflow-y: auto;
@@ -91,37 +106,56 @@ function selectCompany(event: Event) {
 
 .company-rail__item {
   display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  gap: 0.75rem;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
   width: 100%;
-  padding: 1rem 0.75rem;
+  padding: 1rem;
   color: var(--muted);
   text-align: left;
+  overflow-wrap: anywhere;
   cursor: pointer;
-  background: transparent;
-  border: 0;
+  background: var(--surface);
+  border: 1px solid transparent;
   border-radius: 1rem;
-  transition: background-color var(--motion-fast) ease;
+  transition:
+    border-color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease;
 }
 
-.company-rail__item:hover,
+.company-rail__item:hover {
+  border-color: var(--line);
+}
+
 .company-rail__item[aria-current='true'] {
-  background: var(--surface);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .company-rail__item:focus-visible {
   outline-offset: -2px;
 }
 
-.company-rail__mark {
+.company-rail__heading {
   display: grid;
-  place-items: center;
-  min-height: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.company-rail__mark {
+  display: flex;
+  align-items: center;
+  width: min(100%, 6.5rem);
+  height: 2rem;
 }
 
 .company-rail__mark :deep(.case-logo) {
-  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+}
+
+.company-rail__mark :deep(.case-logo__image) {
+  object-position: left center;
 }
 
 .company-rail__details {
@@ -132,13 +166,13 @@ function selectCompany(event: Event) {
   line-height: 1.4;
 }
 
-.company-rail__details strong {
+.company-rail__name {
   font-size: 1rem;
   line-height: 1.2;
   color: var(--ink);
 }
 
-.company-rail__item[aria-current='true'] strong {
+.company-rail__item[aria-current='true'] .company-rail__name {
   color: var(--accent);
 }
 
@@ -162,12 +196,15 @@ function selectCompany(event: Event) {
     width: 100%;
     height: var(--company-picker-height);
     padding-inline: 1rem 2.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
     font: inherit;
     font-weight: 600;
     color: var(--ink);
+    white-space: nowrap;
     appearance: none;
     cursor: pointer;
-    background: var(--surface);
+    background: var(--surface-soft);
     border: 1px solid var(--line);
     border-radius: 1rem;
   }

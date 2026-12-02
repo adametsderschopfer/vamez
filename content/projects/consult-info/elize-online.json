@@ -10,10 +10,6 @@
     "ru": "Мобильный магазин косметики и парфюмерии сети «Элизэ». В приложении можно найти любимые средства, применить купон в корзине и показать дисконтную карту на кассе.",
     "en": "A mobile cosmetics and fragrance store for the Elize retail chain. Find your favorites, apply coupons at checkout, and show your digital discount card in store."
   },
-  "contribution": {
-    "ru": "Самостоятельно разработал приложение на React Native. Для управления состоянием использовал MobX.",
-    "en": "Built the app independently with React Native and used MobX for state management."
-  },
   "stack": ["React Native", "MobX"],
   "url": "https://apps.apple.com/ru/app/%D1%8D%D0%BB%D0%B8%D0%B7%D1%8D-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD/id6760475268",
   "preview": {

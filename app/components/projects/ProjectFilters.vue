@@ -88,10 +88,9 @@ async function removeTechnology(technology: string, index: number, event: MouseE
   grid-template-columns: max-content minmax(0, 1fr) max-content;
   gap: 0 var(--filters-gap);
   align-items: center;
-  padding: clamp(0.625rem, 2vw, 1rem);
-  margin-block: clamp(1rem, 2vw, 1.5rem) clamp(2rem, 4vw, 3rem);
-  background: var(--surface-soft);
-  border-radius: 1.5rem;
+  padding-block: 0.875rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 3rem);
+  border-block: 1px solid var(--line);
 }
 
 .project-filters__kinds {
@@ -99,8 +98,8 @@ async function removeTechnology(technology: string, index: number, event: MouseE
   grid-area: kinds;
   gap: 0.25rem;
   padding: 0.25rem;
-  background: var(--surface);
-  border-radius: 2rem;
+  background: var(--surface-soft);
+  border-radius: var(--control-radius);
 }
 
 .project-filters__button {
@@ -116,7 +115,7 @@ async function removeTechnology(technology: string, index: number, event: MouseE
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: 2rem;
+  border-radius: calc(var(--control-radius) - 0.25rem);
   transition: background-color var(--motion-fast) ease;
 }
 
@@ -178,7 +177,7 @@ async function removeTechnology(technology: string, index: number, event: MouseE
   color: var(--muted);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .project-filters {
     grid-template-areas:
       'kinds kinds'

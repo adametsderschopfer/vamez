@@ -4,14 +4,30 @@ import type { WorkProject } from '@/types/workCases'
 import HomeProjectPreview from '@/components/home/HomeProjectPreview.vue'
 import ProjectCardFrame from './ProjectCardFrame.vue'
 
-defineProps<{ project: WorkProject; showWebsite?: boolean }>()
-defineEmits<{ select: [] }>()
+type ProjectSummary = Pick<
+  WorkProject,
+  | 'key'
+  | 'company'
+  | 'title'
+  | 'description'
+  | 'preview'
+  | 'logo'
+  | 'label'
+  | 'url'
+  | 'isPlaceholder'
+>
+
+defineProps<{ project: ProjectSummary; showWebsite?: boolean }>()
 const { t, locale } = useI18n()
 const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
 </script>
 
 <template>
-  <ProjectCardFrame class="project-card" interactive>
+  <ProjectCardFrame
+    class="project-card"
+    :href="project.url"
+    :aria-label="project.url ? project.title[language] : undefined"
+  >
     <template #visual>
       <HomeProjectPreview
         v-if="project.preview"
@@ -28,7 +44,9 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
         />
         <span v-else>{{ project.title[language] }}</span>
       </div>
-      <span class="project-card__open" aria-hidden="true"><ArrowUpRight :size="22" /></span>
+      <span v-if="project.url" class="project-card__open" aria-hidden="true"
+        ><ArrowUpRight :size="22"
+      /></span>
     </template>
     <template #default>
       <span v-if="project.isPlaceholder" class="project-card__meta">{{
@@ -38,30 +56,17 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
         {{ project.label[language] }}
       </span>
       <h3 class="project-card__title">
-        <button
-          class="project-card__trigger"
-          type="button"
-          aria-haspopup="dialog"
-          @click="$emit('select')"
-        >
-          {{ project.title[language] }}
-          <Sparkles
-            v-if="project.key === 'qiwe-code'"
-            class="project-card__sparkles"
-            aria-hidden="true"
-          />
-        </button>
+        {{ project.title[language] }}
+        <Sparkles
+          v-if="project.key === 'qiwe-code'"
+          class="project-card__sparkles"
+          aria-hidden="true"
+        />
       </h3>
-      <a
-        v-if="showWebsite && project.url"
-        class="project-card__website"
-        :href="project.url"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <span v-if="showWebsite && project.url" class="project-card__website" aria-hidden="true">
         {{ t('home.personalProjects.visitWebsite') }}
         <ArrowUpRight :size="16" aria-hidden="true" />
-      </a>
+      </span>
       <p class="project-card__description">{{ project.description[language] }}</p>
     </template>
   </ProjectCardFrame>
@@ -115,36 +120,7 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
   letter-spacing: -0.035em;
 }
 
-.project-card__trigger {
-  padding: 0;
-  font: inherit;
-  color: inherit;
-  text-align: inherit;
-  cursor: pointer;
-  background: none;
-  border: 0;
-}
-
-.project-card__trigger::after {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  content: '';
-  border-radius: var(--project-card-radius);
-}
-
-.project-card__trigger:focus-visible {
-  outline: none;
-}
-
-.project-card__trigger:focus-visible::after {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 .project-card__website {
-  position: relative;
-  z-index: 2;
   display: inline-flex;
   gap: 0.35rem;
   align-items: center;
@@ -153,6 +129,7 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
   font-size: var(--font-size-meta);
   font-weight: var(--font-weight-label);
   color: var(--accent);
+  text-decoration: underline;
 }
 
 .project-card__sparkles {

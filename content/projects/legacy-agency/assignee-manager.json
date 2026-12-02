@@ -10,10 +10,6 @@
     "ru": "Интерфейс для массовой и запланированной смены ответственных в Битрикс24.",
     "en": "An interface for bulk and scheduled reassignment in Bitrix24."
   },
-  "contribution": {
-    "ru": "Разработал форму выбора сотрудников и даты. Добавил список операций со статусами, фильтрацией и сортировкой.",
-    "en": "Built the employee and date selection form. Added an operation list with statuses, filters, and sorting."
-  },
   "stack": ["Vue 3", "TypeScript", "Битрикс24"],
   "preview": {
     "src": "/images/projects/legacy-assignee-manager.webp",
