@@ -144,6 +144,12 @@ const { active, navigate } = useCompanyScroll(root, () =>
   border-radius: var(--card-radius);
 }
 
+@media (min-width: 1280px) {
+  .project-gallery__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 799px) {
   .project-gallery__layout {
     grid-template-columns: minmax(0, 1fr);

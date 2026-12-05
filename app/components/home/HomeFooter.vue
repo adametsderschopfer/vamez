@@ -20,9 +20,14 @@ const year = new Date().getFullYear()
     </div>
     <div class="home-footer__meta">
       <span>© {{ year }} · {{ t('footer.rightsReserved') }}</span>
-      <NuxtLink class="home-footer__privacy" :to="localePath('/privacy')">
-        {{ t('privacy.title') }}
-      </NuxtLink>
+      <div class="home-footer__links">
+        <NuxtLink class="home-footer__link" :to="localePath('/legal')">
+          {{ t('home.legal.title') }}
+        </NuxtLink>
+        <NuxtLink class="home-footer__link" :to="localePath('/privacy')">
+          {{ t('privacy.title') }}
+        </NuxtLink>
+      </div>
     </div>
   </footer>
 </template>
@@ -79,7 +84,13 @@ const year = new Date().getFullYear()
   color: var(--muted);
 }
 
-.home-footer__privacy {
+.home-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.home-footer__link {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -93,7 +104,7 @@ const year = new Date().getFullYear()
     background: var(--accent-soft);
   }
 
-  .home-footer__privacy:hover {
+  .home-footer__link:hover {
     color: var(--accent);
     text-decoration: underline;
   }

@@ -27,6 +27,10 @@ onNuxtReady(() => {
 const localeLanguage = computed(() => (locale.value === 'ru' ? 'ru-RU' : 'en-US'))
 const pageMeta = computed(() => {
   switch (route.meta.seoPage) {
+    case 'links':
+      return { title: 'links.title', description: 'links.description', type: 'CollectionPage' }
+    case 'legal':
+      return { title: 'home.legal.title', description: 'home.legal.description', type: 'WebPage' }
     case 'privacy':
       return { title: 'privacy.title', description: 'privacy.description', type: 'WebPage' }
     case 'projects':

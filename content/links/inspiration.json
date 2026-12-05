@@ -1,0 +1,111 @@
+{
+  "key": "inspiration",
+  "order": 2,
+  "name": {
+    "ru": "Вдохновение для дизайна",
+    "en": "Design inspiration"
+  },
+  "links": [
+    {
+      "name": "Landingfolio",
+      "url": "https://landingfolio.com/"
+    },
+    {
+      "name": "Layers",
+      "url": "https://layers.to/"
+    },
+    {
+      "name": "Mobbin",
+      "url": "https://mobbin.com/"
+    },
+    {
+      "name": "Retro.design",
+      "url": "https://retro.design/"
+    },
+    {
+      "name": "MotionSites",
+      "url": "https://motionsites.ai/"
+    },
+    {
+      "name": "Navbar Gallery",
+      "url": "https://navbar.gallery/"
+    },
+    {
+      "name": "Footer Design",
+      "url": "https://footer.design/"
+    },
+    {
+      "name": "CTA.gallery",
+      "url": "https://cta.gallery/"
+    },
+    {
+      "name": "404s",
+      "url": "https://404s.design/"
+    },
+    {
+      "name": "Unsection",
+      "url": "https://unsection.com/"
+    },
+    {
+      "name": "Bento Grids",
+      "url": "https://bentogrids.com/"
+    },
+    {
+      "name": "60fps",
+      "url": "https://60fps.design/"
+    },
+    {
+      "name": "Hoverstat.es",
+      "url": "https://hoverstat.es/"
+    },
+    {
+      "name": "Landing Love",
+      "url": "https://landing.love/"
+    },
+    {
+      "name": "Siteinspire",
+      "url": "https://siteinspire.com/"
+    },
+    {
+      "name": "Minimal Gallery",
+      "url": "https://minimal.gallery/"
+    },
+    {
+      "name": "Dark Mode Design",
+      "url": "https://www.darkmodedesign.com/"
+    },
+    {
+      "name": "Landbook",
+      "url": "https://land-book.com/"
+    },
+    {
+      "name": "One Page Love",
+      "url": "https://onepagelove.com/"
+    },
+    {
+      "name": "Fonts In Use",
+      "url": "https://fontsinuse.com/"
+    },
+    {
+      "name": "Httpster",
+      "url": "https://httpster.net/"
+    },
+    {
+      "name": "Lapa Ninja",
+      "url": "https://lapa.ninja/"
+    },
+    {
+      "name": "Best Website Gallery",
+      "url": "https://bestwebsite.gallery/"
+    },
+    {
+      "url": "https://b2b.aviasales.ru/",
+      "tags": [
+        {
+          "ru": "шедевр",
+          "en": "masterpiece"
+        }
+      ]
+    }
+  ]
+}

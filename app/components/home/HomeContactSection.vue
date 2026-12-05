@@ -34,7 +34,7 @@ const { t } = useI18n()
 
   display: grid;
   gap: clamp(1.75rem, 3vw, 2.5rem);
-  margin-block-start: var(--section-gap);
+  margin-block: var(--section-gap) var(--grid-gap);
 }
 
 .home-contact__panel {

@@ -35,14 +35,14 @@ onBeforeUnmount(() => clearTimeout(copyStatusTimer))
       <ArrowUpRight :size="19" :stroke-width="2" aria-hidden="true" />
     </a>
     <div class="home-contact-card__email">
-      <a class="home-contact-card__email-link" :href="`mailto:${email}`">{{ email }}</a>
       <button
         class="home-contact-card__copy"
         type="button"
         :title="t('home.contact.copyEmail')"
-        :aria-label="t('home.contact.copyEmail')"
+        :aria-label="`${t('home.contact.copyEmail')} — ${email}`"
         @click="copyEmail"
       >
+        <span>{{ email }}</span>
         <component :is="copyStatus === 'copied' ? Check : Copy" :size="18" aria-hidden="true" />
       </button>
       <span class="home-contact-card__status" role="status" aria-live="polite">
@@ -84,28 +84,21 @@ onBeforeUnmount(() => clearTimeout(copyStatusTimer))
   max-width: 100%;
 }
 
-.home-contact-card__email-link {
+.home-contact-card__copy {
   display: inline-flex;
+  gap: 0.75rem;
   align-items: center;
+  max-width: 100%;
   min-height: 2.75rem;
+  padding: 0;
   font-size: clamp(0.875rem, 1.4vw, 1rem);
   font-weight: 550;
   color: inherit;
   overflow-wrap: anywhere;
-  text-decoration: none;
-}
-
-.home-contact-card__copy {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  color: inherit;
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: 50%;
+  border-radius: 0.25rem;
 }
 
 .home-contact-card__status {
@@ -125,12 +118,8 @@ onBeforeUnmount(() => clearTimeout(copyStatusTimer))
     background: var(--hero-secondary);
   }
 
-  .home-contact-card__email-link:hover {
-    text-decoration: underline;
-  }
-
   .home-contact-card__copy:hover {
-    background: rgb(255 255 255 / 15%);
+    text-decoration: underline;
   }
 }
 </style>

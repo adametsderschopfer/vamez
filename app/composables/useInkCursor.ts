@@ -85,6 +85,7 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
     let pressed = false
     let pressUntil = 0
     let cursorScale = 1
+    let hoverScale = 1
     let targetShape: 'idle' | 'hand' | 'text' = 'idle'
     let pointerProgress = 0
     let textProgress = 0
@@ -97,6 +98,7 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
       pressed = false
       pressUntil = 0
       cursorScale = 1
+      hoverScale = 1
       targetShape = 'idle'
       pointerProgress = 0
       textProgress = 0
@@ -113,8 +115,9 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
       const blend = 1 - Math.exp(-elapsed / response)
       pointerProgress = approachWeight(pointerProgress, targetShape === 'hand', blend)
       textProgress = approachWeight(textProgress, targetShape === 'text', blend)
-      const targetScale =
+      const pressScale =
         pressed || time < pressUntil ? 1 + (pressedScale - 1) * (1 - textProgress) : 1
+      const targetScale = hoverScale * pressScale
       cursorScale += (targetScale - cursorScale) * (1 - Math.exp(-elapsed / pressResponse))
       let path = idlePath
       if (textProgress === 1) path = textPath
@@ -164,6 +167,7 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
     function updateTarget(target: EventTarget | null) {
       const element = target instanceof Element ? target : null
       const control = element?.closest(clickableSelector)
+      hoverScale = control?.matches('[data-cursor-size="small"]') ? 0.5 : 1
       if (control) {
         targetShape = control.closest(':disabled, [aria-disabled="true"], [inert]')
           ? 'idle'

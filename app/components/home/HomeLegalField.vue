@@ -51,6 +51,15 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
 </template>
 
 <style scoped>
+.legal-field {
+  display: grid;
+  grid-template-columns: min(32%, 10rem) minmax(0, 1fr);
+  gap: 0 1rem;
+  align-items: baseline;
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
 .legal-field__label {
   font-size: 0.8125rem;
   font-weight: 550;
@@ -59,14 +68,15 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
 }
 
 .legal-field__content {
-  position: relative;
-  margin: 0.35rem 0 0;
+  min-width: 0;
+  margin: 0;
 }
 
 .legal-field__button {
   display: flex;
   gap: 0.75rem;
   align-items: center;
+  max-width: 100%;
   padding: 0;
   font: inherit;
   font-size: 1rem;
@@ -113,9 +123,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
 }
 
 .legal-field__status {
-  position: absolute;
-  top: 100%;
-  left: 0;
+  display: block;
   font-size: 0.75rem;
   line-height: 1.5;
   color: var(--accent);
@@ -141,6 +149,13 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
 .copy-feedback-leave-to {
   opacity: 0;
   transform: scale(0.6) rotate(15deg);
+}
+
+@media (max-width: 480px) {
+  .legal-field {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.125rem;
+  }
 }
 
 @media (hover: none) {

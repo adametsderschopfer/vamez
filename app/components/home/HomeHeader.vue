@@ -10,11 +10,6 @@ const menuOpen = shallowRef(false)
 const menuButton = useTemplateRef<HTMLButtonElement>('menuButton')
 const navigation = useTemplateRef<HTMLElement>('navigation')
 const isHome = computed(() => route.path === localePath('/'))
-const links = computed(() => [
-  { label: t('home.personalProjects.navigation'), to: localePath('/') + '#personal-projects' },
-  { label: t('home.cases.navigation'), to: localePath('/projects') },
-  { label: t('home.contacts.title'), to: localePath('/') + '#contacts' }
-])
 
 async function toggleMenu() {
   menuOpen.value = !menuOpen.value
@@ -61,14 +56,11 @@ watch(
         :class="{ 'home-header__nav--open': menuOpen }"
         :aria-label="t('home.navigation')"
       >
-        <NuxtLink
-          v-for="link in links"
-          :key="link.to"
-          class="home-header__link"
-          :to="link.to"
-          @click="menuOpen = false"
-        >
-          {{ link.label }}
+        <NuxtLink class="home-header__link" :to="localePath('/projects')" @click="menuOpen = false">
+          {{ t('home.cases.navigation') }}
+        </NuxtLink>
+        <NuxtLink class="home-header__link" :to="localePath('/links')" @click="menuOpen = false">
+          {{ t('links.title') }}
         </NuxtLink>
       </nav>
       <SiteControls />

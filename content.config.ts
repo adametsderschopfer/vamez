@@ -16,6 +16,26 @@ const projectScreenshot = image.extend({
 export default defineContentConfig({
   collections: {
     privacy: defineCollection({ type: 'page', source: 'privacy/*.md' }),
+    linkGroups: defineCollection({
+      type: 'data',
+      source: 'links/*.json',
+      schema: z.object({
+        key: z.string(),
+        order: z.number().int().nonnegative(),
+        name: localizedText,
+        links: z.array(
+          z.object({
+            name: z.string().optional(),
+            url: z
+              .string()
+              .url()
+              .regex(/^https?:\/\//),
+            description: localizedText.optional(),
+            tags: z.array(localizedText).optional()
+          })
+        )
+      })
+    }),
     legal: defineCollection({
       type: 'data',
       source: 'legal/*.json',
@@ -30,18 +50,9 @@ export default defineContentConfig({
         inn: z.string().regex(/^\d{12}$/),
         ogrnip: z.string().regex(/^\d{15}$/),
         registrationDate: z.string().date(),
-        region: localizedText,
         citizenship: localizedText,
         activity: legalActivity,
-        additionalActivities: z.array(legalActivity),
-        taxAuthority: z.object({ code: z.string(), name: localizedText }),
-        pensionRegistration: z.object({
-          number: z.string(),
-          date: z.string().date(),
-          authorityCode: z.string(),
-          authority: localizedText
-        }),
-        sme: z.object({ category: localizedText, inclusionDate: z.string().date() })
+        additionalActivities: z.array(legalActivity)
       })
     }),
     companies: defineCollection({

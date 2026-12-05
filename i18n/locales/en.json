@@ -26,26 +26,16 @@
     },
     "legal": {
       "title": "Legal information",
+      "description": "Business details and registered activities of individual entrepreneur Vladislav Adamets.",
       "businessName": "Registered business name",
       "inn": "Taxpayer number (INN)",
       "ogrnip": "Registration number (OGRNIP)",
       "registrationDate": "Registration date",
-      "region": "Registration region",
       "activity": "Primary activity (OKVED)",
       "additionalActivity": "Additional activity (OKVED)",
       "detailsGroup": "Business details",
       "activitiesGroup": "Business activities",
-      "registrationGroup": "Registration and authorities",
-      "smeGroup": "SME register",
       "citizenship": "Citizenship",
-      "taxAuthority": "Tax authority",
-      "taxAuthorityCode": "Tax authority code",
-      "pensionNumber": "Pension Fund registration number",
-      "pensionDate": "Pension Fund registration date",
-      "pensionAuthority": "Pension Fund branch",
-      "pensionAuthorityCode": "Pension Fund branch code",
-      "smeCategory": "SME category",
-      "smeInclusionDate": "SME register inclusion date",
       "copy": "Copy: {field}",
       "copied": "Copied",
       "failed": "Could not copy"
@@ -54,7 +44,6 @@
       "developmentDetails": "Development details",
       "visitWebsite": "Visit website",
       "sourceCode": "Source code on GitHub",
-      "navigation": "Founder",
       "title": "Founder",
       "description": "My own ideas and products built together. From the idea and architecture to a working service.",
       "comingSoon": "Case studies coming soon.",
@@ -91,7 +80,7 @@
       "selectCompany": "Show {company}",
       "previousCompany": "Previous company",
       "nextCompany": "Next company",
-      "navigation": "Company Projects",
+      "navigation": "Projects",
       "title": "Work, in detail.",
       "notice": "Companies I have worked at and projects I have contributed to.",
       "projects": "Projects",
@@ -161,8 +150,22 @@
     "madeWith": "Made with ❤️",
     "rightsReserved": "All rights reserved"
   },
+  "links": {
+    "title": "Useful links",
+    "description": "Libraries, tools, galleries and talks for development and design.",
+    "search": "Search by name, URL or tag",
+    "searchPlaceholder": "Name, URL or tag",
+    "groups": "Filter by group",
+    "moreGroups": "{count} more groups. Open group selection",
+    "removeGroup": "Remove {group} group",
+    "all": "All groups",
+    "soon": "I’ll definitely add something here soon.",
+    "count": "Links: {count}",
+    "noMatches": "No matching links",
+    "reset": "Clear search and filter"
+  },
   "portfolio": {
-    "title": "Company Projects",
+    "title": "Projects",
     "open": "Explore projects",
     "all": "All projects",
     "app": "Apps",
@@ -190,7 +193,7 @@
       "aiLabel": "AI-assisted"
     },
     "seo": {
-      "title": "Company Projects — Vladislav Adamets, Fullstack Developer",
+      "title": "Projects — Vladislav Adamets, Fullstack Developer",
       "description": "Vladislav Adamets’s portfolio: web services, mobile apps, and backend development. Projects at Mozen, CodePoint, and more, with roles and technologies."
     }
   },

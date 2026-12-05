@@ -27,6 +27,9 @@ function emptySlots(columns: number) {
   const count = projects.value?.length ?? 0
   return (columns - (count % columns)) % columns
 }
+
+const wideSlots = computed(() => emptySlots(5))
+const narrowSlots = computed(() => emptySlots(2))
 </script>
 
 <template>
@@ -51,10 +54,13 @@ function emptySlots(columns: number) {
         <ProjectCard :project="project" show-website />
       </li>
       <li
-        v-for="slot in emptySlots(4)"
+        v-for="slot in Math.max(wideSlots, narrowSlots)"
         :key="`upcoming-${slot}`"
         class="personal-projects__item personal-projects__item--upcoming"
-        :class="{ 'personal-projects__item--wide-only': slot > emptySlots(2) }"
+        :class="{
+          'personal-projects__item--wide-only': slot > narrowSlots,
+          'personal-projects__item--narrow-only': slot > wideSlots
+        }"
       >
         <HomeUpcomingProjectCard />
       </li>
@@ -139,7 +145,11 @@ function emptySlots(columns: number) {
 
 @media (min-width: 1000px) {
   .personal-projects__list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .personal-projects__item--narrow-only {
+    display: none;
   }
 }
 
