@@ -64,7 +64,7 @@ useHead({
 </script>
 
 <template>
-  <InteriorPageLayout back-to="/articles" :back-label="t('articles.back')">
+  <InteriorPageLayout wide back-to="/articles" :back-label="t('articles.back')">
     <ArticleReading :article="article" />
   </InteriorPageLayout>
 </template>

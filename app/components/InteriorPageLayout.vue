@@ -3,7 +3,7 @@ import { ArrowLeft } from 'lucide-vue-next'
 import HomeHeader from '@/components/home/HomeHeader.vue'
 import HomeFooter from '@/components/home/HomeFooter.vue'
 
-withDefaults(defineProps<{ backTo?: string; backLabel?: string }>(), {
+withDefaults(defineProps<{ backTo?: string; backLabel?: string; wide?: boolean }>(), {
   backTo: '/',
   backLabel: undefined
 })
@@ -13,7 +13,11 @@ const { t } = useI18n()
 <template>
   <div id="top" class="interior-page">
     <HomeHeader />
-    <main id="main-content" class="interior-page__main">
+    <main
+      id="main-content"
+      class="interior-page__main"
+      :class="{ 'interior-page__main--wide': wide }"
+    >
       <div class="site-container interior-page__navigation">
         <NuxtLink class="interior-page__back" :to="backTo">
           <ArrowLeft :size="16" aria-hidden="true" />
@@ -29,6 +33,10 @@ const { t } = useI18n()
 <style scoped>
 .interior-page {
   min-height: 100dvh;
+}
+
+.interior-page__main--wide {
+  --content-width: 100%;
 }
 
 .interior-page__navigation {

@@ -7,6 +7,7 @@ const props = defineProps<{ article: Collections['articles'] }>()
 const { t } = useI18n()
 const { data: related } = await useArticles({ limit: 2, relatedTo: props.article })
 const headings = computed(() => props.article.body.toc?.links ?? [])
+const headingTags = { h1: 'h1', h2: 'h2', h3: 'h3', h4: 'h4', h5: 'h5', h6: 'h6' }
 </script>
 
 <template>
@@ -22,7 +23,11 @@ const headings = computed(() => props.article.body.toc?.links ?? [])
             </li>
           </ul>
         </nav>
-        <ContentRenderer :value="article" class="articles-reading__prose" />
+        <ContentRenderer
+          :value="article"
+          :data="{ mdc: { components: headingTags } }"
+          class="articles-reading__prose"
+        />
       </div>
     </article>
     <section
@@ -45,18 +50,14 @@ const headings = computed(() => props.article.body.toc?.links ?? [])
 
 .articles-reading__body {
   display: grid;
-  grid-template-columns: minmax(11rem, 16rem) minmax(0, 66ch);
-  gap: clamp(2rem, 6vw, 7rem);
-  align-items: start;
-  justify-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
   margin-block: clamp(2rem, 5.5vw, 6rem);
 }
 
 .articles-reading__toc {
-  position: sticky;
-  top: calc(var(--header-height) + 1.5rem);
-  padding-inline-start: 1rem;
-  border-inline-start: 2px solid var(--line);
+  padding-block-end: var(--grid-gap);
+  border-block-end: 1px solid var(--line);
 }
 
 .articles-reading__label {
@@ -66,7 +67,7 @@ const headings = computed(() => props.article.body.toc?.links ?? [])
 
 .articles-reading__links {
   display: grid;
-  gap: 0.6rem;
+  gap: 0.6rem var(--grid-gap);
   padding: 0;
   margin: 0;
   font-size: 0.95rem;
@@ -85,7 +86,7 @@ const headings = computed(() => props.article.body.toc?.links ?? [])
 }
 
 .articles-reading__prose {
-  grid-column: 2;
+  min-width: 0;
   font-size: clamp(1.05rem, 1.45vw, 1.3rem);
   line-height: 1.65;
   overflow-wrap: anywhere;
@@ -109,6 +110,17 @@ const headings = computed(() => props.article.body.toc?.links ?? [])
   margin-block-start: 0.35em;
 }
 
+.articles-reading__prose :deep(pre) {
+  padding: 1em;
+  margin: 1.5em 0;
+  overflow-x: auto;
+  font-size: 0.88em;
+  line-height: 1.5;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+}
+
 .articles-reading__prose :deep(blockquote) {
   padding: 1em 1.3em;
   margin: 1.5em 0;
@@ -119,11 +131,6 @@ const headings = computed(() => props.article.body.toc?.links ?? [])
 
 .articles-reading__prose :deep(a) {
   color: var(--accent);
-}
-
-.articles-reading__prose :deep(h2 a) {
-  color: inherit;
-  text-decoration: none;
 }
 
 .articles-reading__prose :deep(> :first-child) {
@@ -150,21 +157,30 @@ const headings = computed(() => props.article.body.toc?.links ?? [])
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--grid-gap);
-  max-width: 72rem;
 }
 
-@media (max-width: 760px) {
-  .articles-reading__body {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+@media (min-width: 761px) {
+  .articles-reading__body:has(.articles-reading__toc) {
+    grid-template-columns: minmax(0, 1fr) clamp(12rem, 22%, 20rem);
+    column-gap: clamp(2rem, 4vw, 4rem);
   }
 
   .articles-reading__toc {
-    position: static;
+    --toc-offset: calc(var(--header-height) + var(--grid-gap));
+
+    position: sticky;
+    top: var(--toc-offset);
+    grid-area: 1 / 2;
+    align-self: start;
+    max-height: calc(100dvh - var(--toc-offset) - var(--grid-gap));
+    padding: 0 0 0 var(--grid-gap);
+    overflow-y: auto;
+    border-block-end: 0;
+    border-inline-start: 1px solid var(--line);
   }
 
   .articles-reading__prose {
-    grid-column: 1;
+    grid-area: 1 / 1;
   }
 }
 
