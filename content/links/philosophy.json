@@ -1,0 +1,11 @@
+{
+  "key": "philosophy",
+  "order": 14,
+  "name": "Философия",
+  "links": [
+    {
+      "name": "Денис Семенихин",
+      "url": "https://www.youtube.com/@SemenikhinDenis"
+    }
+  ]
+}

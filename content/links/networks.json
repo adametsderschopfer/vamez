@@ -1,0 +1,27 @@
+{
+  "key": "networks",
+  "order": 15,
+  "name": "Сети",
+  "links": [
+    {
+      "name": "Ping-Admin",
+      "url": "https://ping-admin.com/users/reg/63986.html",
+      "description": "Проверка доступности сервиса из разных точек России"
+    },
+    {
+      "name": "DigiCert TLS/SSL Certificate Checker",
+      "url": "https://www.digicert.com/ssl-checker",
+      "description": "Проверяет сертификат сайта и находит ошибки в цепочке доверия"
+    },
+    {
+      "name": "Qualys SSL Labs",
+      "url": "https://www.ssllabs.com/ssltest/",
+      "description": "Показывает, какие версии TLS и наборы шифров поддерживает сервер"
+    },
+    {
+      "name": "Internet.nl",
+      "url": "https://internet.nl/test-site/",
+      "description": "Проверяет, открывается ли сайт по IPv6"
+    }
+  ]
+}

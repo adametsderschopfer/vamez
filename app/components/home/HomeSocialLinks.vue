@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ArrowUpRight, AtSign, Github, Instagram, Linkedin, Youtube } from 'lucide-vue-next'
+import { vScrollReveal } from '@/directives/scrollReveal'
 
 const { t } = useI18n()
 const socials = [
@@ -38,11 +39,17 @@ const socials = [
 
 <template>
   <div class="home-socials">
-    <h3 id="home-socials-title" class="home-socials__title">
+    <h3 id="home-socials-title" v-scroll-reveal class="home-socials__title">
       {{ t('home.contact.socialsLabel') }}
     </h3>
     <ul class="home-socials__list" aria-labelledby="home-socials-title">
-      <li v-for="social in socials" :key="social.name" class="home-socials__item">
+      <li
+        v-for="(social, index) in socials"
+        :key="social.name"
+        v-scroll-reveal
+        class="home-socials__item"
+        :style="{ '--wide-column': index }"
+      >
         <a class="home-socials__link" :href="social.href" target="_blank" rel="noopener noreferrer">
           <component
             :is="social.icon"
@@ -155,6 +162,18 @@ const socials = [
 
   .home-socials__arrow {
     position: static;
+  }
+}
+
+@media (width > 900px) {
+  .home-socials__item {
+    --reveal-step: var(--wide-column);
+  }
+}
+
+@media (520px < width <= 900px) {
+  .home-socials__item:nth-child(even) {
+    --reveal-step: 1;
   }
 }
 

@@ -25,7 +25,7 @@ export default defineNuxtConfig({
     prerender: {
       concurrency: 10,
       crawlLinks: true,
-      routes: ['/', '/projects', '/links', '/legal', '/privacy', '/sitemap.xml']
+      routes: ['/', '/projects', '/articles', '/links', '/legal', '/privacy', '/sitemap.xml']
     }
   },
   routeRules: {
@@ -36,7 +36,7 @@ export default defineNuxtConfig({
           "default-src 'self'",
           "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://mc.yandex.ru",
           "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-          "img-src 'self' data: https://mc.yandex.ru https://mc.yandex.com",
+          "img-src 'self' data: https://mc.yandex.ru https://mc.yandex.com https://favicon.yandex.net",
           "font-src 'self' https://fonts.gstatic.com",
           "connect-src 'self' https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.com",
           'frame-src https://mc.yandex.ru https://mc.yandex.com',

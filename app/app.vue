@@ -21,6 +21,14 @@ onNuxtReady(() => {
 })
 const pageMeta = computed(() => {
   switch (route.meta.seoPage) {
+    case 'articles':
+      return {
+        title: 'articles.seoTitle',
+        description: 'articles.description',
+        type: 'CollectionPage'
+      }
+    case 'article':
+      return { title: 'articles.seoTitle', description: 'articles.description', type: 'WebPage' }
     case 'links':
       return { title: 'links.title', description: 'links.description', type: 'CollectionPage' }
     case 'legal':
@@ -53,17 +61,23 @@ const structuredData = computed(() => ({
       name: 'Vamez',
       url: baseUrl.value
     },
-    {
-      '@id': `${canonicalUrl.value}#webpage`,
-      '@type': pageMeta.value.type,
-      about: { '@id': personId.value },
-      ...(pageMeta.value.type === 'ProfilePage' ? { mainEntity: { '@id': personId.value } } : {}),
-      description: pageDescription.value,
-      inLanguage: 'ru-RU',
-      isPartOf: { '@id': `${baseUrl.value}/#website` },
-      name: pageTitle.value,
-      url: canonicalUrl.value
-    }
+    ...(route.meta.seoPage === 'article'
+      ? []
+      : [
+          {
+            '@id': `${canonicalUrl.value}#webpage`,
+            '@type': pageMeta.value.type,
+            about: { '@id': personId.value },
+            ...(pageMeta.value.type === 'ProfilePage'
+              ? { mainEntity: { '@id': personId.value } }
+              : {}),
+            description: pageDescription.value,
+            inLanguage: 'ru-RU',
+            isPartOf: { '@id': `${baseUrl.value}/#website` },
+            name: pageTitle.value,
+            url: canonicalUrl.value
+          }
+        ])
   ]
 }))
 

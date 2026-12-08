@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ArrowUpRight, Folder } from 'lucide-vue-next'
 import type { LinkGroup } from '@/composables/useLinkDirectory'
+import LinkFavicon from './LinkFavicon.vue'
 
 defineProps<{ group: LinkGroup }>()
 const { t } = useI18n()
@@ -34,6 +35,7 @@ function linkLabel(link: LinkGroup['links'][number]) {
           rel="noopener noreferrer"
           class="link-group__link"
         >
+          <LinkFavicon :url="link.url" />
           <span class="link-group__name">{{ linkLabel(link) }}</span>
           <ArrowUpRight :size="17" class="link-group__arrow" aria-hidden="true" />
           <span v-if="link.name?.trim()" class="link-group__domain">{{ domain(link.url) }}</span>
@@ -112,10 +114,10 @@ function linkLabel(link: LinkGroup['links'][number]) {
 
 .link-group__link {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 0.125rem 0.5rem;
   align-content: start;
-  align-items: baseline;
+  align-items: center;
   padding: 0.875rem var(--group-gutter);
   color: var(--ink);
   text-decoration: none;
@@ -142,12 +144,16 @@ function linkLabel(link: LinkGroup['links'][number]) {
 }
 
 .link-group__arrow {
-  align-self: center;
   color: var(--accent);
 }
 
+.link-group__domain,
+.link-group__description,
+.link-group__tags {
+  grid-column: 2 / -1;
+}
+
 .link-group__domain {
-  grid-column: 1 / -1;
   font-family: var(--sheet-mono);
   font-size: 0.75rem;
   color: var(--muted);
@@ -156,7 +162,6 @@ function linkLabel(link: LinkGroup['links'][number]) {
 
 .link-group__description,
 .link-group__soon {
-  grid-column: 1 / -1;
   margin: 0.25rem 0 0;
   font-size: 0.875rem;
   line-height: 1.45;
@@ -166,7 +171,6 @@ function linkLabel(link: LinkGroup['links'][number]) {
 .link-group__tags {
   display: flex;
   flex-wrap: wrap;
-  grid-column: 1 / -1;
   gap: 0.25rem;
   margin-top: 0.25rem;
 }

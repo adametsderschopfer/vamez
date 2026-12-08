@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import ProjectCard from '@/components/projects/ProjectCard.vue'
+import { vScrollReveal } from '@/directives/scrollReveal'
 import HomeUpcomingProjectCard from './HomeUpcomingProjectCard.vue'
 
 const { t } = useI18n()
@@ -38,7 +39,7 @@ const narrowSlots = computed(() => emptySlots(2))
     class="personal-projects site-container"
     aria-labelledby="personal-projects-title"
   >
-    <div class="personal-projects__intro">
+    <div v-scroll-reveal class="personal-projects__intro">
       <h2 id="personal-projects-title" class="personal-projects__title">
         {{ t('home.personalProjects.title') }}
       </h2>
@@ -46,17 +47,21 @@ const narrowSlots = computed(() => emptySlots(2))
     </div>
     <ul v-if="projects?.length" class="personal-projects__list">
       <li
-        v-for="project in projects"
+        v-for="(project, index) in projects"
         :key="project.key"
+        v-scroll-reveal
         class="personal-projects__item"
         :data-project="project.key"
+        :style="{ '--wide-column': index % 5 }"
       >
         <ProjectCard :project="project" show-website />
       </li>
       <li
         v-for="slot in Math.max(wideSlots, narrowSlots)"
         :key="`upcoming-${slot}`"
+        v-scroll-reveal
         class="personal-projects__item personal-projects__item--upcoming"
+        :style="{ '--wide-column': (projects.length + slot - 1) % 5 }"
         :class="{
           'personal-projects__item--wide-only': slot > narrowSlots,
           'personal-projects__item--narrow-only': slot > wideSlots
@@ -143,7 +148,17 @@ const narrowSlots = computed(() => emptySlots(2))
   }
 }
 
+@media (600px <= width < 1000px) {
+  .personal-projects__item:nth-child(even) {
+    --reveal-step: 1;
+  }
+}
+
 @media (min-width: 1000px) {
+  .personal-projects__item {
+    --reveal-step: var(--wide-column);
+  }
+
   .personal-projects__list {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }

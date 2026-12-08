@@ -1,26 +1,14 @@
 import type { Ref } from 'vue'
 import { getInkCursorCreases, getInkCursorPath, inkCursorHotspot } from '@/utils/inkCursorShape'
-
-type InkParticle = {
-  element: HTMLElement
-  x: number
-  y: number
-  scale: number
-  range: number
-  angleX: number
-  angleY: number
-}
+import { createInkCursorTrail } from '@/utils/inkCursorTrail'
 
 const particleSize = 26
-const followingRatio = 0.35
-const wobbleAngleStep = 0.05
 const frameDuration = 1000 / 60
 const pressedScale = 1.5
 const pressResponse = 45
 const minimumPressDuration = 160
 const pointerEnterResponse = 90
 const pointerLeaveResponse = 70
-const trailRadius = 72
 const idlePath = getInkCursorPath(0, 0, 0)
 const textPath = getInkCursorPath(0, 1, 0)
 const clickableSelector = [
@@ -61,27 +49,12 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
     const creases = cursor.value.querySelector<SVGPathElement>('.ink-cursor__creases')
     if (!shape || !outline) return
 
-    const children = cursor.value.querySelectorAll<HTMLElement>('.ink-cursor__particle')
-    const particles: InkParticle[] = Array.from(children, (child, index) => {
-      const scale = 1 - index / children.length
-      return {
-        element: child,
-        x: 0,
-        y: 0,
-        scale,
-        range: particleSize / 2 - (particleSize / 2) * scale + 2,
-        angleX: Math.random() * Math.PI * 2,
-        angleY: Math.random() * Math.PI * 2
-      }
-    })
-    const stableHeadCount = Math.floor(particles.length * 0.3)
+    const trail = createInkCursorTrail(cursorElement.querySelectorAll('.ink-cursor__particle'))
     const media = window.matchMedia(
       '(min-width: 481px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
     )
     let frame: number | undefined
     let previousTime = 0
-    let mouseX = 0
-    let mouseY = 0
     let pressed = false
     let pressUntil = 0
     let cursorScale = 1
@@ -93,6 +66,7 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
 
     function hide() {
       if (frame !== undefined) cancelAnimationFrame(frame)
+      trail.clear()
       frame = undefined
       previousTime = 0
       pressed = false
@@ -107,10 +81,10 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
     }
 
     function render(time: number) {
+      const head = trail.head
+      if (!head) return
       const elapsed = previousTime ? Math.min(time - previousTime, 32) : frameDuration
       previousTime = time
-      const frameRatio = elapsed / frameDuration
-      const following = Math.pow(followingRatio, frameRatio)
       const response = targetShape === 'idle' ? pointerLeaveResponse : pointerEnterResponse
       const blend = 1 - Math.exp(-elapsed / response)
       pointerProgress = approachWeight(pointerProgress, targetShape === 'hand', blend)
@@ -130,36 +104,10 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
       if (pointerProgress > 0.75)
         creases?.setAttribute('d', getInkCursorCreases(pointerProgress, time))
       creases?.setAttribute('opacity', String(Math.max(0, (pointerProgress - 0.75) / 0.25)))
-      cursorElement.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`
+      cursorElement.style.transform = `translate3d(${head.x - particleSize / 2}px, ${head.y - particleSize / 2}px, 0)`
       shape!.style.transform = `translate(${particleSize / 2 - inkCursorHotspot.x}px, ${particleSize / 2 - inkCursorHotspot.y}px) scale(${cursorScale})`
       const trailWeight = Math.max(0, 1 - pointerProgress - textProgress)
-      let x = mouseX
-      let y = mouseY
-
-      for (const [index, particle] of particles.entries()) {
-        particle.x = x
-        particle.y = y
-
-        let offsetX = 0
-        let offsetY = 0
-        if (index > stableHeadCount) {
-          particle.angleX += wobbleAngleStep * frameRatio
-          particle.angleY += wobbleAngleStep * frameRatio
-          offsetX = Math.sin(particle.angleX) * particle.range * cursorScale
-          offsetY = Math.sin(particle.angleY) * particle.range * cursorScale
-        }
-
-        const localX = particle.x - mouseX + offsetX
-        const localY = particle.y - mouseY + offsetY
-        const distance = Math.hypot(localX, localY)
-        const clamp = distance > trailRadius ? trailRadius / distance : 1
-        particle.element.style.transform = `translate(${localX * clamp}px, ${localY * clamp}px) scale(${particle.scale * cursorScale * trailWeight})`
-
-        const next = particles[index + 1]
-        if (!next) continue
-        x += (next.x - particle.x) * following
-        y += (next.y - particle.y) * following
-      }
+      trail.render(time, cursorScale * trailWeight)
 
       frame = requestAnimationFrame(render)
     }
@@ -185,28 +133,24 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
         targetShape = 'idle'
       }
 
-      if (!visible.value) {
-        for (const particle of particles) {
-          particle.x = mouseX
-          particle.y = mouseY
-        }
-      }
-
       visible.value = true
       if (frame === undefined) frame = requestAnimationFrame(render)
     }
 
     function move(event: PointerEvent) {
       if (!media.matches || event.pointerType !== 'mouse' || document.hidden) return
-      mouseX = event.clientX - particleSize / 2
-      mouseY = event.clientY - particleSize / 2
+      if (!visible.value || event.type !== 'pointerover') {
+        const samples = visible.value ? event.getCoalescedEvents?.() : undefined
+        if (samples?.length) samples.forEach(trail.record)
+        else trail.record(event)
+      }
       pressed = (event.buttons & 1) !== 0
       updateTarget(event.target)
     }
 
     function updateScrollTarget() {
-      if (!visible.value) return
-      updateTarget(document.elementFromPoint(mouseX + particleSize / 2, mouseY + particleSize / 2))
+      const head = trail.head
+      if (head) updateTarget(document.elementFromPoint(head.x, head.y))
     }
 
     function leave(event: PointerEvent) {

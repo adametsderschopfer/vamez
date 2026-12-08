@@ -16,7 +16,7 @@ export function useNameCopy(root: Readonly<Ref<HTMLElement | null>>) {
     const range = selection.getRangeAt(0)
     if (!range.intersectsNode(heading)) return
 
-    // Inline animated glyphs can lose line breaks and whitespace during native copy.
+    // Native selections can join the first and last name across flex items.
     // Read only the selected portions, so partial names and larger selections still work.
     const fragment = range.cloneContents()
     const first = fragment.querySelector('[data-name-part="first"]')?.textContent?.trim()

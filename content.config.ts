@@ -15,6 +15,16 @@ const projectScreenshot = image.extend({
 export default defineContentConfig({
   collections: {
     privacy: defineCollection({ type: 'page', source: 'privacy.md' }),
+    articles: defineCollection({
+      type: 'page',
+      source: 'articles/*.md',
+      schema: z.object({
+        published: z.string().date(),
+        category: z.string().min(1),
+        cover: z.string().regex(/^[a-z0-9-]+$/),
+        coverAlt: z.string().optional()
+      })
+    }),
     linkGroups: defineCollection({
       type: 'data',
       source: 'links/*.json',

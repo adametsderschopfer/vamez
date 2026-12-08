@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import contactEnvelope from '@/assets/images/contact-envelope.webp'
+import { vScrollReveal } from '@/directives/scrollReveal'
 import HomeContactCard from './HomeContactCard.vue'
 import HomeSocialLinks from './HomeSocialLinks.vue'
 
@@ -8,7 +9,7 @@ const { t } = useI18n()
 
 <template>
   <section id="contacts" class="home-contact site-container" aria-labelledby="home-contact-title">
-    <div class="home-contact__panel">
+    <div v-scroll-reveal class="home-contact__panel" data-scroll-scene>
       <div class="home-contact__copy">
         <h2 id="home-contact-title" class="home-contact__title">{{ t('home.contact.title') }}</h2>
         <p class="home-contact__description">{{ t('home.contact.description') }}</p>
@@ -16,6 +17,7 @@ const { t } = useI18n()
       </div>
       <img
         class="home-contact__art"
+        data-scroll-art
         :src="contactEnvelope"
         width="780"
         height="780"
@@ -73,6 +75,7 @@ const { t } = useI18n()
   margin: 1.25rem 0 clamp(1.5rem, 3vw, 2.25rem);
   font-size: clamp(1rem, 1.6vw, 1.25rem);
   line-height: 1.45;
+  white-space: pre-line;
 }
 
 .home-contact__art {
@@ -91,6 +94,9 @@ const { t } = useI18n()
 
 @media (max-width: 600px) {
   .home-contact__panel {
+    --envelope-peek: clamp(10rem, 42vw, 12rem);
+
+    grid-template-rows: auto var(--envelope-peek);
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }
@@ -100,9 +106,9 @@ const { t } = useI18n()
   }
 
   .home-contact__art {
-    width: min(64%, 13rem);
-    margin-block: -0.25rem -2rem;
-    transform: rotate(12deg);
+    place-self: start end;
+    width: 30rem;
+    transform: translate(16%, -4%) rotate(-10deg);
   }
 }
 </style>

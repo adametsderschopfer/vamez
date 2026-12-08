@@ -90,8 +90,6 @@ const companies = computed(() => [
   --marquee-logo-max-width: min(10rem, 60cqw);
   --marquee-item-padding: clamp(0.875rem, 2vw, 1.75rem);
   --marquee-cycle: 42s;
-
-  padding-block-start: clamp(1rem, 2vw, 1.75rem);
 }
 
 .company-marquee__strip {
@@ -238,17 +236,26 @@ const companies = computed(() => [
   }
 }
 
+.company-marquee__viewport:has(:focus-visible) {
+  overflow-x: auto;
+}
+
 .company-marquee__viewport:has(:focus-visible) .company-marquee__track {
   animation: none;
 }
 
-.company-marquee__viewport:has(:focus-visible) .company-marquee__group {
-  flex-wrap: wrap;
-  width: var(--marquee-width);
-}
-
 .company-marquee__viewport:has(:focus-visible) .company-marquee__group--clone {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .company-marquee__viewport {
+    overflow-x: auto;
+  }
+
+  .company-marquee__group--clone {
+    display: none;
+  }
 }
 
 @media (max-width: 650px) {
@@ -263,17 +270,6 @@ const companies = computed(() => [
     padding: 0;
     text-align: center;
     border: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .company-marquee__group {
-    flex-wrap: wrap;
-    width: var(--marquee-width);
-  }
-
-  .company-marquee__group--clone {
-    display: none;
   }
 }
 </style>

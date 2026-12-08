@@ -33,6 +33,9 @@ const year = new Date().getFullYear()
 
 <style scoped>
 .home-footer {
+  /* Moving the last block down would extend the page during its reveal. */
+  --reveal-lift: 0;
+
   padding-block: clamp(1.5rem, 3vw, 2.5rem);
   color: var(--ink);
   border-top: 1px solid var(--line);

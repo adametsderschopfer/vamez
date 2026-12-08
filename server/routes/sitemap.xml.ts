@@ -1,4 +1,5 @@
 import { defineEventHandler, setHeader } from 'h3'
+import { queryCollection } from '@nuxt/content/server'
 
 function escapeXml(value: string): string {
   return value
@@ -9,10 +10,22 @@ function escapeXml(value: string): string {
     .replaceAll("'", '&apos;')
 }
 
-export default defineEventHandler((event) => {
+export default defineEventHandler(async (event) => {
   const runtimeConfig = useRuntimeConfig(event)
   const siteUrl = String(runtimeConfig.public.siteUrl || 'https://vamez.ru').replace(/\/$/, '')
-  const paths = ['/', '/projects', '/links', '/legal', '/privacy']
+  const articles = await queryCollection(event, 'articles')
+    .select('path')
+    .order('path', 'ASC')
+    .all()
+  const paths = [
+    '/',
+    '/projects',
+    '/articles',
+    ...articles.map(({ path }) => path),
+    '/links',
+    '/legal',
+    '/privacy'
+  ]
 
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +

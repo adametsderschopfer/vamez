@@ -1,0 +1,54 @@
+@keyframes home-block-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes home-block-rise {
+  from {
+    translate: 0 var(--reveal-lift, min(15%, 2.5rem));
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes home-art-travel {
+  from {
+    translate: var(--art-travel-x, 0) var(--art-travel-y, 7%);
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-scroll-reveal='waiting']:not(:focus-within) {
+    opacity: 0;
+  }
+
+  [data-scroll-reveal='enter']:not(:focus-within) {
+    animation:
+      home-block-enter calc(2 * var(--motion-state)) linear backwards,
+      home-block-rise var(--motion-entrance) var(--ease-out) backwards;
+    animation-delay: calc(var(--reveal-step, 0) * var(--motion-stagger) * 1.5);
+  }
+
+  @supports (animation-timeline: view(block)) and (animation-range: entry 0% cover 75%) {
+    [data-scroll-scene] {
+      view-timeline-name: --home-scene;
+    }
+
+    [data-scroll-art] {
+      animation: home-art-travel auto linear both;
+      animation-timeline: --home-scene;
+      animation-range: entry 0% cover 75%;
+    }
+  }
+}
