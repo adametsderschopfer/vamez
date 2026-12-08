@@ -3,7 +3,7 @@ import { ChevronDown, X } from 'lucide-vue-next'
 import type { LinkGroup } from '@/composables/useLinkDirectory'
 
 const selected = defineModel<string[]>({ required: true })
-const props = defineProps<{ groups: LinkGroup[]; chips: LinkGroup[]; language: 'ru' | 'en' }>()
+const props = defineProps<{ groups: LinkGroup[]; chips: LinkGroup[] }>()
 const { t } = useI18n()
 const open = shallowRef(false)
 const menuId = useId()
@@ -77,11 +77,11 @@ async function remove(key: string, index: number) {
           type="button"
           class="group-select__chip"
           data-cursor-size="small"
-          :aria-label="t('links.removeGroup', { group: group.name[language] })"
-          :title="group.name[language]"
+          :aria-label="t('links.removeGroup', { group: group.name })"
+          :title="group.name"
           @click="remove(group.key, index)"
         >
-          <span class="group-select__chip-name">{{ group.name[language] }}</span>
+          <span class="group-select__chip-name">{{ group.name }}</span>
           <span class="group-select__cross" aria-hidden="true"><X :size="12" /></span>
         </button>
         <button
@@ -118,7 +118,7 @@ async function remove(key: string, index: number) {
           class="group-select__checkbox"
           :value="group.key"
         />
-        {{ group.name[language] }}
+        {{ group.name }}
       </label>
     </div>
   </div>

@@ -2,22 +2,13 @@
   "key": "related-fields",
   "company": "legacy-agency",
   "order": 24,
-  "title": {
-    "ru": "Зависимые поля CRM",
-    "en": "Dependent CRM fields"
-  },
-  "description": {
-    "ru": "Интерфейс для настройки зависимостей между полями в карточках Битрикс24.",
-    "en": "An interface for configuring dependencies between fields in Bitrix24 records."
-  },
+  "title": "Зависимые поля CRM",
+  "description": "Интерфейс для настройки зависимостей между полями в карточках Битрикс24.",
   "stack": ["Vue 3", "TypeScript", "Битрикс24"],
   "preview": {
     "src": "/images/projects/legacy-related-fields.webp",
     "srcSmall": "/images/projects/legacy-related-fields-640.webp",
-    "alt": {
-      "ru": "Интерфейс настройки зависимых полей с демонстрационными данными",
-      "en": "Dependent field configuration with demo data"
-    },
+    "alt": "Интерфейс настройки зависимых полей с демонстрационными данными",
     "width": 1366,
     "height": 810,
     "kind": "website"

@@ -11,8 +11,7 @@ const { data: groups, error } = await useAsyncData(
   { transform: (groups) => groups.filter((group) => group.links.length > 0) }
 )
 if (error.value) throw createError(error.value)
-const { query, selectedKeys, selectedGroups, language, visibleGroups, reset } =
-  useLinkDirectory(groups)
+const { query, selectedKeys, selectedGroups, visibleGroups, reset } = useLinkDirectory(groups)
 const searchInput = useTemplateRef<HTMLInputElement>('searchInput')
 
 function resetSearch() {
@@ -25,12 +24,7 @@ function resetSearch() {
   <section class="directory site-container" aria-labelledby="links-title">
     <div class="directory__toolbar">
       <h1 id="links-title" class="directory__title">{{ t('links.title') }}</h1>
-      <LinkGroupSelect
-        v-model="selectedKeys"
-        :groups="groups ?? []"
-        :chips="selectedGroups"
-        :language="language"
-      />
+      <LinkGroupSelect v-model="selectedKeys" :groups="groups ?? []" :chips="selectedGroups" />
       <label class="directory__search">
         <Search :size="20" aria-hidden="true" />
         <input
@@ -44,7 +38,7 @@ function resetSearch() {
     </div>
 
     <div v-if="visibleGroups.length" class="directory__body">
-      <LinkGroupGrid :groups="visibleGroups" :language="language" />
+      <LinkGroupGrid :groups="visibleGroups" />
       <LinkBlueprintDrawing v-if="visibleGroups.length === 1 && !query.trim()" />
     </div>
     <div v-else-if="groups?.length" class="directory__empty">

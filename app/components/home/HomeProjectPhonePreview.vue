@@ -2,8 +2,6 @@
 import type { ProjectPreview } from '@/types/workCases'
 
 const props = defineProps<{ screen: NonNullable<ProjectPreview['screen']> }>()
-const { locale } = useI18n()
-const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
 
 const screenStyle = computed(() => {
   const { width, height, crop } = props.screen
@@ -22,7 +20,7 @@ const screenStyle = computed(() => {
       <img
         class="project-phone__screen"
         :src="screen.src"
-        :alt="screen.alt[language]"
+        :alt="screen.alt"
         :width="screen.width"
         :height="screen.height"
         :style="screenStyle"

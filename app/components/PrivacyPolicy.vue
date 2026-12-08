@@ -1,8 +1,7 @@
 <script setup lang="ts">
-const { locale, t } = useI18n()
-const { data: policy, error } = await useAsyncData(
-  () => `privacy-policy-${locale.value}`,
-  () => queryCollection('privacy').path(`/privacy/${locale.value}`).first()
+const { t } = useI18n()
+const { data: policy, error } = await useAsyncData('privacy-policy', () =>
+  queryCollection('privacy').path('/privacy').first()
 )
 if (error.value) throw createError(error.value)
 if (!policy.value) throw createError({ statusCode: 404, statusMessage: 'Policy not found' })

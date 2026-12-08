@@ -2,23 +2,14 @@
   "key": "enterplan",
   "company": "legacy-agency",
   "order": 15,
-  "title": {
-    "ru": "EnterPlan",
-    "en": "EnterPlan"
-  },
-  "description": {
-    "ru": "Система для продавцов на маркетплейсах. Объединяет товарный каталог, складской учёт, закупки и расходы.",
-    "en": "A platform for marketplace sellers that brings together product catalogs, inventory, purchasing, and expenses."
-  },
+  "title": "EnterPlan",
+  "description": "Система для продавцов на маркетплейсах. Объединяет товарный каталог, складской учёт, закупки и расходы.",
   "stack": ["PHP", "Laravel", "Inertia.js", "Vue 3", "TypeScript"],
   "url": "https://enterplan.ru/",
   "preview": {
     "src": "/images/projects/legacy-enterplan.webp",
     "srcSmall": "/images/projects/legacy-enterplan-640.webp",
-    "alt": {
-      "ru": "Главная страница EnterPlan",
-      "en": "EnterPlan homepage"
-    },
+    "alt": "Главная страница EnterPlan",
     "width": 1366,
     "height": 810,
     "kind": "website"

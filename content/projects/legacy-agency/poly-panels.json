@@ -2,22 +2,13 @@
   "key": "poly-panels",
   "company": "legacy-agency",
   "order": 14,
-  "title": {
-    "ru": "Рабочие панели PolyLab и PolyLow",
-    "en": "PolyLab and PolyLow work dashboards"
-  },
-  "description": {
-    "ru": "Рабочие панели для заказчиков, мастеров и руководителей. В них можно просматривать задачи, часы, акты и заявки на материалы.",
-    "en": "Dashboards for customers, supervisors, and managers with tasks, work hours, records, and material requests."
-  },
+  "title": "Рабочие панели PolyLab и PolyLow",
+  "description": "Рабочие панели для заказчиков, мастеров и руководителей. В них можно просматривать задачи, часы, акты и заявки на материалы.",
   "stack": ["Twig", "TypeScript", "Sass", "Gulp"],
   "preview": {
     "src": "/images/projects/legacy-poly-panels.webp",
     "srcSmall": "/images/projects/legacy-poly-panels-640.webp",
-    "alt": {
-      "ru": "Рабочая панель мастера PolyLab",
-      "en": "PolyLab supervisor dashboard"
-    },
+    "alt": "Рабочая панель мастера PolyLab",
     "width": 1366,
     "height": 810,
     "kind": "website"

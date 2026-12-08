@@ -2,7 +2,7 @@
 import type { LinkGroup } from '@/composables/useLinkDirectory'
 import LinkGroupCard from './LinkGroupCard.vue'
 
-const props = defineProps<{ groups: LinkGroup[]; language: 'ru' | 'en' }>()
+const props = defineProps<{ groups: LinkGroup[] }>()
 
 // On a two-column screen, columns 0 and 2 share the left stack, 1 and 3 the right.
 const columnPairs = computed(() => {
@@ -32,7 +32,6 @@ const columnPairs = computed(() => {
           :key="group.key"
           :style="{ order }"
           :group="group"
-          :language="language"
         />
       </div>
     </div>

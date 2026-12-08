@@ -1,9 +1,6 @@
 {
   "key": "forms",
   "order": 4,
-  "name": {
-    "ru": "Формы и валидация",
-    "en": "Forms and validation"
-  },
+  "name": "Формы и валидация",
   "links": []
 }

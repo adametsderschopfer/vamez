@@ -19,8 +19,7 @@ type RailCompany = Pick<
 
 defineProps<{ companies: RailCompany[]; active: string }>()
 const emit = defineEmits<{ navigate: [key: string] }>()
-const { t, locale } = useI18n()
-const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
+const { t } = useI18n()
 
 function selectCompany(event: Event) {
   if (event.target instanceof HTMLSelectElement) emit('navigate', event.target.value)
@@ -73,8 +72,8 @@ function selectCompany(event: Event) {
           <strong class="company-rail__name">{{ company.name }}</strong>
         </span>
         <span class="company-rail__details">
-          <span v-if="company.role">{{ company.role[language] }}</span>
-          <span v-if="company.period">{{ company.period[language] }}</span>
+          <span v-if="company.role">{{ company.role }}</span>
+          <span v-if="company.period">{{ company.period }}</span>
           <DevelopmentBadge v-if="company.developmentMode" :mode="company.developmentMode" />
         </span>
       </button>

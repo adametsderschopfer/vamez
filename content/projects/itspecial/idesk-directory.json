@@ -2,23 +2,14 @@
   "key": "idesk-directory",
   "company": "itspecial",
   "order": 2,
-  "title": { "ru": "iDESK Digital Directory", "en": "iDESK Digital Directory" },
-  "description": {
-    "ru": "Интерактивная навигация по торговым центрам и учебным учреждениям через сенсорные терминалы.",
-    "en": "Interactive navigation through shopping centers and educational institutions using touchscreen kiosks."
-  },
-  "contribution": {
-    "ru": "Занимался доработкой существующего проекта. Поддерживал старые модули iDesk, устранял легаси-код и развивал клиентскую часть системы.",
-    "en": "Worked on improvements to the existing project. Maintained legacy iDesk modules, cleaned up legacy code, and developed the system’s frontend."
-  },
+  "title": "iDESK Digital Directory",
+  "description": "Интерактивная навигация по торговым центрам и учебным учреждениям через сенсорные терминалы.",
+  "contribution": "Занимался доработкой существующего проекта. Поддерживал старые модули iDesk, устранял легаси-код и развивал клиентскую часть системы.",
   "url": "https://itspecial.net/portfolio/directory",
   "preview": {
     "src": "/images/projects/idesk-directory.webp",
     "srcSmall": "/images/projects/idesk-directory-640.webp",
-    "alt": {
-      "ru": "Сенсорный навигационный терминал iDESK в торговом центре",
-      "en": "An iDESK touchscreen navigation kiosk in a shopping center"
-    },
+    "alt": "Сенсорный навигационный терминал iDESK в торговом центре",
     "width": 1600,
     "height": 910,
     "kind": "photo"

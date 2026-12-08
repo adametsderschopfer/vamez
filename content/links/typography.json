@@ -1,9 +1,6 @@
 {
   "key": "typography",
   "order": 8,
-  "name": {
-    "ru": "Типографика",
-    "en": "Typography"
-  },
+  "name": "Типографика",
   "links": []
 }

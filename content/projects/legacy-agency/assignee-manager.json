@@ -2,22 +2,13 @@
   "key": "assignee-manager",
   "company": "legacy-agency",
   "order": 23,
-  "title": {
-    "ru": "Массовая смена ответственных",
-    "en": "Bulk reassignment"
-  },
-  "description": {
-    "ru": "Интерфейс для массовой и запланированной смены ответственных в Битрикс24.",
-    "en": "An interface for bulk and scheduled reassignment in Bitrix24."
-  },
+  "title": "Массовая смена ответственных",
+  "description": "Интерфейс для массовой и запланированной смены ответственных в Битрикс24.",
   "stack": ["Vue 3", "TypeScript", "Битрикс24"],
   "preview": {
     "src": "/images/projects/legacy-assignee-manager.webp",
     "srcSmall": "/images/projects/legacy-assignee-manager-640.webp",
-    "alt": {
-      "ru": "Список операций смены ответственных с демонстрационными данными",
-      "en": "Reassignment history with demo data"
-    },
+    "alt": "Список операций смены ответственных с демонстрационными данными",
     "width": 1366,
     "height": 810,
     "kind": "website"

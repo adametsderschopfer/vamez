@@ -4,7 +4,6 @@ import HomeHeader from '@/components/home/HomeHeader.vue'
 import HomeFooter from '@/components/home/HomeFooter.vue'
 
 const { t } = useI18n()
-const localePath = useLocalePath()
 </script>
 
 <template>
@@ -12,7 +11,7 @@ const localePath = useLocalePath()
     <HomeHeader />
     <main id="main-content" class="interior-page__main">
       <div class="site-container interior-page__navigation">
-        <NuxtLink class="interior-page__back" :to="localePath('/')">
+        <NuxtLink class="interior-page__back" to="/">
           <ArrowLeft :size="16" aria-hidden="true" />
           {{ t('portfolio.back') }}
         </NuxtLink>

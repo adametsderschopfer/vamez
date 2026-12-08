@@ -1,9 +1,6 @@
 {
   "key": "ai-coding",
   "order": 6,
-  "name": {
-    "ru": "Разработка с ИИ",
-    "en": "AI coding"
-  },
+  "name": "Разработка с ИИ",
   "links": []
 }

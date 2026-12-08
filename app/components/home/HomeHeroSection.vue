@@ -2,8 +2,7 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-vue-next'
 import HomeHeroArtwork from './HomeHeroArtwork.vue'
 
-const { t, locale } = useI18n()
-const localePath = useLocalePath()
+const { t } = useI18n()
 const { scrollToSection } = useSectionScroll()
 const hero = useTemplateRef<HTMLElement>('hero')
 const name = useTemplateRef<HTMLElement>('name')
@@ -19,7 +18,7 @@ useHeroPointerMotion(hero)
 const careerStartYear = 2020
 const currentYear = useState('career-current-year', () => new Date().getFullYear())
 const experienceDuration = computed(() =>
-  new Intl.NumberFormat(locale.value, { style: 'unit', unit: 'year', unitDisplay: 'long' }).format(
+  new Intl.NumberFormat('ru-RU', { style: 'unit', unit: 'year', unitDisplay: 'long' }).format(
     currentYear.value - careerStartYear
   )
 )
@@ -68,10 +67,7 @@ onMounted(() => {
           </i18n-t>
         </div>
         <div class="home-hero__actions" data-hero-enter>
-          <NuxtLink
-            class="home-hero__button home-hero__button--primary"
-            :to="localePath('/projects')"
-          >
+          <NuxtLink class="home-hero__button home-hero__button--primary" to="/projects">
             {{ t('home.hero.projectsAction') }} <ArrowUpRight :size="19" aria-hidden="true" />
           </NuxtLink>
           <a

@@ -161,7 +161,7 @@ The family is industrial and compact. Display headings use heavy weight and tigh
 
 The centered page has a maximum width of 88rem, including fluid horizontal gutters. Section space and ordinary gaps use the shared variables recorded above. Paragraph widths are constrained independently of the page width.
 
-The home hero places identity, introduction and contact action in three columns. It becomes two columns at 900px and one at 600px. Approach, project strip and contact use an asymmetric 1.2fr/1fr division; approach and strip stack at 760px, contact at 900px. Header section links disappear at 600px while language and theme controls remain accessible.
+The home hero places identity, introduction and contact action in three columns. It becomes two columns at 900px and one at 600px. Approach, project strip and contact use an asymmetric 1.2fr/1fr division; approach and strip stack at 760px, contact at 900px. Header section links disappear at 600px while the theme control remains accessible.
 
 Archive years use a narrow date column and a broad ruled list. At 900px the year becomes a normal heading above the list; at 560px category and arrow precede the project text. Filters wrap. The article overlay is bounded by page gutters and a maximum width of 49rem; its two-column reading layout stacks at 600px.
 
@@ -185,7 +185,7 @@ A square, solid action with a 3.75rem minimum height and balanced text/arrow spa
 
 ### Navigation and site controls
 
-Navigation is ordinary mixed-case text with an underline on hover. The paired language and theme controls have 2.75rem targets, a one-pixel enclosing border and divider, and a soft neutral hover background. Theme changes are immediate. Preserve locale and theme cookies.
+Navigation is ordinary mixed-case text with an underline on hover. The theme control has a 2.75rem target and a soft neutral background. Theme changes are immediate. Preserve the theme cookie.
 
 ### Contact rows
 
@@ -205,7 +205,7 @@ Development-only article content uses a square paper surface, a plain ink backdr
 
 - **Do** use Golos Text, the shared palette and square geometry.
 - **Do** let scale, whitespace and thin rules explain hierarchy.
-- **Do** preserve readable Russian and English wrapping at small widths.
+- **Do** preserve readable Russian wrapping at small widths.
 - **Do** keep keyboard focus, semantic landmarks and real anchor destinations.
 - **Do** use motion only for functional navigation or article state changes, respecting reduced motion.
 

@@ -4,8 +4,7 @@ import type { WorkProject } from '@/types/workCases'
 import HomeProjectPreview from './HomeProjectPreview.vue'
 
 defineProps<{ projects: WorkProject[]; companyId: string }>()
-const { t, locale } = useI18n()
-const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
+const { t } = useI18n()
 </script>
 
 <template>
@@ -28,7 +27,7 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
             </span>
             <div class="project-grid__heading-group">
               <h5 :id="`project-title-${companyId}-${project.key}`" class="project-grid__heading">
-                {{ project.title[language] }}
+                {{ project.title }}
               </h5>
               <img
                 v-if="project.logo"
@@ -41,20 +40,20 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
                 decoding="async"
               />
             </div>
-            <p class="project-grid__description">{{ project.description[language] }}</p>
+            <p class="project-grid__description">{{ project.description }}</p>
             <dl v-if="project.sections?.length" class="project-grid__sections">
               <div
                 v-for="section in project.sections"
-                :key="section.title.ru"
+                :key="section.title"
                 class="project-grid__section"
               >
-                <dt class="project-grid__section-title">{{ section.title[language] }}</dt>
-                <dd class="project-grid__description">{{ section.description[language] }}</dd>
+                <dt class="project-grid__section-title">{{ section.title }}</dt>
+                <dd class="project-grid__description">{{ section.description }}</dd>
               </div>
             </dl>
             <div v-if="project.contribution" class="project-grid__contribution">
               <h6 class="project-grid__contribution-title">{{ t('home.cases.contribution') }}</h6>
-              <p class="project-grid__description">{{ project.contribution[language] }}</p>
+              <p class="project-grid__description">{{ project.contribution }}</p>
             </div>
             <ul
               v-if="project.stack?.length"

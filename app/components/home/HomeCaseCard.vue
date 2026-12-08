@@ -5,8 +5,7 @@ import HomeCaseLogo from './HomeCaseLogo.vue'
 import HomeProjectGrid from './HomeProjectGrid.vue'
 
 defineProps<{ company: WorkCase; tabbed?: boolean }>()
-const { t, locale } = useI18n()
-const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
+const { t } = useI18n()
 </script>
 
 <template>
@@ -21,10 +20,8 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
     <div class="case-study__body">
       <div class="case-study__identity">
         <header class="case-study__header">
-          <span>{{ company.industry[language] }}</span>
-          <span v-if="company.period" class="case-study__period">{{
-            company.period[language]
-          }}</span>
+          <span>{{ company.industry }}</span>
+          <span v-if="company.period" class="case-study__period">{{ company.period }}</span>
         </header>
         <h3 :id="`case-title-${company.key}`" class="case-study__company">
           <HomeCaseLogo
@@ -36,12 +33,12 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
             :size="company.logoSize"
           />
         </h3>
-        <p v-if="company.role" class="case-study__role">{{ company.role[language] }}</p>
+        <p v-if="company.role" class="case-study__role">{{ company.role }}</p>
         <span v-if="company.status === 'closed'" class="case-study__status">
           {{ t('home.cases.closed') }}
         </span>
-        <p class="case-study__statement">{{ company.statement[language] }}</p>
-        <p v-if="company.summary" class="case-study__summary">{{ company.summary[language] }}</p>
+        <p class="case-study__statement">{{ company.statement }}</p>
+        <p v-if="company.summary" class="case-study__summary">{{ company.summary }}</p>
         <a
           v-if="company.status !== 'closed'"
           class="case-study__link"

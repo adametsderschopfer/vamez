@@ -2,7 +2,7 @@
 import { ArrowUpRight, Folder } from 'lucide-vue-next'
 import type { LinkGroup } from '@/composables/useLinkDirectory'
 
-defineProps<{ group: LinkGroup; language: 'ru' | 'en' }>()
+defineProps<{ group: LinkGroup }>()
 const { t } = useI18n()
 
 function domain(url: string) {
@@ -18,7 +18,7 @@ function linkLabel(link: LinkGroup['links'][number]) {
   <section class="link-group" :aria-labelledby="'links-' + group.key">
     <header class="link-group__header">
       <Folder :size="20" aria-hidden="true" />
-      <h2 :id="'links-' + group.key" class="link-group__title">{{ group.name[language] }}</h2>
+      <h2 :id="'links-' + group.key" class="link-group__title">{{ group.name }}</h2>
       <span
         class="link-group__count"
         :aria-label="t('links.count', { count: group.links.length })"
@@ -37,12 +37,12 @@ function linkLabel(link: LinkGroup['links'][number]) {
           <span class="link-group__name">{{ linkLabel(link) }}</span>
           <ArrowUpRight :size="17" class="link-group__arrow" aria-hidden="true" />
           <span v-if="link.name?.trim()" class="link-group__domain">{{ domain(link.url) }}</span>
-          <p v-if="link.description?.[language]" class="link-group__description">
-            {{ link.description[language] }}
+          <p v-if="link.description" class="link-group__description">
+            {{ link.description }}
           </p>
           <ul v-if="link.tags?.length" class="link-group__tags">
-            <li v-for="tag in link.tags" :key="tag.en" class="link-group__tag">
-              {{ tag[language] }}
+            <li v-for="tag in link.tags" :key="tag" class="link-group__tag">
+              {{ tag }}
             </li>
           </ul>
         </a>

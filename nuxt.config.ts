@@ -25,19 +25,7 @@ export default defineNuxtConfig({
     prerender: {
       concurrency: 10,
       crawlLinks: true,
-      routes: [
-        '/',
-        '/en',
-        '/projects',
-        '/en/projects',
-        '/links',
-        '/en/links',
-        '/legal',
-        '/en/legal',
-        '/privacy',
-        '/en/privacy',
-        '/sitemap.xml'
-      ]
+      routes: ['/', '/projects', '/links', '/legal', '/privacy', '/sitemap.xml']
     }
   },
   routeRules: {
@@ -70,7 +58,7 @@ export default defineNuxtConfig({
   app: {
     baseURL: appBaseURL,
     head: {
-      htmlAttrs: { 'data-theme': 'light' },
+      htmlAttrs: { 'data-theme': 'light', lang: 'ru-RU', dir: 'ltr' },
       title: 'Vladislav Adamets',
       charset: 'utf-8',
       meta: [
@@ -98,13 +86,9 @@ export default defineNuxtConfig({
   css: ['@/assets/css/main.css'],
   i18n: {
     defaultLocale: 'ru',
-    strategy: 'prefix_except_default',
+    strategy: 'no_prefix',
     detectBrowserLanguage: false,
-    baseUrl: siteUrl,
     langDir: 'locales',
-    locales: [
-      { code: 'ru', name: 'Русский', language: 'ru-RU', file: 'ru.json' },
-      { code: 'en', name: 'English', language: 'en-US', file: 'en.json' }
-    ]
+    locales: [{ code: 'ru', language: 'ru-RU', file: 'ru.json' }]
   }
 })

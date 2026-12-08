@@ -13,8 +13,8 @@ an author and engineer and the central idea as «Воплощение инжен
 
 ## Capabilities and Constraints
 
-- Nuxt 4 and Vue 3, with Russian and English content.
-- Preserve language switching, light and dark themes, section navigation and contact links.
+- Nuxt 4 and Vue 3, with Russian content.
+- Preserve light and dark themes, section navigation and contact links.
 - Email can be copied, with success or failure feedback.
 - IT Track project content is available in development; the public site shows a coming-soon notice.
 - Keep page sections in separate components, scoped BEM-lite styles and shared CSS variables.
@@ -28,7 +28,7 @@ and engineering clarity should coexist.
 
 ## Evidence on Hand
 
-Current biography and capabilities are in `i18n/locales/ru.json` and `en.json`.
+Current biography and capabilities are in `i18n/locales/ru.json`.
 Project articles are in `content/projects`. Existing contact destinations are in
 `app/components/home/HomeContactCard.vue`. Do not invent achievements, client claims
 or portfolio results.

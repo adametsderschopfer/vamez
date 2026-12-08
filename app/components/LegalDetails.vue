@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import HomeLegalField from './home/HomeLegalField.vue'
 
-const { t, locale } = useI18n()
-const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
+const { t } = useI18n()
 const { data: business, error } = await useLegalBusiness()
 
 if (error.value) throw createError(error.value)
@@ -10,7 +9,7 @@ if (!business.value)
   throw createError({ statusCode: 404, statusMessage: 'Legal details not found' })
 
 function formatDate(date: string) {
-  return new Intl.DateTimeFormat(locale.value === 'en' ? 'en-GB' : 'ru-RU', {
+  return new Intl.DateTimeFormat('ru-RU', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -27,7 +26,6 @@ type LegalField = {
 const groups = computed<{ key: string; fields: LegalField[] }[]>(() => {
   const data = business.value
   if (!data) return []
-  const lang = language.value
   return [
     {
       key: 'detailsGroup',
@@ -40,7 +38,7 @@ const groups = computed<{ key: string; fields: LegalField[] }[]>(() => {
           value: formatDate(data.registrationDate),
           datetime: data.registrationDate
         },
-        { key: 'citizenship', value: data.citizenship[lang] }
+        { key: 'citizenship', value: data.citizenship }
       ]
     },
     {
@@ -48,11 +46,11 @@ const groups = computed<{ key: string; fields: LegalField[] }[]>(() => {
       fields: [
         {
           key: 'activity',
-          value: `${data.activity.code} — ${data.activity.label[lang]}`
+          value: `${data.activity.code} — ${data.activity.label}`
         },
         ...data.additionalActivities.map((activity) => ({
           key: 'additionalActivity',
-          value: `${activity.code} — ${activity.label[lang]}`
+          value: `${activity.code} — ${activity.label}`
         }))
       ]
     }

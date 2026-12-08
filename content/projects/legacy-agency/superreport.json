@@ -2,27 +2,15 @@
   "key": "superreport",
   "company": "legacy-agency",
   "order": 20,
-  "title": {
-    "ru": "Отчет времени и денег по ставке часа",
-    "en": "Time and cost report by hourly rate"
-  },
-  "description": {
-    "ru": "Модуль переводит учтённые часы в стоимость работ по заданным ставкам. В отчёте можно увидеть, сколько времени и денег ушло на проект. Разбивка по сотрудникам помогает понять, из чего сложилась итоговая сумма.",
-    "en": "The module calculates labor cost from logged hours and hourly rates. The report shows how much time and money went into a project. A breakdown by employee shows how the total was calculated."
-  },
+  "title": "Отчет времени и денег по ставке часа",
+  "description": "Модуль переводит учтённые часы в стоимость работ по заданным ставкам. В отчёте можно увидеть, сколько времени и денег ушло на проект. Разбивка по сотрудникам помогает понять, из чего сложилась итоговая сумма.",
   "stack": ["Vue 3", "TypeScript", "Pinia", "Vue Router", "Sass", "Vite"],
   "url": "https://www.bitrix24.ru/apps/app/dbogdanoff.superreport/",
-  "label": {
-    "ru": "Модуль Битрикс24",
-    "en": "Bitrix24 module"
-  },
+  "label": "Модуль Битрикс24",
   "preview": {
     "src": "/images/projects/legacy-superreport.webp",
     "srcSmall": "/images/projects/legacy-superreport-640.webp",
-    "alt": {
-      "ru": "Отчёт о времени и стоимости работ",
-      "en": "Time and labor cost report"
-    },
+    "alt": "Отчёт о времени и стоимости работ",
     "width": 797,
     "height": 427,
     "kind": "marketplace"

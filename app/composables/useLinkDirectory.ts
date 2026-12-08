@@ -9,27 +9,22 @@ export function useLinkDirectory(groups: Ref<LinkGroup[] | undefined>) {
   const selectedGroups = computed(() =>
     selectedKeys.value.flatMap((key) => groups.value?.find((group) => group.key === key) ?? [])
   )
-  const { locale } = useI18n()
-  const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
   const terms = computed(() => linkSearchTerms(query.value))
   const index = computed(
     () =>
       new Map(
         (groups.value ?? []).map((group) => {
-          const groupFields = [...new Set(Object.values(group.name))].map((name) =>
-            indexField(name, 2)
-          )
+          const groupField = indexField(group.name, 2)
           const entries = group.links.map((link) => {
-            const metadata = [
-              ...Object.values(link.description ?? {}),
-              ...(link.tags ?? []).flatMap((tag) => Object.values(tag))
-            ]
+            const metadata = link.description
+              ? [link.description, ...(link.tags ?? [])]
+              : (link.tags ?? [])
             const fields = [
               ...[link.name, link.url]
                 .filter((value): value is string => !!value)
                 .map((value) => indexField(value, 0)),
               ...[...new Set(metadata)].map((value) => indexField(value, 1)),
-              ...groupFields
+              groupField
             ]
             return { link, fields }
           })
@@ -56,5 +51,5 @@ export function useLinkDirectory(groups: Ref<LinkGroup[] | undefined>) {
     selectedKeys.value = []
   }
 
-  return { query, selectedKeys, selectedGroups, language, visibleGroups, reset }
+  return { query, selectedKeys, selectedGroups, visibleGroups, reset }
 }

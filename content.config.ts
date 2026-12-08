@@ -1,7 +1,6 @@
 import { defineCollection, defineContentConfig, z } from '@nuxt/content'
 
-const localizedText = z.object({ ru: z.string(), en: z.string() })
-const legalActivity = z.object({ code: z.string(), label: localizedText })
+const legalActivity = z.object({ code: z.string(), label: z.string() })
 const image = z.object({
   src: z.string(),
   width: z.number().int().positive(),
@@ -9,20 +8,20 @@ const image = z.object({
 })
 const projectScreenshot = image.extend({
   srcSmall: z.string().optional(),
-  alt: localizedText,
+  alt: z.string(),
   kind: z.enum(['app', 'website', 'photo', 'brand', 'marketplace'])
 })
 
 export default defineContentConfig({
   collections: {
-    privacy: defineCollection({ type: 'page', source: 'privacy/*.md' }),
+    privacy: defineCollection({ type: 'page', source: 'privacy.md' }),
     linkGroups: defineCollection({
       type: 'data',
       source: 'links/*.json',
       schema: z.object({
         key: z.string(),
         order: z.number().int().nonnegative(),
-        name: localizedText,
+        name: z.string(),
         links: z.array(
           z.object({
             name: z.string().optional(),
@@ -30,8 +29,8 @@ export default defineContentConfig({
               .string()
               .url()
               .regex(/^https?:\/\//),
-            description: localizedText.optional(),
-            tags: z.array(localizedText).optional()
+            description: z.string().optional(),
+            tags: z.array(z.string()).optional()
           })
         )
       })
@@ -50,7 +49,7 @@ export default defineContentConfig({
         inn: z.string().regex(/^\d{12}$/),
         ogrnip: z.string().regex(/^\d{15}$/),
         registrationDate: z.string().date(),
-        citizenship: localizedText,
+        citizenship: z.string(),
         activity: legalActivity,
         additionalActivities: z.array(legalActivity)
       })
@@ -67,15 +66,15 @@ export default defineContentConfig({
         logoKind: z.enum(['wordmark', 'symbol']).default('wordmark'),
         logoMonochrome: z.boolean().default(false),
         logoSize: z.enum(['regular', 'large']).default('regular'),
-        role: localizedText.optional(),
-        summary: localizedText.optional(),
+        role: z.string().optional(),
+        summary: z.string().optional(),
         status: z.enum(['active', 'closed']).default('active'),
         url: z.string().url(),
         tone: z.enum(['accent', 'paper']),
-        industry: localizedText,
-        period: localizedText.optional(),
+        industry: z.string(),
+        period: z.string().optional(),
         developmentMode: z.enum(['manual', 'ai', 'mixed']).optional(),
-        statement: localizedText
+        statement: z.string()
       })
     }),
     projects: defineCollection({
@@ -85,18 +84,18 @@ export default defineContentConfig({
         key: z.string(),
         company: z.string(),
         order: z.number().int().nonnegative(),
-        title: localizedText,
-        label: localizedText.optional(),
-        description: localizedText,
+        title: z.string(),
+        label: z.string().optional(),
+        description: z.string(),
         sections: z
           .array(
             z.object({
-              title: localizedText,
-              description: localizedText
+              title: z.string(),
+              description: z.string()
             })
           )
           .optional(),
-        contribution: localizedText.optional(),
+        contribution: z.string().optional(),
         stack: z.array(z.string()).optional(),
         url: z.string().url().optional(),
         repositoryUrl: z.string().url().optional(),
@@ -106,7 +105,7 @@ export default defineContentConfig({
           .extend({
             screen: image
               .extend({
-                alt: localizedText,
+                alt: z.string(),
                 tone: z.enum(['leaf', 'rose']).optional(),
                 crop: z.object({
                   x: z.number().int().nonnegative(),

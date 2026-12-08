@@ -1,9 +1,6 @@
 {
   "key": "accessibility",
   "order": 9,
-  "name": {
-    "ru": "Доступность",
-    "en": "Accessibility"
-  },
+  "name": "Доступность",
   "links": []
 }

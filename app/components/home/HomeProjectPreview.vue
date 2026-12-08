@@ -2,8 +2,6 @@
 import type { ProjectPreview } from '@/types/workCases'
 
 defineProps<{ preview: ProjectPreview; framed?: boolean }>()
-const { locale } = useI18n()
-const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
 </script>
 
 <template>
@@ -26,7 +24,7 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
           ? '200px'
           : '(max-width: 799px) calc(100vw - 5rem), (max-width: 1988px) 60vw, 1200px'
       "
-      :alt="preview.screen ? '' : preview.alt[language]"
+      :alt="preview.screen ? '' : preview.alt"
       :width="preview.width"
       :height="preview.height"
       loading="lazy"

@@ -1,9 +1,6 @@
 {
   "key": "cms",
   "order": 13,
-  "name": {
-    "ru": "CMS",
-    "en": "CMS"
-  },
+  "name": "CMS",
   "links": []
 }

@@ -2,26 +2,14 @@
   "key": "docname",
   "company": "legacy-agency",
   "order": 16,
-  "title": {
-    "ru": "Имена файлов по своим правилам",
-    "en": "Custom document filenames"
-  },
-  "description": {
-    "ru": "Модуль автоматически даёт документам понятные имена по шаблону. В имя файла можно включить номер, дату, сумму и данные клиента из CRM. Например, бухгалтер может сразу отличить один счёт от другого в папке загрузок.",
-    "en": "The module automatically names documents using a template. The filename can include the document number, date, amount, and customer details from the CRM. This helps an accountant tell downloaded invoices apart at a glance."
-  },
+  "title": "Имена файлов по своим правилам",
+  "description": "Модуль автоматически даёт документам понятные имена по шаблону. В имя файла можно включить номер, дату, сумму и данные клиента из CRM. Например, бухгалтер может сразу отличить один счёт от другого в папке загрузок.",
   "stack": ["Vue 3", "TypeScript", "Pinia", "Tailwind CSS", "Vite"],
   "url": "https://www.bitrix24.ru/apps/app/dbogdanoff.docname/",
-  "label": {
-    "ru": "Модуль Битрикс24",
-    "en": "Bitrix24 module"
-  },
+  "label": "Модуль Битрикс24",
   "preview": {
     "src": "/images/projects/legacy-docname.webp",
-    "alt": {
-      "ru": "Настройка имён документов в Битрикс24",
-      "en": "Document naming settings in Bitrix24"
-    },
+    "alt": "Настройка имён документов в Битрикс24",
     "width": 607,
     "height": 574,
     "kind": "marketplace"

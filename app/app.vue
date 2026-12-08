@@ -2,29 +2,23 @@
 import golosCyrillic from '@/assets/fonts/golos-text-cyrillic.woff2?url'
 import golosLatin from '@/assets/fonts/golos-text-latin.woff2?url'
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
 const route = useRoute()
 const runtimeConfig = useRuntimeConfig()
-const i18nHead = useLocaleHead({ seo: true })
 
 const appBaseUrl = computed(() => String(runtimeConfig.app.baseURL || '/').replace(/\/?$/, '/'))
 const baseUrl = computed(() =>
   String(runtimeConfig.public.siteUrl || 'https://vamez.ru').replace(/\/$/, '')
 )
-const canonicalUrl = computed(
-  () =>
-    i18nHead.value.link?.find((link) => link.rel === 'canonical')?.href ||
-    `${baseUrl.value}${route.path}`
+const canonicalUrl = computed(() =>
+  `${baseUrl.value}${appBaseUrl.value}${route.path.slice(1)}`.replace(/\/$/, '')
 )
-const socialImageUrl = computed(
-  () => `${baseUrl.value}${appBaseUrl.value}social-${locale.value}.png`
-)
+const socialImageUrl = computed(() => `${baseUrl.value}${appBaseUrl.value}social-ru.png`)
 const metrikaScriptUrl = computed(() => `${appBaseUrl.value}metrika.js`)
 const analyticsReady = ref(false)
 onNuxtReady(() => {
   analyticsReady.value = !import.meta.dev
 })
-const localeLanguage = computed(() => (locale.value === 'ru' ? 'ru-RU' : 'en-US'))
 const pageMeta = computed(() => {
   switch (route.meta.seoPage) {
     case 'links':
@@ -55,7 +49,7 @@ const structuredData = computed(() => ({
       '@id': `${baseUrl.value}/#website`,
       '@type': 'WebSite',
       author: { '@id': personId.value },
-      inLanguage: localeLanguage.value,
+      inLanguage: 'ru-RU',
       name: 'Vamez',
       url: baseUrl.value
     },
@@ -65,7 +59,7 @@ const structuredData = computed(() => ({
       about: { '@id': personId.value },
       ...(pageMeta.value.type === 'ProfilePage' ? { mainEntity: { '@id': personId.value } } : {}),
       description: pageDescription.value,
-      inLanguage: localeLanguage.value,
+      inLanguage: 'ru-RU',
       isPartOf: { '@id': `${baseUrl.value}/#website` },
       name: pageTitle.value,
       url: canonicalUrl.value
@@ -74,7 +68,6 @@ const structuredData = computed(() => ({
 }))
 
 useHead(() => ({
-  htmlAttrs: i18nHead.value.htmlAttrs,
   title: pageTitle.value,
   link: [
     ...[golosCyrillic, golosLatin].map((href) => ({
@@ -84,7 +77,7 @@ useHead(() => ({
       crossorigin: 'anonymous' as const,
       href
     })),
-    ...(i18nHead.value.link?.filter((link) => link.rel !== 'alternate') || [])
+    { rel: 'canonical', href: canonicalUrl.value }
   ],
   noscript: [
     {
@@ -105,12 +98,12 @@ useHead(() => ({
     }
   ],
   meta: [
-    ...(i18nHead.value.meta || []),
-    { name: 'robots', content: locale.value === 'en' ? 'noindex, follow' : 'index, follow' },
+    { name: 'robots', content: 'index, follow' },
     { name: 'description', content: pageDescription.value },
     { name: 'image', content: socialImageUrl.value },
     { property: 'og:type', content: 'website' },
     { property: 'og:site_name', content: 'Vamez' },
+    { property: 'og:locale', content: 'ru_RU' },
     { property: 'og:title', content: pageTitle.value },
     { property: 'og:description', content: pageDescription.value },
     { property: 'og:url', content: canonicalUrl.value },

@@ -1,36 +1,22 @@
 <script setup lang="ts">
 import { ArrowLeft } from 'lucide-vue-next'
-import { errorMessages } from '@/data/errorMessages'
+import { errorMessages as messages } from '@/data/errorMessages'
 
 useThemeMode()
 
 type NuxtError = {
-  url?: string
   statusCode?: number
-  statusMessage?: string
-  message?: string
 }
 
 const props = defineProps<{
   error: NuxtError
 }>()
 
-const requestUrl = useRequestURL()
-const errorPath = ref(new URL(props.error.url || requestUrl.pathname, requestUrl.origin).pathname)
-const errorLocale = computed(() => (/^\/en(?:\/|$)/.test(errorPath.value) ? 'en' : 'ru'))
-onMounted(() => {
-  errorPath.value = window.location.pathname
-})
-const messages = computed(() => errorMessages[errorLocale.value])
-const homePath = computed(() => (errorLocale.value === 'en' ? '/en' : '/'))
 const statusCode = computed(() => props.error.statusCode ?? 500)
 const isClientError = computed(() => statusCode.value >= 400 && statusCode.value < 500)
-const contentMap = computed(() =>
-  isClientError.value ? messages.value.client : messages.value.server
-)
+const contentMap = computed(() => (isClientError.value ? messages.client : messages.server))
 
 useHead(() => ({
-  htmlAttrs: { lang: errorLocale.value === 'en' ? 'en-US' : 'ru-RU', dir: 'ltr' },
   title: `${statusCode.value} — ${contentMap.value.title}`,
   meta: [
     { name: 'robots', content: 'noindex, follow' },
@@ -48,7 +34,7 @@ useHead(() => ({
         <p class="error-screen__description">
           {{ contentMap.description }}
         </p>
-        <NuxtLink class="error-screen__home-link" :to="homePath" external>
+        <NuxtLink class="error-screen__home-link" to="/" external>
           <ArrowLeft :size="18" aria-hidden="true" />
           {{ messages.actions.home }}
         </NuxtLink>

@@ -2,23 +2,14 @@
   "key": "kdmarket",
   "company": "legacy-agency",
   "order": 11,
-  "title": {
-    "ru": "KD Market",
-    "en": "KD Market"
-  },
-  "description": {
-    "ru": "Интернет-магазин электроники в Калининграде. На сайте есть каталог техники и аксессуаров, корзина, программа лояльности и раздел трейд-ин.",
-    "en": "An electronics store in Kaliningrad with a product catalog, checkout, a loyalty program, and a trade-in section."
-  },
+  "title": "KD Market",
+  "description": "Интернет-магазин электроники в Калининграде. На сайте есть каталог техники и аксессуаров, корзина, программа лояльности и раздел трейд-ин.",
   "stack": ["1С-Битрикс", "PHP", "JavaScript", "Sass", "Gulp", "Webpack"],
   "url": "https://kdmarket.ru/",
   "preview": {
     "src": "/images/projects/legacy-kdmarket.webp",
     "srcSmall": "/images/projects/legacy-kdmarket-640.webp",
-    "alt": {
-      "ru": "Главная страница KD Market с предложением трейд-ин",
-      "en": "KD Market homepage with its trade-in offer"
-    },
+    "alt": "Главная страница KD Market с предложением трейд-ин",
     "width": 1366,
     "height": 810,
     "kind": "website"

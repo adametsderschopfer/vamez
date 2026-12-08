@@ -2,22 +2,13 @@
   "key": "age-field",
   "company": "legacy-agency",
   "order": 22,
-  "title": {
-    "ru": "Возраст и знак зодиака в CRM",
-    "en": "Age and zodiac sign in CRM"
-  },
-  "description": {
-    "ru": "Приложение показывает возраст и знак зодиака клиента по дате рождения в карточке Битрикс24.",
-    "en": "The app displays a customer’s age and zodiac sign from their birth date in Bitrix24."
-  },
+  "title": "Возраст и знак зодиака в CRM",
+  "description": "Приложение показывает возраст и знак зодиака клиента по дате рождения в карточке Битрикс24.",
   "stack": ["Битрикс24", "JavaScript"],
   "preview": {
     "src": "/images/projects/legacy-age-field.webp",
     "srcSmall": "/images/projects/legacy-age-field-640.webp",
-    "alt": {
-      "ru": "Поле возраста и знака зодиака в Битрикс24",
-      "en": "Age and zodiac field in Bitrix24"
-    },
+    "alt": "Поле возраста и знака зодиака в Битрикс24",
     "width": 671,
     "height": 660,
     "kind": "marketplace"

@@ -2,11 +2,8 @@
   "key": "zachli",
   "company": "personal",
   "order": 2,
-  "title": { "ru": "Зачли.Ру", "en": "Zachli.ru" },
-  "description": {
-    "ru": "Сервис автоматизации работы с учебной платформой «Синергия». Сайт, личный кабинет и расширение Chrome объединены в один продукт для прохождения онлайн-семестра.",
-    "en": "A service that automates workflows on the Synergy learning platform. A website, personal account, and Chrome extension form a single product for completing an online semester."
-  },
+  "title": "Зачли.Ру",
+  "description": "Сервис автоматизации работы с учебной платформой «Синергия». Сайт, личный кабинет и расширение Chrome объединены в один продукт для прохождения онлайн-семестра.",
   "stack": [
     "Nuxt",
     "Vue",
@@ -19,15 +16,16 @@
     "Codex"
   ],
   "url": "https://zachli.ru/",
-  "logo": { "src": "/images/projects/zachli.svg", "width": 128, "height": 128 },
+  "logo": {
+    "src": "/images/projects/zachli.svg",
+    "width": 128,
+    "height": 128
+  },
   "preview": {
     "kind": "website",
     "src": "/images/projects/zachli-extension.webp",
     "width": 1120,
     "height": 1280,
-    "alt": {
-      "ru": "Расширение Зачли в личном кабинете учебной платформы «Синергия».",
-      "en": "The Zachli extension inside the Synergy learning platform."
-    }
+    "alt": "Расширение Зачли в личном кабинете учебной платформы «Синергия»."
   }
 }

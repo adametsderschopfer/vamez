@@ -2,7 +2,6 @@
 import { ArrowUp } from 'lucide-vue-next'
 
 const { t } = useI18n()
-const localePath = useLocalePath()
 const { scrollToSection } = useSectionScroll()
 const year = new Date().getFullYear()
 </script>
@@ -21,10 +20,10 @@ const year = new Date().getFullYear()
     <div class="home-footer__meta">
       <span>© {{ year }} · {{ t('footer.rightsReserved') }}</span>
       <div class="home-footer__links">
-        <NuxtLink class="home-footer__link" :to="localePath('/legal')">
+        <NuxtLink class="home-footer__link" to="/legal">
           {{ t('home.legal.title') }}
         </NuxtLink>
-        <NuxtLink class="home-footer__link" :to="localePath('/privacy')">
+        <NuxtLink class="home-footer__link" to="/privacy">
           {{ t('privacy.title') }}
         </NuxtLink>
       </div>

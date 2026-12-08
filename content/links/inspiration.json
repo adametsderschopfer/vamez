@@ -1,10 +1,7 @@
 {
   "key": "inspiration",
   "order": 2,
-  "name": {
-    "ru": "Вдохновение для дизайна",
-    "en": "Design inspiration"
-  },
+  "name": "Вдохновение для дизайна",
   "links": [
     {
       "name": "Landingfolio",
@@ -100,12 +97,7 @@
     },
     {
       "url": "https://b2b.aviasales.ru/",
-      "tags": [
-        {
-          "ru": "шедевр",
-          "en": "masterpiece"
-        }
-      ]
+      "tags": ["шедевр"]
     }
   ]
 }

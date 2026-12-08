@@ -3,13 +3,12 @@ import { Menu, X } from 'lucide-vue-next'
 import SiteControls from './SiteControls.vue'
 
 const { t } = useI18n()
-const localePath = useLocalePath()
 const route = useRoute()
 const assetBase = useRuntimeConfig().app.baseURL
 const menuOpen = shallowRef(false)
 const menuButton = useTemplateRef<HTMLButtonElement>('menuButton')
 const navigation = useTemplateRef<HTMLElement>('navigation')
-const isHome = computed(() => route.path === localePath('/'))
+const isHome = computed(() => route.path === '/')
 
 async function toggleMenu() {
   menuOpen.value = !menuOpen.value
@@ -43,7 +42,7 @@ watch(
     <div class="home-header__inner site-container">
       <NuxtLink
         class="home-header__brand"
-        :to="isHome ? localePath('/') + '#top' : localePath('/')"
+        :to="isHome ? '/#top' : '/'"
         :aria-label="`Vamez — ${t('nav.home')}`"
       >
         <img :src="assetBase + 'favicon.svg'" width="34" height="34" alt="" />
@@ -56,10 +55,10 @@ watch(
         :class="{ 'home-header__nav--open': menuOpen }"
         :aria-label="t('home.navigation')"
       >
-        <NuxtLink class="home-header__link" :to="localePath('/projects')" @click="menuOpen = false">
+        <NuxtLink class="home-header__link" to="/projects" @click="menuOpen = false">
           {{ t('home.cases.navigation') }}
         </NuxtLink>
-        <NuxtLink class="home-header__link" :to="localePath('/links')" @click="menuOpen = false">
+        <NuxtLink class="home-header__link" to="/links" @click="menuOpen = false">
           {{ t('links.title') }}
         </NuxtLink>
       </nav>

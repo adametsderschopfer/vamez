@@ -1,9 +1,6 @@
 {
   "key": "nextjs",
   "order": 11,
-  "name": {
-    "ru": "Next.js",
-    "en": "Next.js"
-  },
+  "name": "Next.js",
   "links": []
 }

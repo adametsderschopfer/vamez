@@ -18,15 +18,14 @@ type ProjectSummary = Pick<
 >
 
 defineProps<{ project: ProjectSummary; showWebsite?: boolean }>()
-const { t, locale } = useI18n()
-const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
+const { t } = useI18n()
 </script>
 
 <template>
   <ProjectCardFrame
     class="project-card"
     :href="project.url"
-    :aria-label="project.url ? project.title[language] : undefined"
+    :aria-label="project.url ? project.title : undefined"
   >
     <template #visual>
       <HomeProjectPreview
@@ -42,7 +41,7 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
           class="project-card__logo"
           loading="lazy"
         />
-        <span v-else>{{ project.title[language] }}</span>
+        <span v-else>{{ project.title }}</span>
       </div>
       <span v-if="project.url" class="project-card__open" aria-hidden="true"
         ><ArrowUpRight :size="22"
@@ -53,10 +52,10 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
         t('home.cases.placeholder')
       }}</span>
       <span v-else-if="project.label" class="project-card__meta project-card__meta--label">
-        {{ project.label[language] }}
+        {{ project.label }}
       </span>
       <h3 class="project-card__title">
-        {{ project.title[language] }}
+        {{ project.title }}
         <Sparkles
           v-if="project.key === 'qiwe-code'"
           class="project-card__sparkles"
@@ -67,7 +66,7 @@ const language = computed(() => (locale.value === 'en' ? 'en' : 'ru'))
         {{ t('home.personalProjects.visitWebsite') }}
         <ArrowUpRight :size="16" aria-hidden="true" />
       </span>
-      <p class="project-card__description">{{ project.description[language] }}</p>
+      <p class="project-card__description">{{ project.description }}</p>
     </template>
   </ProjectCardFrame>
 </template>
