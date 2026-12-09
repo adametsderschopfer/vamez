@@ -1,0 +1,17 @@
+{
+  "key": "music",
+  "order": 16,
+  "name": "Музыкальные сайты",
+  "links": [
+    {
+      "name": "GTA Radio",
+      "url": "https://gtamusic.fun/",
+      "description": "Радиостанции из игр Grand Theft Auto с музыкой, рекламой и голосами диджеев"
+    },
+    {
+      "name": "Radio Garden",
+      "url": "https://radio.garden/",
+      "description": "Выберите город на глобусе и слушайте местное радио в прямом эфире"
+    }
+  ]
+}
