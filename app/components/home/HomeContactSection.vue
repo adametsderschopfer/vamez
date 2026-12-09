@@ -47,7 +47,7 @@ const { t } = useI18n()
 }
 
 .home-contact__panel {
-  --envelope-width: clamp(15rem, 35vw, 29rem);
+  --envelope-width: clamp(15rem, 40vw, 36.5rem);
   --selection-background: var(--hero-text);
   --selection-text: var(--hero-blue);
 
@@ -71,9 +71,13 @@ const { t } = useI18n()
   padding-inline-end: min(40%, var(--envelope-width));
 }
 
+.home-contact__title {
+  font-size: clamp(2.5rem, 6.1vw, 6.5rem);
+}
+
 .home-contact__description {
   margin: 0.75rem 0 clamp(1.5rem, 3vw, 2.25rem);
-  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  font-size: clamp(1.1rem, 1.67vw, 1.625rem);
   line-height: 1.45;
 }
 
@@ -88,8 +92,8 @@ const { t } = useI18n()
 
 @media (max-width: 600px) {
   .home-contact__panel {
-    --envelope-width: clamp(27rem, 125vw, 32rem);
-    --envelope-peek: clamp(10rem, 45vw, 15rem);
+    --envelope-width: clamp(28rem, 140vw, 35rem);
+    --envelope-peek: clamp(10.5rem, 50vw, 16rem);
 
     grid-template-rows: auto var(--envelope-peek);
     min-height: 0;
@@ -100,7 +104,7 @@ const { t } = useI18n()
   }
 
   .home-contact__title {
-    font-size: min(var(--section-title-size), 8.25vw);
+    font-size: clamp(1.75rem, 9.1vw, 2.75rem);
   }
 
   .home-contact__art {

@@ -32,7 +32,7 @@ onBeforeUnmount(() => clearTimeout(copyStatusTimer))
       :title="t('home.contact.telegramHint')"
     >
       {{ t('home.contact.telegramAction') }}
-      <ArrowUpRight :size="19" :stroke-width="2" aria-hidden="true" />
+      <ArrowUpRight :size="20" :stroke-width="2" aria-hidden="true" />
     </a>
     <div class="home-contact-card__email">
       <button
@@ -45,10 +45,10 @@ onBeforeUnmount(() => clearTimeout(copyStatusTimer))
       >
         <span class="home-contact-card__label" aria-hidden="true">
           <span>{{ email }}</span>
-          <Copy :size="18" />
+          <Copy :size="20" />
         </span>
         <span v-if="copyStatus" class="home-contact-card__feedback" aria-hidden="true">
-          <component :is="copyStatus === 'copied' ? Check : CircleAlert" :size="18" />
+          <component :is="copyStatus === 'copied' ? Check : CircleAlert" :size="20" />
           {{ t(`home.contact.${copyStatus}`) }}
         </span>
       </button>
@@ -67,6 +67,13 @@ onBeforeUnmount(() => clearTimeout(copyStatusTimer))
   flex-wrap: wrap;
   gap: 0.5rem;
   align-items: center;
+}
+
+.home-contact-card__primary,
+.home-contact-card__copy {
+  min-height: clamp(3.125rem, 4.8vw, 4.25rem);
+  padding-inline: clamp(0.75rem, 1.9vw, 1.75rem);
+  font-size: clamp(0.9375rem, 1.4vw, 1.25rem);
 }
 
 .home-contact-card__primary {

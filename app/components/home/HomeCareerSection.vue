@@ -7,7 +7,7 @@ const { t } = useI18n()
 
 <template>
   <section id="career" class="career site-container" aria-labelledby="career-title">
-    <h2 id="career-title" v-scroll-reveal class="site-section-title">
+    <h2 id="career-title" v-scroll-reveal class="career__title site-section-title">
       {{ t('home.career.title') }}
     </h2>
     <div v-scroll-reveal class="career__panel">
@@ -32,6 +32,10 @@ const { t } = useI18n()
   overflow: clip;
   background: var(--career-paper);
   border-radius: var(--card-radius);
+}
+
+.career__title {
+  text-align: center;
 }
 
 @media (max-width: 700px) {
