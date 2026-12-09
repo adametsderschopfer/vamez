@@ -35,13 +35,9 @@ onMounted(() => {
         />
         <p class="home-hero__role">
           {{ t('home.hero.role') }}
-          <a
-            class="home-hero__compact-experience"
-            href="#career"
-            :aria-label="t('home.hero.careerLink', { duration: experienceDuration })"
-            @click="scrollToSection('career', $event)"
-            >{{ t('home.hero.experienceShort', { duration: experienceDuration }) }}</a
-          >
+          <span class="home-hero__compact-experience">
+            {{ t('home.hero.experienceShort', { duration: experienceDuration }) }}
+          </span>
         </p>
         <h1
           id="home-hero-title"
@@ -58,14 +54,7 @@ onMounted(() => {
           <p class="home-hero__description">{{ t('home.hero.description') }}</p>
           <i18n-t keypath="home.hero.experience" tag="p" class="home-hero__detail" scope="global">
             <template #duration>
-              <a
-                class="home-hero__experience-link"
-                href="#career"
-                data-cursor-size="small"
-                :aria-label="t('home.hero.careerLink', { duration: experienceDuration })"
-                @click="scrollToSection('career', $event)"
-                >{{ experienceDuration }}</a
-              >
+              <span class="home-hero__duration">{{ experienceDuration }}</span>
             </template>
           </i18n-t>
         </div>
@@ -192,12 +181,11 @@ onMounted(() => {
   color: var(--muted);
 }
 
-.home-hero__experience-link {
+.home-hero__duration {
   padding-inline: 0.25em;
   font-weight: 650;
   color: var(--accent);
   white-space: nowrap;
-  text-underline-offset: 0.14em;
   background: var(--accent-soft);
   border-radius: 0.3em;
 }

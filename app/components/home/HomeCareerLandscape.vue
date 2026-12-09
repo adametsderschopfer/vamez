@@ -122,7 +122,8 @@ function formatMonth(month: string) {
 }
 
 [data-theme='dark'] .career-landscape__panorama {
-  filter: grayscale(1) invert(1) brightness(1.4);
+  /* Map the off-white sky to black so screen blending reveals the page background. */
+  filter: grayscale(1) contrast(1.06) invert(1) brightness(1.4);
 }
 
 .career-landscape__stages {

@@ -116,7 +116,6 @@
       "description": "Воплощаю идеи в системах, коде и интерфейсах.",
       "experience": "Уже {duration} превращаю сложные задачи в понятные решения.",
       "experienceShort": "{duration} опыта",
-      "careerLink": "{duration} опыта. Перейти к карьерному маршруту",
       "contactAction": "Обсудить задачу"
     },
     "contact": {

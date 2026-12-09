@@ -43,6 +43,7 @@ const companies = computed(() => [
       </h2>
       <div
         class="company-marquee__viewport"
+        tabindex="-1"
         @pointerenter="setHover($event, true)"
         @pointerleave="setHover($event, false)"
         @wheel="scrollLogos"
@@ -64,7 +65,7 @@ const companies = computed(() => [
                 :target="company.key === 'geptop' ? undefined : '_blank'"
                 :rel="company.key === 'geptop' ? undefined : 'noopener'"
                 :aria-label="company.key === 'geptop' ? undefined : company.name"
-                :tabindex="copy === 2 && company.key !== 'geptop' ? -1 : undefined"
+                :tabindex="company.key === 'geptop' ? undefined : -1"
               >
                 <HomeCaseLogo
                   :src="company.logo"
