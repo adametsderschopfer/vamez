@@ -78,6 +78,7 @@ const connector = computed(() => {
   min-width: 0;
   text-align: center;
   scroll-snap-align: start;
+  direction: ltr;
 }
 
 .career-stop__logo {
@@ -106,9 +107,10 @@ const connector = computed(() => {
 .career-stop__connector {
   position: absolute;
   inset-block: 0;
-  inset-inline-start: 50%;
+  inset-inline-end: 50%;
   width: 100%;
   height: 100%;
+  transform: scaleX(-1);
 }
 
 .career-stop__pin {

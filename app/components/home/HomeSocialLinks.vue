@@ -38,11 +38,11 @@ const socials = [
 </script>
 
 <template>
-  <div class="home-socials">
-    <h3 id="home-socials-title" v-scroll-reveal class="home-socials__title">
+  <section class="home-socials" aria-labelledby="home-socials-title">
+    <h2 id="home-socials-title" v-scroll-reveal class="site-section-title">
       {{ t('home.contact.socialsLabel') }}
-    </h3>
-    <ul class="home-socials__list" aria-labelledby="home-socials-title">
+    </h2>
+    <ul class="home-socials__list">
       <li
         v-for="(social, index) in socials"
         :key="social.name"
@@ -70,7 +70,7 @@ const socials = [
         </a>
       </li>
     </ul>
-  </div>
+  </section>
 </template>
 
 <style scoped>
@@ -78,14 +78,6 @@ const socials = [
   display: grid;
   gap: 1rem;
   min-width: 0;
-}
-
-.home-socials__title {
-  margin: 0;
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.045em;
 }
 
 .home-socials__list {

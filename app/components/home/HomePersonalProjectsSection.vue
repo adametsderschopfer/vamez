@@ -40,7 +40,7 @@ const narrowSlots = computed(() => emptySlots(2))
     aria-labelledby="personal-projects-title"
   >
     <div v-scroll-reveal class="personal-projects__intro">
-      <h2 id="personal-projects-title" class="personal-projects__title">
+      <h2 id="personal-projects-title" class="site-section-title">
         {{ t('home.personalProjects.title') }}
       </h2>
       <p class="personal-projects__description">{{ t('home.personalProjects.description') }}</p>
@@ -87,14 +87,6 @@ const narrowSlots = computed(() => emptySlots(2))
   justify-items: center;
   margin: 0 auto;
   text-align: center;
-}
-
-.personal-projects__title {
-  margin: 0;
-  font-size: clamp(2.75rem, 6vw, 5rem);
-  font-weight: 750;
-  line-height: 1;
-  letter-spacing: -0.06em;
 }
 
 .personal-projects__description {

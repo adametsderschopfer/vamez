@@ -8,10 +8,17 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <section id="contacts" class="home-contact site-container" aria-labelledby="home-contact-title">
-    <div v-scroll-reveal class="home-contact__panel" data-scroll-scene>
+  <div id="contacts" class="home-contact site-container">
+    <section
+      v-scroll-reveal
+      class="home-contact__panel"
+      aria-labelledby="home-contact-title"
+      data-scroll-scene
+    >
       <div class="home-contact__copy">
-        <h2 id="home-contact-title" class="home-contact__title">{{ t('home.contact.title') }}</h2>
+        <h2 id="home-contact-title" class="home-contact__title site-section-title">
+          {{ t('home.contact.title') }}
+        </h2>
         <p class="home-contact__description">{{ t('home.contact.description') }}</p>
         <HomeContactCard />
       </div>
@@ -25,9 +32,9 @@ const { t } = useI18n()
         loading="lazy"
         decoding="async"
       />
-    </div>
+    </section>
     <HomeSocialLinks />
-  </section>
+  </div>
 </template>
 
 <style scoped>
@@ -40,12 +47,13 @@ const { t } = useI18n()
 }
 
 .home-contact__panel {
+  --envelope-width: clamp(15rem, 35vw, 29rem);
   --selection-background: var(--hero-text);
   --selection-text: var(--hero-blue);
 
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   min-height: clamp(22rem, 36vw, 29rem);
   overflow: hidden;
@@ -57,47 +65,33 @@ const { t } = useI18n()
 
 .home-contact__copy {
   z-index: 1;
+  grid-area: 1 / 1;
   min-width: 0;
-  padding: var(--contact-panel-padding) 0 var(--contact-panel-padding) var(--contact-panel-padding);
-}
-
-.home-contact__title {
-  max-width: 12ch;
-  margin: 0;
-  font-size: clamp(3rem, 6.5vw, 6rem);
-  font-weight: 750;
-  line-height: 0.98;
-  letter-spacing: -0.065em;
+  padding: var(--contact-panel-padding);
+  padding-inline-end: min(40%, var(--envelope-width));
 }
 
 .home-contact__description {
-  max-width: 34ch;
-  margin: 1.25rem 0 clamp(1.5rem, 3vw, 2.25rem);
-  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  margin: 0.75rem 0 clamp(1.5rem, 3vw, 2.25rem);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
   line-height: 1.45;
-  white-space: pre-line;
 }
 
 .home-contact__art {
-  justify-self: center;
-  width: clamp(14rem, 32vw, 26rem);
+  grid-area: 1 / 1;
+  place-self: center end;
+  width: var(--envelope-width);
   height: auto;
   pointer-events: none;
-  transform: rotate(10deg) translateY(5%);
-}
-
-@media (max-width: 780px) {
-  .home-contact__panel {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  }
+  transform: translate(8%, 9%) rotate(-12deg) scale(1.14);
 }
 
 @media (max-width: 600px) {
   .home-contact__panel {
-    --envelope-peek: clamp(10rem, 42vw, 12rem);
+    --envelope-width: clamp(27rem, 125vw, 32rem);
+    --envelope-peek: clamp(10rem, 45vw, 15rem);
 
     grid-template-rows: auto var(--envelope-peek);
-    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }
 
@@ -105,10 +99,14 @@ const { t } = useI18n()
     padding: var(--contact-panel-padding);
   }
 
+  .home-contact__title {
+    font-size: min(var(--section-title-size), 8.25vw);
+  }
+
   .home-contact__art {
+    grid-row: 2;
     place-self: start end;
-    width: 30rem;
-    transform: translate(16%, -4%) rotate(-10deg);
+    transform: translate(12%, -9%) rotate(-16deg);
   }
 }
 </style>

@@ -4,6 +4,7 @@ import ArticleMeta from './ArticleMeta.vue'
 import ArticleCover from './ArticleCover.vue'
 
 defineProps<{ article?: ArticleSummary }>()
+const { t } = useI18n()
 </script>
 
 <template>
@@ -16,12 +17,14 @@ defineProps<{ article?: ArticleSummary }>()
     <p v-if="article.description" class="articles-card__description">{{ article.description }}</p>
   </NuxtLink>
   <div v-else class="articles-card articles-card--upcoming">
-    <div class="articles-card__frame articles-card__frame--upcoming" />
-    <div class="articles-card__meta-outline">
+    <div class="articles-card__frame articles-card__frame--upcoming">
+      <span>{{ t('articles.upcoming') }}</span>
+    </div>
+    <div class="articles-card__meta-outline" aria-hidden="true">
       <span class="articles-card__line" />
       <span class="articles-card__line" />
     </div>
-    <div class="articles-card__title articles-card__title--upcoming">
+    <div class="articles-card__title articles-card__title--upcoming" aria-hidden="true">
       <span class="articles-card__line" />
       <span class="articles-card__line articles-card__line--short" />
     </div>
@@ -34,6 +37,7 @@ defineProps<{ article?: ArticleSummary }>()
   gap: 0.45rem;
   align-content: start;
   color: var(--ink);
+  overflow-wrap: anywhere;
   text-decoration: none;
   border-radius: var(--control-radius);
 }
@@ -51,8 +55,16 @@ defineProps<{ article?: ArticleSummary }>()
 }
 
 .articles-card__frame--upcoming {
+  display: grid;
+  place-items: center;
   width: 100%;
   max-height: var(--article-placeholder-height, none);
+  padding: 1rem;
+  font-size: clamp(0.95rem, 1.6vw, 1.5rem);
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
 }
 
 .articles-card__frame--upcoming,
@@ -117,6 +129,16 @@ defineProps<{ article?: ArticleSummary }>()
 
   .articles-card:hover .articles-card__art {
     transform: scale(1.035);
+  }
+}
+
+@media (max-width: 600px) {
+  .articles-card__frame:not(.articles-card__frame--upcoming) {
+    aspect-ratio: auto;
+  }
+
+  .articles-card__art {
+    height: auto;
   }
 }
 </style>

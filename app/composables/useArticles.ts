@@ -5,8 +5,8 @@ export type ArticleSummary = Pick<
   'path' | 'title' | 'description' | 'cover' | 'coverAlt' | 'category' | 'published'
 >
 
-export function upcomingArticleCount(publishedCount: number) {
-  return Math.min(2, Math.max(0, 3 - publishedCount))
+export function upcomingArticleCount(publishedCount: number, minimumCount = 3) {
+  return Math.max(0, minimumCount - Math.max(1, publishedCount))
 }
 
 export function useArticles(

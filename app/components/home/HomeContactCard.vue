@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight, Check, Copy } from 'lucide-vue-next'
+import { ArrowUpRight, Check, CircleAlert, Copy } from 'lucide-vue-next'
 
 const { t } = useI18n()
 const email = 'adametsderschopfer@yandex.ru'
@@ -7,16 +7,16 @@ const copyStatus = shallowRef<'copied' | 'failed' | null>(null)
 let copyStatusTimer: ReturnType<typeof setTimeout> | undefined
 
 async function copyEmail() {
-  clearTimeout(copyStatusTimer)
   try {
     await navigator.clipboard.writeText(email)
     copyStatus.value = 'copied'
-    copyStatusTimer = setTimeout(() => {
-      copyStatus.value = null
-    }, 2200)
   } catch {
     copyStatus.value = 'failed'
   }
+  clearTimeout(copyStatusTimer)
+  copyStatusTimer = setTimeout(() => {
+    copyStatus.value = null
+  }, 2200)
 }
 
 onBeforeUnmount(() => clearTimeout(copyStatusTimer))
@@ -25,7 +25,7 @@ onBeforeUnmount(() => clearTimeout(copyStatusTimer))
 <template>
   <div id="home-contact-links" class="home-contact-card">
     <a
-      class="home-contact-card__primary"
+      class="site-button site-button--primary home-contact-card__primary"
       href="https://t.me/adametsderschopfer"
       target="_blank"
       rel="noopener noreferrer"
@@ -36,14 +36,21 @@ onBeforeUnmount(() => clearTimeout(copyStatusTimer))
     </a>
     <div class="home-contact-card__email">
       <button
-        class="home-contact-card__copy"
+        class="site-button site-button--secondary home-contact-card__copy"
+        :class="{ 'home-contact-card__copy--feedback': copyStatus }"
         type="button"
         :title="t('home.contact.copyEmail')"
         :aria-label="`${t('home.contact.copyEmail')} — ${email}`"
         @click="copyEmail"
       >
-        <span>{{ email }}</span>
-        <component :is="copyStatus === 'copied' ? Check : Copy" :size="18" aria-hidden="true" />
+        <span class="home-contact-card__label" aria-hidden="true">
+          <span>{{ email }}</span>
+          <Copy :size="18" />
+        </span>
+        <span v-if="copyStatus" class="home-contact-card__feedback" aria-hidden="true">
+          <component :is="copyStatus === 'copied' ? Check : CircleAlert" :size="18" />
+          {{ t(`home.contact.${copyStatus}`) }}
+        </span>
       </button>
       <span class="home-contact-card__status" role="status" aria-live="polite">
         {{ copyStatus ? t(`home.contact.${copyStatus}`) : '' }}
@@ -54,27 +61,20 @@ onBeforeUnmount(() => clearTimeout(copyStatusTimer))
 
 <style scoped>
 .home-contact-card {
+  --button-focus: var(--hero-text);
+
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
+  gap: 0.5rem;
   align-items: center;
 }
 
 .home-contact-card__primary {
+  --button-ink: var(--hero-blue);
+  --button-background: var(--hero-text);
+  --button-hover: var(--hero-secondary);
   --selection-background: var(--hero-blue);
   --selection-text: var(--hero-text);
-
-  display: inline-flex;
-  gap: 0.65rem;
-  align-items: center;
-  justify-content: center;
-  min-height: 3.125rem;
-  padding: 0.8rem 1.25rem;
-  font-weight: 650;
-  color: var(--hero-blue);
-  text-decoration: none;
-  background: var(--hero-text);
-  border-radius: 100vmax;
 }
 
 .home-contact-card__email {
@@ -85,41 +85,41 @@ onBeforeUnmount(() => clearTimeout(copyStatusTimer))
 }
 
 .home-contact-card__copy {
-  display: inline-flex;
-  gap: 0.75rem;
-  align-items: center;
-  max-width: 100%;
-  min-height: 2.75rem;
-  padding: 0;
-  font-size: clamp(0.875rem, 1.4vw, 1rem);
-  font-weight: 550;
-  color: inherit;
+  --button-ink: var(--hero-text);
+  --button-background: color-mix(in srgb, var(--hero-text) 12%, var(--hero-blue));
+  --button-hover: color-mix(in srgb, var(--hero-text) 19%, var(--hero-blue));
+
+  display: inline-grid;
   overflow-wrap: anywhere;
-  cursor: pointer;
-  background: transparent;
-  border: 0;
-  border-radius: 0.25rem;
+}
+
+.home-contact-card__label,
+.home-contact-card__feedback {
+  display: flex;
+  grid-area: 1 / 1;
+  gap: inherit;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-contact-card__label > span {
+  min-width: 0;
+}
+
+.home-contact-card__copy--feedback {
+  background: var(--button-hover);
+}
+
+.home-contact-card__copy--feedback .home-contact-card__label {
+  visibility: hidden;
 }
 
 .home-contact-card__status {
   position: absolute;
-  inset-block-start: calc(100% - 0.25rem);
-  inset-inline-start: 0;
-  font-size: 0.75rem;
-}
-
-.home-contact-card :focus-visible {
-  outline: 2px solid var(--hero-text);
-  outline-offset: 2px;
-}
-
-@media (hover: hover) {
-  .home-contact-card__primary:hover {
-    background: var(--hero-secondary);
-  }
-
-  .home-contact-card__copy:hover {
-    text-decoration: underline;
-  }
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 </style>

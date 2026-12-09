@@ -11,7 +11,10 @@ const visible = computed(() =>
   (articles.value ?? []).filter((article) => !selected.value || article.category === selected.value)
 )
 const lead = computed(() => visible.value[0])
-const upcoming = computed(() => (selected.value ? 0 : upcomingArticleCount(visible.value.length)))
+const minimumArticleCount = 7
+const upcoming = computed(() =>
+  selected.value ? 0 : upcomingArticleCount(visible.value.length, minimumArticleCount)
+)
 </script>
 
 <template>
@@ -44,13 +47,15 @@ const upcoming = computed(() => (selected.value ? 0 : upcomingArticleCount(visib
       <ul
         v-if="visible.length > 1 || upcoming"
         class="articles-directory__grid"
-        :class="{ 'articles-directory__grid--pair': visible.length - 1 + upcoming === 2 }"
-        :aria-hidden="visible.length === 1 || undefined"
+        :class="{
+          'articles-directory__grid--pair': visible.length - 1 + upcoming === 2,
+          'articles-directory__grid--upcoming-only': visible.length === 1
+        }"
       >
         <li v-for="article in visible.slice(1)" :key="article.path">
           <ArticleCard :article="article" />
         </li>
-        <li v-for="slot in upcoming" :key="`upcoming-${slot}`" aria-hidden="true">
+        <li v-for="slot in upcoming" :key="`upcoming-${slot}`" class="articles-directory__upcoming">
           <ArticleCard />
         </li>
       </ul>
@@ -156,6 +161,11 @@ const upcoming = computed(() => (selected.value ? 0 : upcomingArticleCount(visib
 
   .articles-directory__grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .articles-directory__grid--upcoming-only,
+  .articles-directory__upcoming {
+    display: none;
   }
 }
 </style>

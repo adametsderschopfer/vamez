@@ -7,11 +7,16 @@ const { t } = useI18n()
 const { data: latest } = await useArticles({ limit: 6 })
 const track = useTemplateRef<HTMLUListElement>('track')
 const requestedSlide = ref(0)
-const upcoming = computed(() => upcomingArticleCount(latest.value?.length ?? 0))
-const cardCount = computed(() => (latest.value?.length ?? 0) + upcoming.value)
-const visibleCards = ref(cardCount.value)
-const lastSlide = computed(() => Math.max(0, cardCount.value - visibleCards.value))
+const articleCount = computed(() => latest.value?.length ?? 0)
+const upcoming = computed(() => upcomingArticleCount(articleCount.value))
+const cardCount = computed(() => articleCount.value + upcoming.value)
+const visibleCards = shallowRef(cardCount.value)
+const showUpcoming = shallowRef(true)
+const slideCount = computed(() => (showUpcoming.value ? cardCount.value : articleCount.value))
+const lastSlide = computed(() => Math.max(0, slideCount.value - visibleCards.value))
 const firstSlide = computed(() => Math.min(requestedSlide.value, lastSlide.value))
+const isOutsideViewport = (index: number) =>
+  index < firstSlide.value || index >= firstSlide.value + visibleCards.value
 let resize: ResizeObserver | undefined
 
 onMounted(() => {
@@ -19,7 +24,9 @@ onMounted(() => {
   if (!list) return
 
   const readLayout = () => {
-    visibleCards.value = Number(getComputedStyle(list).getPropertyValue('--visible-cards'))
+    const style = getComputedStyle(list)
+    visibleCards.value = Number(style.getPropertyValue('--visible-cards'))
+    showUpcoming.value = style.getPropertyValue('--upcoming-display').trim() !== 'none'
   }
   readLayout()
   resize = new ResizeObserver(readLayout)
@@ -33,11 +40,11 @@ onBeforeUnmount(() => resize?.disconnect())
     v-if="latest?.length"
     id="articles"
     v-scroll-reveal
-    class="home-articles site-container"
+    class="home-articles"
     aria-labelledby="home-articles-title"
   >
-    <div class="home-articles__heading">
-      <h2 id="home-articles-title" class="home-articles__title">{{ t('articles.title') }}</h2>
+    <div class="home-articles__heading site-container">
+      <h2 id="home-articles-title" class="site-section-title">{{ t('articles.title') }}</h2>
       <div class="home-articles__actions">
         <NuxtLink class="home-articles__all" to="/articles">
           {{ t('articles.allArticles') }} <ArrowUpRight :size="17" aria-hidden="true" />
@@ -70,7 +77,7 @@ onBeforeUnmount(() => resize?.disconnect())
       <ul
         id="home-articles-track"
         ref="track"
-        class="home-articles__track"
+        class="home-articles__track site-container"
         :style="{ '--slide-offset': -firstSlide }"
         :aria-label="t('articles.title')"
       >
@@ -78,15 +85,15 @@ onBeforeUnmount(() => resize?.disconnect())
           v-for="(article, index) in latest"
           :key="article.path"
           class="home-articles__slide"
-          :inert="index < firstSlide || index >= firstSlide + visibleCards"
+          :inert="isOutsideViewport(index)"
         >
           <ArticleCard :article="article" />
         </li>
         <li
           v-for="slot in upcoming"
           :key="`upcoming-${slot}`"
-          class="home-articles__slide"
-          aria-hidden="true"
+          class="home-articles__slide home-articles__slide--upcoming"
+          :inert="isOutsideViewport(articleCount + slot - 1)"
         >
           <ArticleCard />
         </li>
@@ -98,6 +105,7 @@ onBeforeUnmount(() => resize?.disconnect())
 <style scoped>
 .home-articles {
   --slide-gap: clamp(0.875rem, 1.8vw, 2rem);
+  --slide-duration: 460ms;
 
   padding-block: var(--section-gap);
 }
@@ -114,14 +122,6 @@ onBeforeUnmount(() => resize?.disconnect())
   flex-wrap: wrap;
   justify-content: space-between;
   margin-block-end: clamp(1.1rem, 2.25vw, 2rem);
-}
-
-.home-articles__title {
-  margin: 0;
-  font-size: clamp(2.25rem, 4.3vw, 4.5rem);
-  font-weight: 740;
-  line-height: 1.05;
-  letter-spacing: -0.055em;
 }
 
 .home-articles__actions {
@@ -171,6 +171,7 @@ onBeforeUnmount(() => resize?.disconnect())
 
 .home-articles__track {
   --visible-cards: 3;
+  --upcoming-display: list-item;
   --slide-step: calc((100% + var(--slide-gap)) / var(--visible-cards));
 
   display: grid;
@@ -178,13 +179,17 @@ onBeforeUnmount(() => resize?.disconnect())
   grid-auto-flow: column;
   gap: var(--slide-gap);
   padding: 0;
-  margin: 0;
+  margin-block: 0;
   list-style: none;
   transform: translateX(calc(var(--slide-offset) * var(--slide-step)));
 }
 
 .home-articles__slide {
   min-width: 0;
+}
+
+.home-articles__slide--upcoming {
+  display: var(--upcoming-display);
 }
 
 .home-articles__slide :deep(a:focus-visible) {
@@ -200,7 +205,7 @@ onBeforeUnmount(() => resize?.disconnect())
 
 @media (prefers-reduced-motion: no-preference) {
   .home-articles__track {
-    transition: transform var(--motion-state) var(--ease-out);
+    transition: transform var(--slide-duration) var(--ease-out);
   }
 }
 
@@ -213,6 +218,7 @@ onBeforeUnmount(() => resize?.disconnect())
 @media (max-width: 600px) {
   .home-articles__track {
     --visible-cards: 1;
+    --upcoming-display: none;
   }
 
   .home-articles__heading {

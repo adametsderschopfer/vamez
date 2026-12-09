@@ -8,8 +8,8 @@ const viewport = useTemplateRef<HTMLDivElement>('viewport')
 const stops = useTemplateRef<HTMLOListElement>('stops')
 const available = reactive({ back: false, forward: false })
 const directions = [
-  { side: 'back', step: -1, icon: ArrowLeft },
-  { side: 'forward', step: 1, icon: ArrowRight }
+  { side: 'back', step: -1, icon: ArrowRight },
+  { side: 'forward', step: 1, icon: ArrowLeft }
 ] as const
 let resize: ResizeObserver | undefined
 let target: number | undefined
@@ -18,11 +18,11 @@ function clearTarget() {
   target = undefined
 }
 
-function scrollToPosition(left: number) {
+function scrollToPosition(position: number) {
   const view = viewport.value
   if (!view) return
-  target = Math.max(0, Math.min(left, view.scrollWidth - view.clientWidth))
-  view.scrollTo({ left: target })
+  target = Math.max(0, Math.min(position, view.scrollWidth - view.clientWidth))
+  view.scrollTo({ left: -target })
 }
 
 function updateEdges() {
@@ -30,9 +30,10 @@ function updateEdges() {
   if (!view) return
 
   const limit = view.scrollWidth - view.clientWidth
-  if (target !== undefined && Math.abs(view.scrollLeft - target) <= 1) clearTarget()
-  available.back = limit > 1 && view.scrollLeft > 1
-  available.forward = limit > 1 && view.scrollLeft < limit - 1
+  const position = -view.scrollLeft
+  if (target !== undefined && Math.abs(position - target) <= 1) clearTarget()
+  available.back = limit > 1 && position > 1
+  available.forward = limit > 1 && position < limit - 1
 }
 
 function move(direction: -1 | 1, event?: MouseEvent) {
@@ -42,7 +43,7 @@ function move(direction: -1 | 1, event?: MouseEvent) {
 
   // Keep one familiar station in view when paging through a wide route.
   const step = Math.max(1, Math.floor(view.clientWidth / stationWidth) - 1)
-  const current = Math.round((target ?? view.scrollLeft) / stationWidth)
+  const current = Math.round((target ?? -view.scrollLeft) / stationWidth)
   if (event?.detail === 0) view.focus({ preventScroll: true })
   scrollToPosition((current + direction * step) * stationWidth)
 }
@@ -72,8 +73,8 @@ onBeforeUnmount(() => resize?.disconnect())
       @scroll.passive="updateEdges"
       @wheel.passive="clearTarget"
       @pointerdown.passive="clearTarget"
-      @keydown.left.self.prevent="move(-1)"
-      @keydown.right.self.prevent="move(1)"
+      @keydown.left.self.prevent="move(1)"
+      @keydown.right.self.prevent="move(-1)"
       @keydown.home.self.prevent="scrollToPosition(0)"
       @keydown.end.self.prevent="scrollToPosition(viewport?.scrollWidth ?? 0)"
     >
@@ -111,7 +112,8 @@ onBeforeUnmount(() => resize?.disconnect())
   --logo-height: 2rem;
   --route-height: 2.25rem;
   --route-padding: 0.35rem;
-  --cloud-depth: clamp(3.5rem, 8vw, 7.5rem);
+  --edge-width: clamp(3.5rem, 7vw, 6.5rem);
+  --edge-blur: 0.375rem;
   --arrow-size: 2.75rem;
 
   position: relative;
@@ -125,6 +127,7 @@ onBeforeUnmount(() => resize?.disconnect())
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
   scrollbar-width: none;
+  direction: rtl;
 }
 
 .career-road__viewport:focus-visible {
@@ -149,7 +152,7 @@ onBeforeUnmount(() => resize?.disconnect())
   inset-block: 0;
   display: grid;
   align-items: center;
-  width: var(--cloud-depth);
+  width: var(--edge-width);
   padding: 0 clamp(0.35rem, 1.2vw, 1rem);
   color: var(--surface);
   cursor: pointer;
@@ -158,13 +161,13 @@ onBeforeUnmount(() => resize?.disconnect())
 }
 
 .career-road__edge--back {
-  inset-inline-start: 0;
-  justify-items: start;
+  inset-inline-end: 0;
+  justify-items: end;
 }
 
 .career-road__edge--forward {
-  inset-inline-end: 0;
-  justify-items: end;
+  inset-inline-start: 0;
+  justify-items: start;
 }
 
 .career-road__edge::before {
@@ -172,15 +175,13 @@ onBeforeUnmount(() => resize?.disconnect())
   inset: 0;
   pointer-events: none;
   content: '';
-  background:
-    linear-gradient(90deg, transparent 68%, var(--career-paper) 100%),
-    radial-gradient(ellipse 66% 40% at 98% 40%, var(--career-cloud) 28%, transparent 99%),
-    radial-gradient(ellipse 54% 27% at 68% 58%, var(--career-cloud) 18%, transparent 99%),
-    linear-gradient(90deg, transparent, var(--career-paper) 94%);
+  background: color-mix(in srgb, var(--career-paper) 90%, transparent);
+  backdrop-filter: blur(var(--edge-blur));
+  mask-image: linear-gradient(to left, transparent, black 92%);
 }
 
 .career-road__edge--back::before {
-  transform: scaleX(-1);
+  mask-image: linear-gradient(to right, transparent, black 92%);
 }
 
 .career-road__edge:disabled {

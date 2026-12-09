@@ -133,12 +133,10 @@ const { t } = useI18n()
     padding: clamp(1.35rem, 5vw, 2.25rem);
   }
 
-  .articles-lead__media {
-    height: clamp(11rem, 54vw, 21rem);
-  }
-
   .articles-lead__art {
-    mask-image: linear-gradient(to bottom, transparent, black 16%);
+    position: static;
+    height: auto;
+    mask-image: none;
   }
 }
 </style>

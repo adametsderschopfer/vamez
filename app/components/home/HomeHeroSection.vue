@@ -52,11 +52,11 @@ onMounted(() => {
           </i18n-t>
         </div>
         <div class="home-hero__actions">
-          <NuxtLink class="home-hero__button home-hero__button--primary" to="/projects">
+          <NuxtLink class="site-button site-button--primary" to="/projects">
             {{ t('home.hero.projectsAction') }} <ArrowUpRight :size="19" aria-hidden="true" />
           </NuxtLink>
           <a
-            class="home-hero__button home-hero__button--secondary"
+            class="site-button site-button--secondary"
             href="#contacts"
             @click="scrollToSection('contacts', $event)"
           >
@@ -153,7 +153,6 @@ onMounted(() => {
 }
 
 .home-hero__detail {
-  max-width: 48ch;
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.45;
@@ -180,54 +179,9 @@ onMounted(() => {
   margin-top: clamp(1.375rem, 2.3vw, 2.25rem);
 }
 
-.home-hero__button {
-  display: inline-flex;
-  gap: 0.5rem;
-  align-items: center;
-  justify-content: center;
-  min-height: 3rem;
-  padding: 0.75rem 1.1rem;
-  font-size: 0.95rem;
-  font-weight: 620;
-  line-height: 1.2;
-  text-decoration: none;
-  border-radius: var(--control-radius);
-}
-
-.home-hero__button--primary {
-  --selection-background: var(--hero-action-ink);
-  --selection-text: var(--hero-text);
-
-  color: var(--on-accent);
-  background: var(--accent);
-}
-
-.home-hero__button--secondary {
-  color: var(--ink);
-  background: var(--surface-soft);
-}
-
-.home-hero__button--primary:hover {
-  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
-}
-
-.home-hero__button--secondary:hover {
-  background: var(--accent-soft);
-}
-
-.home-hero__button:focus-visible {
-  outline-color: var(--accent);
-}
-
 @media (max-width: 740px) {
   .home-hero__name {
     font-size: clamp(2.75rem, 9vw, 4.25rem);
-  }
-
-  .home-hero__button {
-    min-height: 2.75rem;
-    padding-inline: 0.8rem;
-    font-size: 0.875rem;
   }
 }
 
@@ -260,13 +214,6 @@ onMounted(() => {
 
   .home-hero__name {
     font-size: clamp(2rem, 4.5vw, 3.5rem);
-  }
-}
-
-@media (max-width: 22rem) {
-  .home-hero__button {
-    gap: 0.3rem;
-    padding-inline: 0.55rem;
   }
 }
 
