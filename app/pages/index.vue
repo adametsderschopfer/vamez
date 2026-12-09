@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import HomeHeader from '@/components/home/HomeHeader.vue'
 import HomeHeroSection from '@/components/home/HomeHeroSection.vue'
-import HomeCompanyMarquee from '@/components/home/HomeCompanyMarquee.vue'
 import HomePersonalProjectsSection from '@/components/home/HomePersonalProjectsSection.vue'
-import HomeCareerSection from '@/components/home/HomeCareerSection.vue'
 import HomeContactSection from '@/components/home/HomeContactSection.vue'
 import HomeArticleSlider from '@/components/home/HomeArticleSlider.vue'
 import HomeFooter from '@/components/home/HomeFooter.vue'
@@ -14,12 +12,8 @@ import { vScrollReveal } from '@/directives/scrollReveal'
   <div id="top" class="home-page">
     <HomeHeader />
     <main id="main-content">
-      <div class="home-page__intro">
-        <HomeHeroSection />
-        <HomeCompanyMarquee />
-      </div>
+      <HomeHeroSection />
       <HomePersonalProjectsSection />
-      <HomeCareerSection />
       <HomeContactSection />
       <HomeArticleSlider />
     </main>
@@ -34,13 +28,6 @@ import { vScrollReveal } from '@/directives/scrollReveal'
   min-height: 100dvh;
   container-type: inline-size;
   background: var(--page-background);
-}
-
-.home-page__intro {
-  display: grid;
-  grid-template-rows: 1fr auto;
-  min-height: calc(100dvh - var(--header-height));
-  padding-block-end: max(clamp(1rem, 2vw, 1.75rem), env(safe-area-inset-bottom));
 }
 
 @media (max-height: 25rem) and (min-width: 35rem) {

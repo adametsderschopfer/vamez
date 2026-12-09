@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ArrowUp } from 'lucide-vue-next'
+import { siteNavigation } from '@/data/siteNavigation'
 
 const { t } = useI18n()
 const { scrollToSection } = useSectionScroll()
@@ -17,6 +18,16 @@ const year = new Date().getFullYear()
         <ArrowUp :size="18" :stroke-width="2" aria-hidden="true" />
       </a>
     </div>
+    <nav class="home-footer__nav" :aria-label="t('home.navigation')">
+      <NuxtLink
+        v-for="link in siteNavigation"
+        :key="link.to"
+        class="home-footer__link"
+        :to="link.to"
+      >
+        {{ t(link.label) }}
+      </NuxtLink>
+    </nav>
     <div class="home-footer__meta">
       <span>© {{ year }} · {{ t('footer.rightsReserved') }}</span>
       <div class="home-footer__links">
@@ -36,6 +47,8 @@ const year = new Date().getFullYear()
   /* Moving the last block down would extend the page during its reveal. */
   --reveal-lift: 0;
 
+  display: grid;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
   padding-block: clamp(1.5rem, 3vw, 2.5rem);
   color: var(--ink);
   border-top: 1px solid var(--line);
@@ -51,7 +64,6 @@ const year = new Date().getFullYear()
 
 .home-footer__main {
   gap: 1rem;
-  margin-block-end: clamp(2rem, 5vw, 4rem);
 }
 
 .home-footer__wordmark {
@@ -86,10 +98,15 @@ const year = new Date().getFullYear()
   color: var(--muted);
 }
 
+.home-footer__nav,
 .home-footer__links {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.5rem;
+}
+
+.home-footer__nav {
+  font-weight: 600;
 }
 
 .home-footer__link {

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ArrowDown, ArrowUpRight } from 'lucide-vue-next'
-import HomeHeroArtwork from './HomeHeroArtwork.vue'
+import portrait from '@/assets/images/vladislav-illustration.webp'
+import HomeCareerLandscape from './HomeCareerLandscape.vue'
+import HomeCompanyMarquee from './HomeCompanyMarquee.vue'
 
 const { t } = useI18n()
 const { scrollToSection } = useSectionScroll()
@@ -22,9 +24,25 @@ onMounted(() => {
 <template>
   <section class="home-hero" aria-labelledby="home-hero-title">
     <div class="home-hero__panel site-container">
-      <HomeHeroArtwork />
       <div class="home-hero__body">
-        <p class="home-hero__role">{{ t('home.hero.role') }}</p>
+        <img
+          class="home-hero__portrait"
+          :src="portrait"
+          width="840"
+          height="945"
+          alt="Рисованный портрет Владислава Адамца"
+          fetchpriority="high"
+        />
+        <p class="home-hero__role">
+          {{ t('home.hero.role') }}
+          <a
+            class="home-hero__compact-experience"
+            href="#career"
+            :aria-label="t('home.hero.careerLink', { duration: experienceDuration })"
+            @click="scrollToSection('career', $event)"
+            >{{ t('home.hero.experienceShort', { duration: experienceDuration }) }}</a
+          >
+        </p>
         <h1
           id="home-hero-title"
           ref="name"
@@ -65,57 +83,82 @@ onMounted(() => {
         </div>
       </div>
     </div>
+    <HomeCareerLandscape class="home-hero__career" />
+    <HomeCompanyMarquee class="home-hero__companies" />
   </section>
 </template>
 
 <style scoped>
 .home-hero {
-  --hero-padding: clamp(0.75rem, 3svh, 3rem);
-  --portrait-width-limit: 23svh;
-
-  display: grid;
-  align-items: center;
-  overflow: clip;
-}
-
-.home-hero__panel {
-  --selection-background: var(--hero-text);
-  --selection-text: var(--hero-blue);
+  --hero-gap: clamp(0.45rem, 1.3svh, 1rem);
+  --panorama-rise: clamp(0rem, 9svh, 6.5rem);
 
   position: relative;
   display: grid;
-  gap: clamp(0.75rem, 3svh, 2.5rem);
-  place-content: center;
-  justify-items: center;
-  padding-block: var(--hero-padding);
-  color: var(--ink);
-  text-align: center;
+  grid-template:
+    'intro' auto
+    'career' minmax(0, 1fr)
+    'companies' auto / minmax(0, 1fr);
+  height: calc(100svh - var(--header-height));
+  padding-block: clamp(0.5rem, 2.5svh, 2.25rem) max(var(--hero-gap), env(safe-area-inset-bottom));
+  background: var(--page-bg);
   isolation: isolate;
 }
 
-.home-hero__body {
+.home-hero__panel {
   position: relative;
+  z-index: 1;
+  grid-area: intro;
+  padding-block-end: var(--hero-gap);
+  pointer-events: none;
+}
+
+.home-hero__body {
   display: grid;
-  justify-items: center;
-  min-width: 0;
+  grid-template:
+    'portrait role' auto
+    'portrait name' auto
+    'portrait copy' auto
+    'portrait actions' auto / auto minmax(0, 1fr);
+  column-gap: clamp(1rem, 2.8vw, 3.25rem);
+  place-items: center start;
+  width: 100%;
+  max-width: 100%;
+}
+
+.home-hero__portrait {
+  display: block;
+  grid-area: portrait;
+  width: auto;
+  height: clamp(9rem, 25svh, 17rem);
+}
+
+.home-hero__role,
+.home-hero__name,
+.home-hero__copy,
+.home-hero__actions {
+  pointer-events: auto;
 }
 
 .home-hero__role {
-  margin: 0 0 clamp(1rem, 1.8vw, 1.625rem);
-  font-size: 0.9rem;
+  grid-area: role;
+  align-self: end;
+  margin: 0 0 clamp(0.5rem, 1.25svh, 0.875rem);
+  font-size: var(--font-size-meta);
   font-weight: 570;
 }
 
 .home-hero__name {
   display: flex;
   flex-wrap: wrap;
+  grid-area: name;
   column-gap: 0.23em;
-  justify-content: center;
+  align-self: start;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3.25rem, 6.6vw, 6.125rem);
+  font-size: clamp(3rem, min(6.2vw, 10svh), 6.6rem);
   font-weight: 750;
-  line-height: 0.95;
+  line-height: 0.96;
   letter-spacing: -0.068em;
 }
 
@@ -125,26 +168,27 @@ onMounted(() => {
 
 .home-hero__copy {
   display: grid;
-  gap: 0.55rem;
-  justify-items: center;
-  max-width: 40rem;
-  margin-top: clamp(1.25rem, 2vw, 1.875rem);
+  grid-area: copy;
+  gap: clamp(0.4rem, 1svh, 0.75rem);
+  margin-block-start: clamp(0.75rem, 2.4svh, 1.75rem);
+}
+
+.home-hero__description,
+.home-hero__detail {
+  margin: 0;
 }
 
 .home-hero__description {
-  max-width: 40ch;
-  margin: 0;
-  font-size: clamp(1.15rem, 1.75vw, 1.55rem);
+  font-size: clamp(1.05rem, 1.65vw, 1.5rem);
   font-weight: 520;
-  line-height: 1.23;
+  line-height: 1.22;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 .home-hero__detail {
-  margin: 0;
   font-size: 0.95rem;
-  line-height: 1.45;
+  line-height: 1.4;
   color: var(--muted);
 }
 
@@ -153,96 +197,131 @@ onMounted(() => {
   font-weight: 650;
   color: var(--accent);
   white-space: nowrap;
-  text-decoration: underline;
   text-underline-offset: 0.14em;
   background: var(--accent-soft);
   border-radius: 0.3em;
 }
 
+.home-hero__compact-experience {
+  display: none;
+}
+
 .home-hero__actions {
   display: flex;
   flex-wrap: wrap;
+  grid-area: actions;
   gap: 0.5rem;
   align-items: center;
-  justify-content: center;
-  margin-top: clamp(1.375rem, 2.3vw, 2.25rem);
+  margin-block-start: clamp(0.875rem, 2.8svh, 2rem);
 }
 
-@media (max-width: 740px) {
-  .home-hero__name {
-    font-size: clamp(2.75rem, 9vw, 4.25rem);
+.home-hero__career {
+  grid-area: career;
+  align-self: end;
+  height: calc(100% + var(--panorama-rise));
+  min-height: 0;
+}
+
+.home-hero__companies {
+  grid-area: companies;
+}
+
+@media (max-width: 75rem) {
+  .home-hero {
+    --panorama-rise: 0rem;
   }
 }
 
-@media (max-height: 45rem) {
-  .home-hero {
-    --hero-padding: 0.625rem;
-    --portrait-width-limit: 16svh;
+@media (max-width: 40rem) {
+  .home-hero__body {
+    grid-template-areas: 'portrait role' 'portrait name' 'copy copy' 'actions actions';
+    column-gap: 0.75rem;
+  }
+
+  .home-hero__portrait {
+    height: clamp(5.6rem, 14svh, 9rem);
   }
 
   .home-hero__role {
-    margin-bottom: 0.625rem;
-  }
-
-  .home-hero__copy,
-  .home-hero__actions {
-    margin-top: 0.75rem;
-  }
-}
-
-@media (max-height: 30rem) and (min-width: 35rem) {
-  .home-hero__panel {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-    align-items: center;
-    max-width: 62rem;
-  }
-
-  .home-hero {
-    --portrait-width-limit: 32svh;
+    margin-bottom: 0.4rem;
+    font-size: 0.75rem;
   }
 
   .home-hero__name {
-    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-size: clamp(1.7rem, 8.4vw, 2.9rem);
+  }
+
+  .home-hero__detail {
+    font-size: 0.82rem;
   }
 }
 
-@media (max-height: 25rem) and (min-width: 35rem) {
+@media (max-height: 32rem) and (min-width: 35rem) {
+  .home-hero {
+    --panorama-rise: 0rem;
+    --intro-min-width: min(21.25rem, 60vw);
+
+    grid-template:
+      'intro career' minmax(0, 1fr)
+      'companies companies' auto / minmax(var(--intro-min-width), 4fr) minmax(0, 6fr);
+    padding-block-start: var(--hero-gap);
+  }
+
   .home-hero__panel {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+    align-self: center;
+    width: auto;
+    padding-block-end: 0;
+    margin-inline: var(--page-gutter) 0;
+  }
+
+  .home-hero__body {
+    grid-template-areas: 'portrait role' 'portrait name' 'copy copy' 'actions actions';
+    column-gap: 0.5rem;
+  }
+
+  .home-hero__portrait {
+    height: clamp(4.4rem, 22svh, 5.6rem);
+  }
+
+  .home-hero__name {
+    font-size: clamp(1.4rem, 3.6vw, 2.4rem);
+  }
+
+  .home-hero__role {
+    margin: 0 0 0.3rem;
+    font-size: 0.72rem;
   }
 
   .home-hero__description {
     font-size: 1rem;
   }
 
-  .home-hero__detail {
-    font-size: 0.875rem;
-    line-height: 1.28;
-  }
-}
-
-@media (max-width: 22rem) and (max-height: 36rem) {
-  .home-hero {
-    --portrait-width-limit: 13.5svh;
-  }
-}
-
-@media (max-height: 22rem) and (min-width: 35rem) {
-  .home-hero {
-    --hero-padding: 0.25rem;
-  }
-
-  .home-hero__role {
-    margin-bottom: 0.125rem;
-  }
-
-  .home-hero__copy {
-    gap: 0.25rem;
-  }
-
   .home-hero__copy,
   .home-hero__actions {
-    margin-top: 0.25rem;
+    margin-block-start: clamp(0.4rem, 2svh, 0.65rem);
+  }
+
+  .home-hero__detail {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 40rem) and (max-height: 42rem), (min-width: 35rem) and (max-height: 32rem) {
+  .home-hero {
+    --hero-gap: 0.3rem;
+
+    padding-block-start: var(--hero-gap);
+  }
+
+  .home-hero__compact-experience {
+    display: block;
+    width: fit-content;
+    margin-top: 0.12rem;
+    color: var(--accent);
+  }
+
+  .home-hero__detail {
+    display: none;
   }
 }
 </style>

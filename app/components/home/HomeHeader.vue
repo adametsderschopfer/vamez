@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Menu, X } from 'lucide-vue-next'
+import { siteNavigation } from '@/data/siteNavigation'
 import SiteControls from './SiteControls.vue'
 
 const { t } = useI18n()
@@ -55,14 +56,14 @@ watch(
         :class="{ 'home-header__nav--open': menuOpen }"
         :aria-label="t('home.navigation')"
       >
-        <NuxtLink class="home-header__link" to="/projects" @click="menuOpen = false">
-          {{ t('home.cases.navigation') }}
-        </NuxtLink>
-        <NuxtLink class="home-header__link" to="/articles" @click="menuOpen = false">
-          {{ t('articles.title') }}
-        </NuxtLink>
-        <NuxtLink class="home-header__link" to="/links" @click="menuOpen = false">
-          {{ t('links.title') }}
+        <NuxtLink
+          v-for="link in siteNavigation"
+          :key="link.to"
+          class="home-header__link"
+          :to="link.to"
+          @click="menuOpen = false"
+        >
+          {{ t(link.label) }}
         </NuxtLink>
       </nav>
       <SiteControls />
