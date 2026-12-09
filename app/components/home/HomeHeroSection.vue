@@ -101,20 +101,9 @@ onMounted(() => {
 }
 
 .home-hero__role {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
   margin: 0 0 clamp(1rem, 1.8vw, 1.625rem);
   font-size: 0.9rem;
   font-weight: 570;
-}
-
-.home-hero__role::before {
-  width: 0.525rem;
-  height: 0.525rem;
-  content: '';
-  background: var(--accent);
-  border-radius: 50%;
 }
 
 .home-hero__name {
