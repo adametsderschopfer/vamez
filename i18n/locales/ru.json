@@ -112,7 +112,7 @@
     },
     "hero": {
       "projectsAction": "К проектам",
-      "role": "Founder. Автор. Инженер.",
+      "role": "Фаундер. Автор. Инженер.",
       "description": "Воплощаю идеи в системах, коде и интерфейсах.",
       "experience": "Уже {duration} превращаю сложные задачи в понятные решения.",
       "experienceShort": "{duration} опыта",

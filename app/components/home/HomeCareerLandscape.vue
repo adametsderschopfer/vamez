@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import panorama from '@/assets/images/career-mountain-panorama.webp'
 import { careerStops } from '@/data/career'
 
 const { t } = useI18n()
@@ -20,20 +19,14 @@ function formatMonth(month: string) {
     >
       <div class="career-landscape__scene">
         <div class="career-landscape__art" aria-hidden="true">
-          <img
-            class="career-landscape__panorama"
-            :src="panorama"
-            width="2172"
-            height="724"
-            alt=""
-          />
+          <span class="career-landscape__panorama" />
         </div>
         <ol class="career-landscape__stages" role="list">
           <li
             v-for="(stop, index) in careerStops"
             :key="stop.company"
             class="career-landscape__stage"
-            :class="{ 'career-landscape__stage--below': [1, 5, 7].includes(index) }"
+            :class="{ 'career-landscape__stage--below': [5, 7].includes(index) }"
             :style="{
               '--summit-x': stop.summit.x * 100 + '%',
               '--summit-y': stop.summit.y
@@ -113,8 +106,8 @@ function formatMonth(month: string) {
   left: 0;
   display: block;
   width: 100%;
-  max-width: none;
   height: calc(100% / var(--view-height));
+  background: url('@/assets/images/career-mountain-panorama.webp') center / 100% 100% no-repeat;
 }
 
 [data-theme='dark'] .career-landscape__art {
@@ -148,11 +141,19 @@ function formatMonth(month: string) {
 
 .career-landscape__stage:first-child {
   --align: -35%;
-  --leader: 2.7rem;
+  --label-width: 8rem;
+  --leader: 0.5rem;
 }
 
 .career-landscape__stage:nth-child(2) {
-  --leader: 0.4rem;
+  --align: -96%;
+  --leader: clamp(3.5rem, 22cqh, 4.5rem);
+}
+
+.career-landscape__stage:nth-child(3) {
+  --label-width: clamp(6.8rem, 10cqw, 9rem);
+  --align: -45%;
+  --leader: 0.5rem;
 }
 
 .career-landscape__stage:nth-child(4) {
@@ -190,15 +191,15 @@ function formatMonth(month: string) {
 .career-landscape__caption {
   position: absolute;
   display: grid;
-  gap: 0.12rem;
+  gap: 0.08rem;
   width: max-content;
   max-width: var(--label-width);
-  padding: 0.26rem 0.4rem;
+  padding: 0.19rem 0.36rem;
   line-height: 1.22;
   color: var(--ink);
   text-align: center;
-  background: color-mix(in srgb, var(--page-bg) 92%, transparent);
-  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-radius: 0.3rem;
   translate: var(--align)
     clamp(
       calc(var(--label-edge) - var(--summit-height)),
@@ -216,7 +217,7 @@ function formatMonth(month: string) {
 .career-landscape__role,
 .career-landscape__period {
   font-size: 0.78rem;
-  color: var(--muted);
+  color: color-mix(in srgb, var(--muted) 68%, var(--ink));
 }
 
 .career-landscape__period {
@@ -228,10 +229,6 @@ function formatMonth(month: string) {
     --label-width: clamp(7rem, 13cqw, 9rem);
   }
 
-  .career-landscape__stage:first-child {
-    --label-width: 7rem;
-  }
-
   .career-landscape__company {
     font-size: 0.875rem;
   }
@@ -239,16 +236,6 @@ function formatMonth(month: string) {
   .career-landscape__role,
   .career-landscape__period {
     font-size: 0.75rem;
-  }
-}
-
-@container (width > 60rem) and (max-height: 21rem) {
-  .career-landscape__stage:first-child {
-    --leader: 3.5rem;
-  }
-
-  .career-landscape__stage:nth-child(3) {
-    --leader: 1.4rem;
   }
 }
 
@@ -266,9 +253,13 @@ function formatMonth(month: string) {
 @container (max-width: 60rem) {
   .career-landscape__range {
     overflow: auto hidden;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
+    overscroll-behavior-x: none;
+    scrollbar-width: none;
     direction: rtl;
+  }
+
+  .career-landscape__range::-webkit-scrollbar {
+    display: none;
   }
 
   .career-landscape__scene {
@@ -276,8 +267,29 @@ function formatMonth(month: string) {
     --label-edge: 0.12rem;
     --view-top: 0.12;
     --view-height: 0.88;
+    --route-width: max(78rem, 220cqw);
+    --visible-side: 15cqw;
 
-    width: max(78rem, 220cqw);
+    width: calc(var(--route-width) + 2 * var(--visible-side));
+  }
+
+  .career-landscape__stages {
+    inset-inline: var(--visible-side);
+  }
+
+  .career-landscape__stage:nth-child(2) {
+    --align: -94%;
+  }
+
+  .career-landscape__stage:nth-child(3) {
+    --label-width: 8rem;
+  }
+
+  .career-landscape__panorama {
+    /* The wide artwork adds 320 pixels on each side of the original 2172-pixel route. */
+    left: calc(var(--visible-side) - var(--route-width) * 320 / 2172);
+    width: calc(var(--route-width) * 2812 / 2172);
+    background-image: url('@/assets/images/career-mountain-panorama-wide.webp');
   }
 
   .career-landscape__stage:last-child {
@@ -288,6 +300,28 @@ function formatMonth(month: string) {
   .career-landscape__stage:last-child::before {
     top: 0;
     bottom: auto;
+  }
+}
+
+@container (max-width: 60rem) and (max-height: 10rem) {
+  .career-landscape__scene {
+    --route-width: 148rem;
+    --label-width: 9rem;
+  }
+
+  .career-landscape__stage:nth-child(2) {
+    --align: -55%;
+    --leader: 0.75rem;
+  }
+
+  .career-landscape__stage:nth-child(5) {
+    --align: -75%;
+  }
+}
+
+@container (max-width: 18rem) and (max-height: 10rem) {
+  .career-landscape__stage:last-child {
+    --align: -15%;
   }
 }
 

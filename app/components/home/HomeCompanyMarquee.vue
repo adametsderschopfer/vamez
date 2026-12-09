@@ -87,8 +87,8 @@ const companies = computed(() => [
 <style scoped>
 .company-marquee {
   --marquee-width: 100cqw;
-  --marquee-logo-height: clamp(1.2rem, 1.85vw, 1.6rem);
-  --marquee-logo-max-width: min(8.5rem, 60cqw);
+  --marquee-logo-height: clamp(1.3rem, 2vw, 1.75rem);
+  --marquee-logo-max-width: min(9rem, 60cqw);
   --marquee-item-padding: clamp(0.75rem, 1.6vw, 1.5rem);
   --marquee-cycle: 42s;
 }
@@ -98,7 +98,7 @@ const companies = computed(() => [
   grid-template-columns: auto minmax(0, 1fr);
   gap: clamp(0.75rem, 2vw, 2rem);
   align-items: center;
-  padding: 0.375rem clamp(1rem, 2.5vw, 2.25rem);
+  padding: clamp(0.5rem, 0.85vw, 0.75rem) clamp(1rem, 2.5vw, 2.25rem);
   background: var(--surface-soft);
   border-radius: var(--card-radius);
 }
@@ -109,7 +109,7 @@ const companies = computed(() => [
   margin: 0;
   font-size: clamp(0.85rem, 1.1vw, 1rem);
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.4;
   color: var(--muted);
   letter-spacing: -0.025em;
   border-inline-end: 1px solid var(--line);
@@ -147,7 +147,7 @@ const companies = computed(() => [
   display: grid;
   place-items: center;
   min-height: 2.75rem;
-  padding: 0.375rem var(--marquee-item-padding);
+  padding: 0.5rem var(--marquee-item-padding);
   color: inherit;
   text-decoration: none;
   outline-offset: -3px;
@@ -199,7 +199,7 @@ const companies = computed(() => [
 }
 
 .company-marquee__logo :deep(.case-logo__name) {
-  font-size: clamp(0.875rem, 1.2vw, 1.05rem);
+  font-size: clamp(0.9rem, 1.35vw, 1.125rem);
   white-space: nowrap;
 }
 
@@ -262,8 +262,8 @@ const companies = computed(() => [
 @media (max-width: 650px) {
   .company-marquee__strip {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    padding: 0.375rem 0.5rem 0.125rem;
+    gap: 0.1875rem;
+    padding: 0.625rem 0.5rem 0.25rem;
   }
 
   .company-marquee__title {
