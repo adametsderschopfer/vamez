@@ -87,9 +87,9 @@ const companies = computed(() => [
 <style scoped>
 .company-marquee {
   --marquee-width: 100cqw;
-  --marquee-logo-height: clamp(1.35rem, 2.25vw, 2rem);
-  --marquee-logo-max-width: min(10rem, 60cqw);
-  --marquee-item-padding: clamp(0.875rem, 2vw, 1.75rem);
+  --marquee-logo-height: clamp(1.2rem, 1.85vw, 1.6rem);
+  --marquee-logo-max-width: min(8.5rem, 60cqw);
+  --marquee-item-padding: clamp(0.75rem, 1.6vw, 1.5rem);
   --marquee-cycle: 42s;
 }
 
@@ -98,7 +98,7 @@ const companies = computed(() => [
   grid-template-columns: auto minmax(0, 1fr);
   gap: clamp(0.75rem, 2vw, 2rem);
   align-items: center;
-  padding: clamp(0.5rem, 1vw, 0.75rem) clamp(1rem, 2.5vw, 2.25rem);
+  padding: 0.375rem clamp(1rem, 2.5vw, 2.25rem);
   background: var(--surface-soft);
   border-radius: var(--card-radius);
 }
@@ -147,7 +147,7 @@ const companies = computed(() => [
   display: grid;
   place-items: center;
   min-height: 2.75rem;
-  padding: 0.625rem var(--marquee-item-padding);
+  padding: 0.375rem var(--marquee-item-padding);
   color: inherit;
   text-decoration: none;
   outline-offset: -3px;
@@ -199,7 +199,7 @@ const companies = computed(() => [
 }
 
 .company-marquee__logo :deep(.case-logo__name) {
-  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+  font-size: clamp(0.875rem, 1.2vw, 1.05rem);
   white-space: nowrap;
 }
 
@@ -262,8 +262,8 @@ const companies = computed(() => [
 @media (max-width: 650px) {
   .company-marquee__strip {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.25rem;
-    padding: 0.875rem 0.5rem 0.25rem;
+    gap: 0;
+    padding: 0.375rem 0.5rem 0.125rem;
   }
 
   .company-marquee__title {
