@@ -33,7 +33,7 @@ defineProps<{ href?: string }>()
   text-align: left;
   text-decoration: none;
   background: var(--surface-soft);
-  border: 1px var(--project-card-border-style, solid) var(--project-card-border, transparent);
+  border: 1px solid transparent;
   border-radius: var(--project-card-radius);
   isolation: isolate;
   transition:

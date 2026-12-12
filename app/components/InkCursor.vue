@@ -79,6 +79,14 @@ useHead(() => ({
           </mask>
         </defs>
         <path
+          class="ink-cursor__eyelid"
+          d="M35 28Q48 10 61 28Q48 46 35 28Z"
+          fill="none"
+          stroke="white"
+          stroke-linejoin="round"
+          stroke-width="2.5"
+        />
+        <path
           class="ink-cursor__outline"
           :d="getInkCursorPath(0, 0, 0)"
           :mask="`url(#${detailMaskId})`"
@@ -153,6 +161,20 @@ body[data-ink-cursor='active'] dialog::backdrop {
   overflow: visible;
   fill: #fff;
   transform-origin: 48px 28px;
+}
+
+.ink-cursor__outline,
+.ink-cursor__eyelid {
+  transform-origin: inherit;
+}
+
+.ink-cursor__outline {
+  transform: scale(calc(1 - 0.68 * var(--eye, 0)));
+}
+
+.ink-cursor__eyelid {
+  opacity: var(--eye, 0);
+  transform: scaleY(var(--eye, 0));
 }
 
 @media (min-width: 481px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

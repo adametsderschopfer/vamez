@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import DirectorySearch from './DirectorySearch.vue'
 
-defineProps<{ section: 'articles' | 'books' | 'links' | 'portfolio' }>()
+defineProps<{ section: 'articles' | 'books' | 'links' | 'portfolio' | 'home.personalProjects' }>()
 const query = defineModel<string>({ required: true })
 const { t } = useI18n()
 const search = useTemplateRef('search')
@@ -19,7 +19,11 @@ defineExpose({ resetSearch })
     <h1
       :id="`${section}-title`"
       class="directory-header__title"
-      :class="{ 'directory-header__title--long': section === 'books' || section === 'links' }"
+      :class="{
+        'directory-header__title--long': ['books', 'links', 'home.personalProjects'].includes(
+          section
+        )
+      }"
     >
       {{ t(`${section}.title`) }}
     </h1>

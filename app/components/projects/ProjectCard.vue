@@ -24,6 +24,7 @@ const { t } = useI18n()
 <template>
   <ProjectCardFrame
     class="project-card"
+    :data-project="project.company === 'personal' ? project.key : undefined"
     :href="project.url"
     :aria-label="project.url ? project.title : undefined"
   >
@@ -76,6 +77,34 @@ const { t } = useI18n()
   height: var(--preview-height);
   border: 0;
   border-radius: calc(var(--project-card-radius) - var(--image-inset));
+}
+
+.project-card[data-project] {
+  --screen-angle: -3deg;
+  --screen-background: color-mix(in srgb, var(--surface) 42%, #8b9bf1);
+  --project-card-preview-height: clamp(8.25rem, 50cqw, 21rem);
+  --project-card-body-padding: 0.4rem clamp(1rem, 1.6vw, 1.5rem) 1.5rem;
+
+  container-type: inline-size;
+}
+
+.project-card[data-project='zachli'] {
+  --screen-angle: 3deg;
+  --screen-background: color-mix(in srgb, var(--surface) 38%, #93d5ac);
+}
+
+.project-card[data-project] :deep(.project-preview) {
+  background: var(--screen-background);
+}
+
+.project-card[data-project] :deep(.project-preview__image) {
+  inset: 15% auto auto 8%;
+  width: 85%;
+  height: auto;
+  padding: 0;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1.25rem rgb(15 30 65 / 20%);
+  transform: rotate(var(--screen-angle));
 }
 
 .project-card__cover {

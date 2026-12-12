@@ -1,0 +1,18 @@
+{
+  "key": "finance",
+  "order": 20,
+  "name": "Финансы",
+  "links": [
+    {
+      "name": "SkyZit",
+      "url": "https://skyzit.ru/",
+      "description": "За разумную плату помогут оформить карту иностранного банка на ваше имя без поездки за границу",
+      "aliases": ["зарубежная карта"]
+    },
+    {
+      "name": "Плати по всему миру",
+      "url": "https://platipomiru.com/?code=MFY0W0FM",
+      "aliases": ["Плати по миру"]
+    }
+  ]
+}

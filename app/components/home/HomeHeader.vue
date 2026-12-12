@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { siteNavigation } from '@/data/siteNavigation'
+import HeaderAboutMenu from './HeaderAboutMenu.vue'
 import SiteControls from './SiteControls.vue'
 
 const { t } = useI18n()
@@ -84,6 +85,7 @@ watch(
         >
           {{ t(link.label) }}
         </NuxtLink>
+        <HeaderAboutMenu @navigate="menuOpen = false" />
       </nav>
       <SiteControls />
       <button

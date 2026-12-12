@@ -59,9 +59,10 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
     let pressUntil = 0
     let cursorScale = 1
     let hoverScale = 1
-    let targetShape: 'idle' | 'hand' | 'text' = 'idle'
+    let targetShape: 'idle' | 'hand' | 'text' | 'eye' = 'idle'
     let pointerProgress = 0
     let textProgress = 0
+    let eyeProgress = 0
     let lastPath = ''
 
     function hide() {
@@ -76,6 +77,8 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
       targetShape = 'idle'
       pointerProgress = 0
       textProgress = 0
+      eyeProgress = 0
+      shape?.style.removeProperty('--eye')
       lastPath = ''
       visible.value = false
     }
@@ -89,6 +92,11 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
       const blend = 1 - Math.exp(-elapsed / response)
       pointerProgress = approachWeight(pointerProgress, targetShape === 'hand', blend)
       textProgress = approachWeight(textProgress, targetShape === 'text', blend)
+      const nextEye = approachWeight(eyeProgress, targetShape === 'eye', blend)
+      if (eyeProgress !== nextEye) {
+        eyeProgress = nextEye
+        shape!.style.setProperty('--eye', String(eyeProgress))
+      }
       const pressScale =
         pressed || time < pressUntil ? 1 + (pressedScale - 1) * (1 - textProgress) : 1
       const targetScale = hoverScale * pressScale
@@ -106,7 +114,7 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
       creases?.setAttribute('opacity', String(Math.max(0, (pointerProgress - 0.75) / 0.25)))
       cursorElement.style.transform = `translate3d(${head.x - particleSize / 2}px, ${head.y - particleSize / 2}px, 0)`
       shape!.style.transform = `translate(${particleSize / 2 - inkCursorHotspot.x}px, ${particleSize / 2 - inkCursorHotspot.y}px) scale(${cursorScale})`
-      const trailWeight = Math.max(0, 1 - pointerProgress - textProgress)
+      const trailWeight = Math.max(0, 1 - pointerProgress - textProgress - eyeProgress)
       trail.render(time, cursorScale * trailWeight)
 
       frame = requestAnimationFrame(render)
@@ -117,9 +125,8 @@ export function useInkCursor(cursor: Readonly<Ref<HTMLElement | null>>) {
       const control = element?.closest(clickableSelector)
       hoverScale = control?.matches('[data-cursor-size="small"]') ? 0.5 : 1
       if (control) {
-        targetShape = control.closest(':disabled, [aria-disabled="true"], [inert]')
-          ? 'idle'
-          : 'hand'
+        if (control.closest(':disabled, [aria-disabled="true"], [inert]')) targetShape = 'idle'
+        else targetShape = control.matches('[data-cursor="eye"]') ? 'eye' : 'hand'
       } else if (
         element?.closest(textSelector) ||
         (element instanceof HTMLElement && element.isContentEditable) ||

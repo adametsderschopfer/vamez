@@ -20,6 +20,7 @@ export default defineEventHandler(async (event) => {
   const paths = [
     '/',
     '/projects',
+    '/personal-projects',
     '/articles',
     ...articles.map(({ path }) => path),
     '/links',

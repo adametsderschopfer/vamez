@@ -133,6 +133,7 @@ export default defineContentConfig({
         stack: z.array(z.string()).optional(),
         url: z.string().url().optional(),
         repositoryUrl: z.string().url().optional(),
+        featured: z.boolean().default(false),
         isPlaceholder: z.boolean().default(false),
         screenshots: z.array(projectScreenshot).optional(),
         preview: projectScreenshot

@@ -28,6 +28,7 @@ export default defineNuxtConfig({
       routes: [
         '/',
         '/projects',
+        '/personal-projects',
         '/articles',
         '/links',
         '/books',

@@ -1,0 +1,26 @@
+{
+  "name": "Философия",
+  "order": 3,
+  "books": [
+    {
+      "title": "Нравственные письма к Луцилию",
+      "author": "Луций Анней Сенека",
+      "cover": "images/books/seneca-letters.webp"
+    },
+    {
+      "title": "Наедине с собой",
+      "author": "Марк Аврелий",
+      "cover": "images/books/marcus-aurelius-meditations.webp"
+    },
+    {
+      "title": "Энхиридион",
+      "author": "Эпиктет",
+      "cover": "images/books/epictetus-enchiridion.webp"
+    },
+    {
+      "title": "Учение дона Хуана",
+      "author": "Карлос Кастанеда",
+      "cover": "images/books/castaneda-don-juan.webp"
+    }
+  ]
+}

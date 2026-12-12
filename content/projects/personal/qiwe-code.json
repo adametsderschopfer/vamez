@@ -1,6 +1,7 @@
 {
   "key": "qiwe-code",
   "company": "personal",
+  "featured": true,
   "order": 1,
   "title": "QIWE Code",
   "description": "Настольное приложение для работы с локальными проектами. Объединяет просмотр кода, историю Git, сравнение изменений и процессы сборки GitHub и GitLab.",

@@ -53,7 +53,8 @@ function openBook(book: Book, event: MouseEvent) {
 .shelf {
   --cover-ratio: 0.636;
   --cover-radius: 0.25rem 0.5rem 0.5rem 0.25rem;
-  --shelf-gap: clamp(1.25rem, 2.5vw, 3rem);
+  --shelf-gap: clamp(1rem, 2.1vw, 2.5rem);
+  --cover-min: clamp(6.0625rem, 8.3vw, 10rem);
 
   min-width: 0;
 }
@@ -74,8 +75,15 @@ function openBook(book: Book, event: MouseEvent) {
 
 .shelf__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(43%, clamp(10rem, 13vw, 14rem)), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(var(--cover-min), 1fr));
   column-gap: var(--shelf-gap);
+}
+
+@media (max-width: 22.25rem) {
+  .shelf__grid {
+    grid-template-columns: repeat(2, 30.4%);
+    justify-content: space-around;
+  }
 }
 
 .shelf__slot {
@@ -83,10 +91,16 @@ function openBook(book: Book, event: MouseEvent) {
   overflow: clip;
 }
 
+.volume__cover,
+.shelf__slot::before {
+  width: 90%;
+  aspect-ratio: var(--cover-ratio);
+}
+
 .shelf__slot::before {
   position: absolute;
-  inset: var(--shelf-gap) 0 auto;
-  aspect-ratio: var(--cover-ratio);
+  top: var(--shelf-gap);
+  left: 0;
   content: '';
   background: color-mix(in srgb, var(--surface-soft) 36%, transparent);
   border: 2px dashed color-mix(in srgb, var(--line) 84%, var(--muted));
@@ -100,6 +114,7 @@ function openBook(book: Book, event: MouseEvent) {
   min-width: 0;
   padding: 0;
   margin-top: var(--shelf-gap);
+  container-type: inline-size;
   color: var(--ink);
   text-align: left;
   background: none;
@@ -110,7 +125,6 @@ function openBook(book: Book, event: MouseEvent) {
 .volume__cover {
   position: relative;
   display: block;
-  aspect-ratio: var(--cover-ratio);
   margin-bottom: 1.125rem;
   background: var(--surface-soft);
   border-radius: inherit;
@@ -149,22 +163,30 @@ function openBook(book: Book, event: MouseEvent) {
     inset -1px -1px 2px #0004;
 }
 
+.volume__title,
+.volume__author {
+  min-width: 6.625rem;
+}
+
 .volume__title {
-  font-size: clamp(1rem, 1.35vw, 1.375rem);
+  font-size: clamp(0.8125rem, 12cqw, 1.125rem);
   font-weight: 680;
   letter-spacing: -0.025em;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
 .volume__title svg {
   display: inline;
+  width: 1em;
+  height: 1em;
   vertical-align: middle;
   color: var(--accent);
 }
 
 .volume__author {
   margin-top: 0.25rem;
-  font-size: clamp(0.875rem, 1.1vw, 1.125rem);
+  font-size: clamp(0.8125rem, 10cqw, 1rem);
   color: var(--muted);
   overflow-wrap: anywhere;
 }

@@ -1,0 +1,21 @@
+{
+  "name": "Психология",
+  "order": 2,
+  "books": [
+    {
+      "title": "Выбор",
+      "author": "Эдит Ева Эгер",
+      "cover": "images/books/eger-choice.webp"
+    },
+    {
+      "title": "Сказать жизни «Да!»",
+      "author": "Виктор Франкл",
+      "cover": "images/books/frankl-say-yes-to-life.webp"
+    },
+    {
+      "title": "Поток",
+      "author": "Михай Чиксентмихайи",
+      "cover": "images/books/csikszentmihalyi-flow.webp"
+    }
+  ]
+}
