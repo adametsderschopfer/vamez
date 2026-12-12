@@ -76,6 +76,20 @@ export function indexField(text: string, priority: number) {
   }
 }
 
+function latinSpellings(literal: string) {
+  if (literal.length < 3 || !/[а-я]/.test(literal)) return []
+
+  // Keep results visible while typing «моуш», «моуше», «моушен» or «моушн».
+  const spoken = literal
+    .replace(/оуш[еэио]?н?/g, 'otion')
+    .replace(/ш[еэио]?н/g, 'tion')
+    .replaceAll('оу', 'o')
+    .replaceAll('ай', 'i')
+    .replaceAll('дж', 'j')
+    .replaceAll('х', 'h')
+  return [...new Set([romanize(literal), romanize(spoken)])].filter((word) => word.length >= 3)
+}
+
 function queryTerm(raw: string) {
   const literal = words(raw).join('')
   const layouts = [
@@ -84,7 +98,7 @@ function queryTerm(raw: string) {
   ]
     .map((text) => words(text).join(''))
     .filter((text) => text && text !== literal)
-  return { literal, layouts: [...new Set(layouts)] }
+  return { literal, layouts: [...new Set(layouts)], latin: latinSpellings(literal) }
 }
 
 export function linkSearchTerms(query: string) {
@@ -128,16 +142,19 @@ function matchesWithTypo(term: string, token: string) {
   return previous.slice(term.length - limit).some((distance) => distance <= limit)
 }
 
-function fieldScore(field: SearchField, { literal, layouts }: SearchTerm) {
+function fieldScore(field: SearchField, { literal, layouts, latin }: SearchTerm) {
   if (field.compact === literal) return field.priority
   if (field.compact.includes(literal)) return 1 + field.priority
   if (layouts.some((layout) => field.compact.includes(layout))) return 3 + field.priority
   if (literal.length >= 3 && field.romanized.includes(literal)) return 4 + field.priority
+  if (latin.some((word) => field.compact.includes(word))) return 4 + field.priority
   if (literal.length >= 4 && field.keyboardSpellings.some((word) => word.startsWith(literal)))
     return 5 + field.priority
   if (field.tokens.some((token) => matchesWithTypo(literal, token))) return 6 + field.priority
   if (layouts.some((layout) => field.tokens.some((token) => matchesWithTypo(layout, token))))
     return 7 + field.priority
+  if (latin.some((word) => field.tokens.some((token) => matchesWithTypo(word, token))))
+    return 8 + field.priority
   return Infinity
 }
 

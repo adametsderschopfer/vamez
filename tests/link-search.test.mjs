@@ -19,6 +19,33 @@ test('matches both keyboard layouts and transliteration, including spaced letter
   assert.ok(Number.isFinite(score('фмшфыфдуы', 'Aviasales')))
 })
 
+test('finds Latin names by Cyrillic spelling, pronunciation and typos', () => {
+  for (const query of ['премотио', 'примотио', 'премотион', 'ПРЕМОУШЕН', 'премоушн', 'примоушен']) {
+    assert.ok(Number.isFinite(score(query, 'Premotio')), query)
+  }
+  assert.ok(Number.isFinite(score('моббин', 'Mobbin')))
+  assert.ok(Number.isFinite(score('моушен', 'MotionSites')))
+  assert.ok(Number.isFinite(score('ноушн', 'Notion')))
+  assert.ok(Number.isFinite(score('стримлайн', 'Streamline')))
+  assert.ok(Number.isFinite(score('премоушен сайты', 'Premotio', 'Красивые сайты')))
+})
+
+test('keeps matches while typing the Russian pronunciation', () => {
+  const query = 'премоушен'
+  for (let length = 3; length <= query.length; length++) {
+    const prefix = query.slice(0, length)
+    assert.ok(Number.isFinite(score(prefix, 'Premotio')), prefix)
+  }
+})
+
+test('prefers literal matches and avoids loose short transliterations', () => {
+  assert.ok(score('моббин', 'Моббин') < score('моббин', 'Mobbin'))
+  assert.ok(score('премотио', 'Premotio') < score('примотио', 'Premotio'))
+  assert.equal(score('пр', 'Premotio'), Infinity)
+  assert.equal(score('примотио', 'MotionSites'), Infinity)
+  assert.equal(score('ьъьъ', 'Premotio'), Infinity)
+})
+
 test('combines terms across fields and ignores punctuation in names and URLs', () => {
   const url = 'https://www.b2b.aviasales.ru/'
   assert.ok(Number.isFinite(score('шедевр B2B-AviasalesRU', url, 'шедевр')))

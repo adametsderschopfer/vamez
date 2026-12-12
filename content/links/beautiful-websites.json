@@ -18,6 +18,16 @@
     {
       "name": "Starry Night Rider",
       "url": "https://starrynightrider.com/"
+    },
+    {
+      "name": "Jackie Zhang",
+      "url": "https://jackiezhang.co.za/",
+      "aliases": ["Джеки Чжан"]
+    },
+    {
+      "name": "Hal Lee",
+      "url": "https://hallee.me/",
+      "aliases": ["Хэл Ли", "Хал Ли"]
     }
   ]
 }

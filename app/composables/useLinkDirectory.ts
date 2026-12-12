@@ -16,9 +16,11 @@ export function useLinkDirectory(groups: Ref<LinkGroup[] | undefined>) {
         (groups.value ?? []).map((group) => {
           const groupField = indexField(group.name, 2)
           const entries = group.links.map((link) => {
-            const metadata = link.description
-              ? [link.description, ...(link.tags ?? [])]
-              : (link.tags ?? [])
+            const metadata = [
+              ...(link.aliases ?? []),
+              ...(link.tags ?? []),
+              ...(link.description ? [link.description] : [])
+            ]
             const fields = [
               ...[link.name, link.url]
                 .filter((value): value is string => !!value)

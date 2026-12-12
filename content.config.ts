@@ -40,6 +40,7 @@ export default defineContentConfig({
               .url()
               .regex(/^https?:\/\//),
             description: z.string().optional(),
+            aliases: z.array(z.string()).optional(),
             tags: z.array(z.string()).optional()
           })
         )
