@@ -2,43 +2,67 @@
 import { ArrowUpRight, AtSign, Github, Instagram, Linkedin, Youtube } from 'lucide-vue-next'
 import { vScrollReveal } from '@/directives/scrollReveal'
 
+defineProps<{ compact?: boolean }>()
+
 const { t } = useI18n()
 const socials = [
   {
     name: 'LinkedIn',
     handle: 'adametsderschopfer',
     href: 'https://www.linkedin.com/in/adametsderschopfer/',
-    icon: Linkedin
+    icon: Linkedin,
+    color: 'light-dark(#0a66c2, #69baff)'
   },
   {
     name: 'GitHub',
     handle: 'adametsderschopfer',
     href: 'https://github.com/adametsderschopfer',
-    icon: Github
+    icon: Github,
+    color: 'light-dark(#7645c9, #bc99ff)'
   },
   {
     name: 'YouTube',
     handle: '@vlad_adamets',
     href: 'https://www.youtube.com/@vlad_adamets',
-    icon: Youtube
+    icon: Youtube,
+    color: 'light-dark(#e51d30, #ff6874)'
   },
   {
     name: 'Instagram',
     handle: '@v_adamets',
     href: 'https://www.instagram.com/v_adamets/',
-    icon: Instagram
+    icon: Instagram,
+    color: 'light-dark(#d52b7a, #ff83be)'
   },
   {
     name: 'Threads',
     handle: '@v_adamets',
     href: 'https://www.threads.com/@v_adamets?igshid=NTc4MTIwNjQ2YQ==',
-    icon: AtSign
+    icon: AtSign,
+    color: 'light-dark(#00847c, #56d9c7)'
   }
 ] as const
 </script>
 
 <template>
-  <section class="home-socials" aria-labelledby="home-socials-title">
+  <nav v-if="compact" class="home-social-icons" :aria-label="t('home.contact.socialsLabel')">
+    <a
+      v-for="social in socials"
+      :key="social.name"
+      class="home-social-icons__link"
+      :href="social.href"
+      :style="{ '--social-color': social.color }"
+      :title="`${social.name} · ${social.handle}`"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span class="home-social-icons__icon">
+        <component :is="social.icon" :size="22" :stroke-width="1.8" aria-hidden="true" />
+      </span>
+      {{ social.name }}
+    </a>
+  </nav>
+  <section v-else class="home-socials" aria-labelledby="home-socials-title">
     <h2 id="home-socials-title" v-scroll-reveal class="site-section-title">
       {{ t('home.contact.socialsLabel') }}
     </h2>
@@ -54,6 +78,7 @@ const socials = [
           <component
             :is="social.icon"
             class="home-socials__icon"
+            :style="{ color: social.color }"
             :stroke-width="1.6"
             aria-hidden="true"
           />
@@ -74,6 +99,46 @@ const socials = [
 </template>
 
 <style scoped>
+.home-social-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 0.25rem;
+  justify-content: space-between;
+  max-width: 22rem;
+  container-type: inline-size;
+}
+
+.home-social-icons__link {
+  display: grid;
+  gap: 0.375rem;
+  justify-items: center;
+  font-size: clamp(0.6875rem, 4cqi, 0.8125rem);
+  font-weight: 550;
+  color: var(--muted);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition: color var(--motion-fast) ease;
+}
+
+.home-social-icons__icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--social-color);
+  background: var(--surface);
+  border-radius: 50%;
+  transition: background-color var(--motion-fast) ease;
+}
+
+.home-social-icons__link:is(:hover, :focus-visible) {
+  color: var(--ink);
+}
+
+.home-social-icons__link:is(:hover, :focus-visible) .home-social-icons__icon {
+  background: color-mix(in srgb, currentcolor 10%, var(--surface));
+}
+
 .home-socials {
   display: grid;
   gap: 1rem;

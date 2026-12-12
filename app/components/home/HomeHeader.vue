@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Menu, X } from 'lucide-vue-next'
 import { siteNavigation } from '@/data/siteNavigation'
 import SiteControls from './SiteControls.vue'
 
@@ -15,20 +14,29 @@ async function toggleMenu() {
   menuOpen.value = !menuOpen.value
   if (menuOpen.value) {
     await nextTick()
-    navigation.value?.querySelector('a')?.focus()
+    navigation.value?.querySelector('a')?.focus({ preventScroll: true })
   }
 }
 
-function closeMenuOnEscape(event: KeyboardEvent) {
-  if (event.key !== 'Escape' || !menuOpen.value) return
+function dismissMenu() {
+  if (!menuOpen.value) return
   menuOpen.value = false
-  menuButton.value?.focus()
+  menuButton.value?.focus({ preventScroll: true })
 }
 
 function closeMenuOnBlur(event: FocusEvent) {
   const header = event.currentTarget as HTMLElement
-  if (!header.contains(event.relatedTarget as Node | null)) menuOpen.value = false
+  if (event.relatedTarget && !header.contains(event.relatedTarget as Node)) menuOpen.value = false
 }
+
+onMounted(() => {
+  const mobile = window.matchMedia('(max-width: 680px)')
+  function resetMenu() {
+    menuOpen.value = false
+  }
+  mobile.addEventListener('change', resetMenu)
+  onScopeDispose(() => mobile.removeEventListener('change', resetMenu))
+})
 
 watch(
   () => route.fullPath,
@@ -39,12 +47,24 @@ watch(
 </script>
 
 <template>
-  <header class="home-header" @keydown="closeMenuOnEscape" @focusout="closeMenuOnBlur">
+  <header
+    class="home-header"
+    :class="{ 'home-header--open': menuOpen }"
+    @keydown.esc="dismissMenu"
+    @focusout="closeMenuOnBlur"
+  >
+    <div
+      class="home-header__backdrop"
+      aria-hidden="true"
+      @pointerdown.prevent
+      @click="dismissMenu"
+    />
     <div class="home-header__inner site-container">
       <NuxtLink
         class="home-header__brand"
         :to="isHome ? '/#top' : '/'"
         :aria-label="`Vamez — ${t('nav.home')}`"
+        @click="menuOpen = false"
       >
         <img :src="assetBase + 'favicon.svg'" width="34" height="34" alt="" />
         <span>vamez<span class="home-header__dot">.</span></span>
@@ -53,7 +73,6 @@ watch(
         id="site-navigation"
         ref="navigation"
         class="home-header__nav"
-        :class="{ 'home-header__nav--open': menuOpen }"
         :aria-label="t('home.navigation')"
       >
         <NuxtLink
@@ -76,11 +95,20 @@ watch(
         :aria-label="t(menuOpen ? 'controls.closeMenu' : 'controls.openMenu')"
         @click="toggleMenu"
       >
-        <component :is="menuOpen ? X : Menu" :size="20" aria-hidden="true" />
+        <span v-for="line in 3" :key="line" class="home-header__bar" aria-hidden="true" />
       </button>
     </div>
   </header>
 </template>
+
+<style>
+@media (max-width: 680px) {
+  html:has(.home-header--open) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}
+</style>
 
 <style scoped>
 .home-header {
@@ -140,6 +168,10 @@ watch(
   color: var(--accent);
 }
 
+.home-header__backdrop {
+  display: none;
+}
+
 .home-header__toggle {
   display: none;
   place-items: center;
@@ -158,21 +190,82 @@ watch(
     display: grid;
   }
 
+  .home-header__bar {
+    grid-area: 1 / 1;
+    width: 1.125rem;
+    height: 2px;
+    background: currentcolor;
+    border-radius: 1px;
+    transition:
+      transform var(--motion-state) var(--ease-out),
+      opacity var(--motion-fast);
+  }
+
+  .home-header__bar:first-child {
+    transform: translateY(-0.3125rem);
+  }
+
+  .home-header__bar:last-child {
+    transform: translateY(0.3125rem);
+  }
+
+  .home-header--open .home-header__bar:first-child {
+    transform: rotate(45deg);
+  }
+
+  .home-header--open .home-header__bar:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  .home-header--open .home-header__bar:last-child {
+    transform: rotate(-45deg);
+  }
+
+  .home-header__backdrop,
   .home-header__nav {
     position: absolute;
     inset: 100% 0 auto;
-    display: none;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      opacity var(--motion-fast) ease,
+      transform var(--motion-state) var(--ease-out),
+      visibility 0s var(--motion-state);
+  }
+
+  .home-header__backdrop {
+    display: block;
+    height: calc(100dvh - 100%);
+    touch-action: none;
+    background: rgb(5 14 33 / 48%);
+  }
+
+  .home-header__nav {
+    display: grid;
     gap: 0;
     align-items: stretch;
+    max-height: calc(100dvh - var(--header-height) - 1rem);
     padding: 0.5rem;
+    margin-top: 0.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--control-radius);
     box-shadow: 0 0.875rem 2rem rgb(15 32 60 / 12%);
+    transform: translateY(-0.5rem) scale(0.97);
+    transform-origin: top center;
   }
 
-  .home-header__nav--open {
-    display: grid;
+  .home-header--open .home-header__backdrop,
+  .home-header--open .home-header__nav {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
   }
 
   .home-header__link {

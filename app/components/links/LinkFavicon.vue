@@ -56,17 +56,17 @@ onMounted(checkImage)
 
 <style scoped>
 .link-favicon {
-  --favicon-surface: light-dark(#8291a5, #758399);
-
   display: grid;
+  grid-row: 1 / 3;
   place-items: center;
   align-self: start;
-  width: 1.5rem;
+  width: 2rem;
   aspect-ratio: 1;
-  padding: 0.125rem;
-  background-color: var(--favicon-surface);
-  border: 1px solid var(--line);
-  border-radius: 0.375rem;
+  padding: 0.375rem;
+  font-weight: 650;
+  color: #425575;
+  background: light-dark(var(--surface-soft), #c5d4eb);
+  border-radius: 0.625rem;
 }
 
 .link-favicon__image {

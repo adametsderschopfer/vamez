@@ -69,8 +69,11 @@ function formatMonth(month: string) {
 }
 
 .career-landscape__range:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
+  outline: none;
+}
+
+.career-landscape__range:focus-visible .career-landscape__caption {
+  background: var(--accent-soft);
 }
 
 .career-landscape__scene {

@@ -1,5 +1,15 @@
 import { defineCollection, defineContentConfig, z } from '@nuxt/content'
 
+const webUrl = z
+  .string()
+  .url()
+  .regex(/^https?:\/\//)
+const bookLinks = z.array(z.object({ title: z.string().trim().min(1), url: webUrl }))
+const bookPage = z.object({
+  note: z.string().trim().optional(),
+  links: bookLinks.optional(),
+  materials: bookLinks.optional()
+})
 const legalActivity = z.object({ code: z.string(), label: z.string() })
 const image = z.object({
   src: z.string(),
@@ -25,6 +35,22 @@ export default defineContentConfig({
         coverAlt: z.string().optional()
       })
     }),
+    bookGenres: defineCollection({
+      type: 'data',
+      source: 'books/*.json',
+      schema: z.object({
+        name: z.string().trim().min(1),
+        order: z.number().int().nonnegative(),
+        books: z.array(
+          z.object({
+            title: z.string().trim().min(1),
+            author: z.string().trim().min(1),
+            cover: z.string().min(1),
+            pages: z.array(bookPage).optional()
+          })
+        )
+      })
+    }),
     linkGroups: defineCollection({
       type: 'data',
       source: 'links/*.json',
@@ -35,10 +61,7 @@ export default defineContentConfig({
         links: z.array(
           z.object({
             name: z.string().optional(),
-            url: z
-              .string()
-              .url()
-              .regex(/^https?:\/\//),
+            url: webUrl,
             description: z.string().optional(),
             aliases: z.array(z.string()).optional(),
             tags: z.array(z.string()).optional()

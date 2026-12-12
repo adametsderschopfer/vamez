@@ -60,7 +60,6 @@ const cards = computed(() =>
           class="company-deck__content"
           :inert="!card.active"
           :aria-hidden="!card.active"
-          :tabindex="card.active ? 0 : -1"
           :aria-label="card.company.name"
         >
           <HomeCaseCard :company="card.company" tabbed />
@@ -119,11 +118,6 @@ const cards = computed(() =>
 
 .company-deck__card--active {
   display: block;
-}
-
-.company-deck__content:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
 }
 
 .company-deck__navigation {

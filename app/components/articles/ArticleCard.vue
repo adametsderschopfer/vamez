@@ -17,17 +17,7 @@ const { t } = useI18n()
     <p v-if="article.description" class="articles-card__description">{{ article.description }}</p>
   </NuxtLink>
   <div v-else class="articles-card articles-card--upcoming">
-    <div class="articles-card__frame articles-card__frame--upcoming">
-      <span>{{ t('articles.upcoming') }}</span>
-    </div>
-    <div class="articles-card__meta-outline" aria-hidden="true">
-      <span class="articles-card__line" />
-      <span class="articles-card__line" />
-    </div>
-    <div class="articles-card__title articles-card__title--upcoming" aria-hidden="true">
-      <span class="articles-card__line" />
-      <span class="articles-card__line articles-card__line--short" />
-    </div>
+    {{ t('articles.upcoming') }}
   </div>
 </template>
 
@@ -44,6 +34,21 @@ const { t } = useI18n()
 
 .articles-card--upcoming {
   --placeholder-line: color-mix(in srgb, var(--line) 66%, var(--muted));
+
+  display: grid;
+  place-items: center;
+  align-content: center;
+  height: 100%;
+  min-height: clamp(14rem, 23vw, 22rem);
+  padding: 1rem;
+  font-size: clamp(0.95rem, 1.6vw, 1.5rem);
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
+  background: color-mix(in srgb, var(--placeholder-line) 5%, transparent);
+  border: 1.5px dashed var(--placeholder-line);
+  border-radius: clamp(1.15rem, 2vw, 1.75rem);
 }
 
 .articles-card__frame {
@@ -52,43 +57,6 @@ const { t } = useI18n()
   overflow: clip;
   background: var(--surface-soft);
   border-radius: clamp(1.15rem, 2vw, 1.75rem);
-}
-
-.articles-card__frame--upcoming {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  max-height: var(--article-placeholder-height, none);
-  padding: 1rem;
-  font-size: clamp(0.95rem, 1.6vw, 1.5rem);
-  font-weight: 600;
-  color: var(--muted);
-  text-align: center;
-  text-wrap: balance;
-}
-
-.articles-card__frame--upcoming,
-.articles-card__line {
-  background: color-mix(in srgb, var(--placeholder-line) 5%, transparent);
-  border: 1.5px dashed var(--placeholder-line);
-}
-
-.articles-card__line {
-  height: 0.8em;
-  border-radius: 0.25rem;
-}
-
-.articles-card__line--short {
-  width: 70%;
-}
-
-.articles-card__meta-outline {
-  display: grid;
-  grid-template-columns: 7.5ch 12ch;
-  gap: 0.65rem;
-  align-items: center;
-  min-height: 1.5em;
-  font-size: clamp(0.78rem, 1vw, 0.9rem);
 }
 
 .articles-card__art {
@@ -101,13 +69,6 @@ const { t } = useI18n()
   font-weight: 690;
   line-height: 1.12;
   letter-spacing: -0.045em;
-}
-
-.articles-card__title--upcoming {
-  display: grid;
-  gap: 0.35em;
-  width: 86%;
-  padding-block: 0.15em;
 }
 
 .articles-card__description {
@@ -133,7 +94,7 @@ const { t } = useI18n()
 }
 
 @media (max-width: 600px) {
-  .articles-card__frame:not(.articles-card__frame--upcoming) {
+  .articles-card__frame {
     aspect-ratio: auto;
   }
 

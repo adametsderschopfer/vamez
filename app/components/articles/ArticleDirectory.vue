@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import DirectoryHeader from '@/components/DirectoryHeader.vue'
+import DirectoryNoMatches from '@/components/DirectoryNoMatches.vue'
+import { createSearchIndex, indexField, searchTerms } from '@/utils/search'
 import ArticleCard from './ArticleCard.vue'
 import ArticleLead from './ArticleLead.vue'
 
@@ -7,22 +10,33 @@ const { data: articles, error } = await useArticles()
 if (error.value) throw error.value
 const selected = ref('')
 const topics = computed(() => [...new Set(articles.value?.map((article) => article.category))])
+const query = shallowRef('')
+const header = useTemplateRef('header')
+const search = computed(() =>
+  createSearchIndex(articles.value ?? [], (article) => [
+    indexField(article.title, 0),
+    indexField(article.category, 1),
+    indexField(article.description ?? '', 2)
+  ])
+)
+const terms = computed(() => searchTerms(query.value))
 const visible = computed(() =>
-  (articles.value ?? []).filter((article) => !selected.value || article.category === selected.value)
+  search
+    .value(terms.value)
+    .filter((article) => !selected.value || article.category === selected.value)
 )
 const lead = computed(() => visible.value[0])
-const minimumArticleCount = 7
+const minimumArticleCount = 4
 const upcoming = computed(() =>
-  selected.value ? 0 : upcomingArticleCount(visible.value.length, minimumArticleCount)
+  selected.value || terms.value.length
+    ? 0
+    : upcomingArticleCount(visible.value.length, minimumArticleCount)
 )
 </script>
 
 <template>
   <section class="articles-directory site-container" aria-labelledby="articles-title">
-    <div class="articles-directory__heading">
-      <h1 id="articles-title" class="articles-directory__title">{{ t('articles.title') }}</h1>
-      <p class="articles-directory__intro">{{ t('articles.description') }}</p>
-    </div>
+    <DirectoryHeader ref="header" v-model="query" section="articles" />
     <div
       v-if="topics.length > 1"
       class="articles-directory__topics"
@@ -60,6 +74,11 @@ const upcoming = computed(() =>
         </li>
       </ul>
     </template>
+    <DirectoryNoMatches
+      v-else-if="terms.length"
+      :message="t('articles.noMatches')"
+      @reset="header?.resetSearch()"
+    />
     <p v-else>{{ t('articles.empty') }}</p>
   </section>
 </template>
@@ -67,32 +86,8 @@ const upcoming = computed(() =>
 <style scoped>
 .articles-directory {
   display: grid;
-  gap: clamp(1.25rem, 2vw, 2rem);
+  gap: var(--directory-spacing);
   padding-block-end: var(--section-gap);
-}
-
-.articles-directory__heading {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 2rem;
-  align-items: end;
-  justify-content: space-between;
-}
-
-.articles-directory__title {
-  margin: 0;
-  font-size: clamp(3.5rem, 6.5vw, 6.75rem);
-  font-weight: 750;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
-}
-
-.articles-directory__intro {
-  max-width: 34ch;
-  margin: 0;
-  font-size: clamp(1rem, 1.55vw, 1.4rem);
-  line-height: 1.35;
-  color: var(--muted);
 }
 
 .articles-directory__topics {
@@ -134,8 +129,6 @@ const upcoming = computed(() =>
 }
 
 .articles-directory__grid {
-  --article-placeholder-height: clamp(8rem, 15vw, 15rem);
-
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(2rem, 3.5vw, 3.75rem) var(--grid-gap);
@@ -155,10 +148,6 @@ const upcoming = computed(() =>
 }
 
 @media (max-width: 600px) {
-  .articles-directory__heading {
-    display: grid;
-  }
-
   .articles-directory__grid {
     grid-template-columns: minmax(0, 1fr);
   }

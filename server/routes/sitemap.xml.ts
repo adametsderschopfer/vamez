@@ -23,6 +23,7 @@ export default defineEventHandler(async (event) => {
     '/articles',
     ...articles.map(({ path }) => path),
     '/links',
+    '/books',
     '/legal',
     '/privacy'
   ]

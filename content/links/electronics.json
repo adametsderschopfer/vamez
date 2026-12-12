@@ -1,0 +1,12 @@
+{
+  "key": "electronics",
+  "order": 19,
+  "name": "Электронщина",
+  "links": [
+    {
+      "name": "AlexGyver",
+      "url": "https://alexgyver.ru/",
+      "aliases": ["Алекс Гайвер", "электроника"]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Проза",
+  "order": 1,
+  "books": [
+    {
+      "title": "Превращение",
+      "author": "Франц Кафка",
+      "cover": "images/books/kafka-metamorphosis.webp",
+      "pages": [
+        {
+          "links": [
+            {
+              "title": "Аудиокнига. Читает Сергей Чонишвили",
+              "url": "https://www.youtube.com/watch?v=LxMHkt5m8A0"
+            }
+          ],
+          "materials": [
+            {
+              "title": "Лекция Леонида Немцева о «Превращении»",
+              "url": "https://www.youtube.com/watch?v=0sgft_QxIfQ&lc=UgzM8TxGfapfgH160FB4AaABAg"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

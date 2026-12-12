@@ -1,10 +1,27 @@
 <script setup lang="ts">
-import { ArrowUpRight, Folder } from 'lucide-vue-next'
+import { ArrowUpRight, ChevronDown, Folder } from 'lucide-vue-next'
 import type { LinkGroup } from '@/composables/useLinkDirectory'
 import LinkFavicon from './LinkFavicon.vue'
 
-defineProps<{ group: LinkGroup }>()
+const { group, previewLimit } = defineProps<{
+  group: LinkGroup
+  previewLimit: number | undefined
+}>()
 const { t } = useI18n()
+const expanded = shallowRef(false)
+const list = useTemplateRef('list')
+const links = computed(() =>
+  previewLimit && !expanded.value ? group.links.slice(0, previewLimit) : group.links
+)
+const remaining = computed(() => group.links.length - links.value.length)
+
+async function showMore(event: MouseEvent) {
+  const firstNewIndex = links.value.length
+  expanded.value = true
+  if (event.detail !== 0) return
+  await nextTick()
+  list.value?.querySelectorAll('a')[firstNewIndex]?.focus()
+}
 
 function domain(url: string) {
   return new URL(url).hostname.replace(/^www\./, '')
@@ -18,7 +35,7 @@ function linkLabel(link: LinkGroup['links'][number]) {
 <template>
   <section class="link-group" :aria-labelledby="'links-' + group.key">
     <header class="link-group__header">
-      <Folder :size="20" aria-hidden="true" />
+      <Folder :size="21" fill="currentColor" :stroke-width="1.5" aria-hidden="true" />
       <h2 :id="'links-' + group.key" class="link-group__title">{{ group.name }}</h2>
       <span
         class="link-group__count"
@@ -26,14 +43,15 @@ function linkLabel(link: LinkGroup['links'][number]) {
         >{{ group.links.length }}</span
       >
     </header>
-    <ul v-if="group.links.length" class="link-group__list">
-      <li v-for="link in group.links" :key="link.url" class="link-group__item">
+    <ul ref="list" class="link-group__list">
+      <li v-for="link in links" :key="link.url" class="link-group__item">
         <a
           :href="link.url"
           :aria-label="linkLabel(link)"
           target="_blank"
           rel="noopener noreferrer"
           class="link-group__link"
+          data-cursor-size="small"
         >
           <LinkFavicon :url="link.url" />
           <span class="link-group__name">{{ linkLabel(link) }}</span>
@@ -50,50 +68,66 @@ function linkLabel(link: LinkGroup['links'][number]) {
         </a>
       </li>
     </ul>
-    <p v-else class="link-group__soon">{{ t('links.soon') }}</p>
+    <button
+      v-if="remaining"
+      class="link-group__more"
+      type="button"
+      data-cursor-size="small"
+      @click="showMore"
+    >
+      {{ t('links.showMore', { count: remaining }) }}
+      <ChevronDown :size="17" aria-hidden="true" />
+    </button>
   </section>
 </template>
 
 <style scoped>
 .link-group {
-  --group-gutter: clamp(1rem, 1.4vw, 1.375rem);
+  --group-gutter: clamp(1rem, 1.35vw, 1.375rem);
 
   overflow: hidden;
   background: var(--surface);
-  border: 1px solid var(--accent);
+  border-radius: calc(var(--card-radius) * 0.65);
 }
 
 .link-group__header {
   display: flex;
   gap: 0.625rem;
   align-items: center;
+  min-height: 4.75rem;
   padding: 0.875rem var(--group-gutter);
-  color: var(--ink);
-  background: var(--accent-soft);
-  border-bottom: 1px solid var(--accent);
+  border-bottom: 1px dashed var(--sheet-rule);
 }
 
 .link-group__header svg {
   flex-shrink: 0;
+  color: var(--accent);
 }
 
 .link-group__title {
   margin: 0;
-  font-size: 1.125rem;
-  font-weight: 680;
-  line-height: 1.2;
-  color: var(--ink);
+  font-size: clamp(1.125rem, 1.45vw, 1.375rem);
+  font-weight: 720;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
 }
 
 .link-group__count {
-  padding: 0.125rem 0.375rem;
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 1.625rem;
+  min-height: 1.625rem;
+  padding: 0.125rem 0.5rem;
   margin-left: auto;
   font-family: var(--sheet-mono);
   font-size: 0.8125rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
-  border: 1px solid var(--line);
+  background: var(--accent-soft);
+  border-radius: 2rem;
 }
 
 .link-group__list,
@@ -109,13 +143,21 @@ function linkLabel(link: LinkGroup['links'][number]) {
 }
 
 .link-group__item + .link-group__item {
+  position: relative;
+}
+
+.link-group__item + .link-group__item::before {
+  position: absolute;
+  inset: 0 var(--group-gutter) auto;
+  pointer-events: none;
+  content: '';
   border-top: 1px dashed var(--line);
 }
 
 .link-group__link {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 0.125rem 0.5rem;
+  gap: 0.1875rem 0.6875rem;
   align-content: start;
   align-items: center;
   padding: 0.875rem var(--group-gutter);
@@ -144,7 +186,13 @@ function linkLabel(link: LinkGroup['links'][number]) {
 }
 
 .link-group__arrow {
+  color: var(--muted);
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+
+.link-group__link:is(:hover, :focus-visible) .link-group__arrow {
   color: var(--accent);
+  transform: translate(0.125rem, -0.125rem);
 }
 
 .link-group__domain,
@@ -160,12 +208,11 @@ function linkLabel(link: LinkGroup['links'][number]) {
   overflow-wrap: anywhere;
 }
 
-.link-group__description,
-.link-group__soon {
+.link-group__description {
   margin: 0.25rem 0 0;
   font-size: 0.875rem;
   line-height: 1.45;
-  color: var(--ink);
+  color: var(--muted);
 }
 
 .link-group__tags {
@@ -176,19 +223,41 @@ function linkLabel(link: LinkGroup['links'][number]) {
 }
 
 .link-group__tag {
-  padding: 0.0625rem 0.3125rem;
+  padding: 0.1875rem 0.375rem;
   font-family: var(--sheet-mono);
   font-size: 0.6875rem;
   font-weight: 550;
   line-height: 1.25;
   color: var(--muted);
   background: var(--surface-soft);
-  border: 1px solid var(--line);
+  border-radius: 0.375rem;
 }
 
-.link-group__soon {
-  padding: var(--group-gutter);
-  margin: 0;
-  color: var(--muted);
+.link-group__more {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% - 2 * var(--group-gutter));
+  min-height: 2.75rem;
+  margin: 0 auto var(--group-gutter);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  background: var(--surface-soft);
+  border: 0;
+  border-radius: var(--control-radius);
+  transition: background-color var(--motion-fast) ease;
+}
+
+.link-group__more:is(:hover, :focus-visible) {
+  background: var(--accent-soft);
+}
+
+@media (width < 62rem) {
+  .link-group__header {
+    min-height: 3.75rem;
+  }
 }
 </style>

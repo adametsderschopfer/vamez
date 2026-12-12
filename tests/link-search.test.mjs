@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { indexField, linkSearchScore, linkSearchTerms } from '../app/utils/linkSearch.ts'
+import { indexField, searchScore, searchTerms } from '../app/utils/search.ts'
 
 function score(query, ...fields) {
-  return linkSearchScore(
+  return searchScore(
     fields.map((text) => indexField(text, 0)),
-    linkSearchTerms(query)
+    searchTerms(query)
   )
 }
 
@@ -51,7 +51,7 @@ test('combines terms across fields and ignores punctuation in names and URLs', (
   assert.ok(Number.isFinite(score('шедевр B2B-AviasalesRU', url, 'шедевр')))
   assert.ok(Number.isFinite(score('https://b2b.aviasales.ru', url)))
   assert.equal(score('шедевр missing', url, 'шедевр'), Infinity)
-  assert.deepEqual(linkSearchTerms(' . / — '), [])
+  assert.deepEqual(searchTerms(' . / — '), [])
 })
 
 test('ranks literal matches first and limits fuzzy matches for short queries', () => {

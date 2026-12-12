@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown, X } from 'lucide-vue-next'
+import { ChevronDown, Folders, X } from 'lucide-vue-next'
 import type { LinkGroup } from '@/composables/useLinkDirectory'
 
 const selected = defineModel<string[]>({ required: true })
@@ -10,7 +10,7 @@ const menuId = useId()
 const root = useTemplateRef<HTMLElement>('root')
 const trigger = useTemplateRef<HTMLButtonElement>('trigger')
 const menu = useTemplateRef<HTMLElement>('menu')
-const visibleChips = computed(() => props.chips.slice(0, 2))
+const visibleChips = computed(() => props.chips.slice(0, 1))
 const extraCount = computed(() => props.chips.length - visibleChips.value.length)
 
 async function toggle() {
@@ -58,18 +58,6 @@ async function remove(key: string, index: number) {
     @focusout="closeOutside($event.relatedTarget)"
   >
     <div class="group-select__field">
-      <button
-        ref="trigger"
-        type="button"
-        class="group-select__trigger"
-        :aria-label="t('links.groups')"
-        :aria-expanded="open"
-        :aria-controls="open ? menuId : undefined"
-        @click="toggle"
-      >
-        <span v-if="!selected.length">{{ t('links.all') }}</span>
-        <ChevronDown class="group-select__chevron" :size="18" aria-hidden="true" />
-      </button>
       <div v-if="chips.length" class="group-select__chips">
         <button
           v-for="(group, index) in visibleChips"
@@ -97,6 +85,21 @@ async function remove(key: string, index: number) {
           +{{ extraCount }}
         </button>
       </div>
+      <button
+        ref="trigger"
+        type="button"
+        class="group-select__trigger"
+        :aria-label="t('links.groups')"
+        :aria-expanded="open"
+        :aria-controls="open ? menuId : undefined"
+        @click="toggle"
+      >
+        <template v-if="!selected.length">
+          <Folders :size="18" aria-hidden="true" />
+          {{ t('links.all') }}
+        </template>
+        <ChevronDown class="group-select__chevron" :size="18" aria-hidden="true" />
+      </button>
     </div>
     <div
       v-if="open"
@@ -131,38 +134,32 @@ async function remove(key: string, index: number) {
 }
 
 .group-select__field {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  align-items: center;
+  min-height: var(--directory-control-height);
+  background: var(--surface);
+  border-radius: 2rem;
 }
 
-.group-select__trigger,
-.group-select__chips {
-  grid-area: 1 / 1;
+.group-select__field:is(:hover, :focus-within) {
+  background: var(--accent-soft);
 }
 
 .group-select__trigger {
   display: flex;
+  flex: 1 0 2.75rem;
   gap: 0.5rem;
   align-items: center;
-  min-height: var(--directory-control-height);
+  align-self: stretch;
+  min-width: 2.75rem;
   padding: 0.5rem 0.875rem;
   font-size: 0.9375rem;
   font-weight: 550;
   color: var(--ink);
   cursor: pointer;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--control-radius);
-}
-
-.group-select__trigger:hover,
-.group-select__trigger[aria-expanded='true'] {
-  border-color: var(--accent);
-}
-
-.group-select__trigger:focus-visible {
-  outline: 2px solid var(--title-ink);
-  outline-offset: 2px;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
 }
 
 .group-select__chevron {
@@ -176,12 +173,10 @@ async function remove(key: string, index: number) {
 }
 
 .group-select__chips {
-  z-index: 1;
   display: flex;
   gap: 0.25rem;
-  place-self: center start;
   align-items: center;
-  max-width: calc(100% - 3rem);
+  min-width: 0;
   padding: 0.125rem;
   margin-inline-start: 0.375rem;
 }
@@ -190,7 +185,7 @@ async function remove(key: string, index: number) {
   display: inline-flex;
   align-items: center;
   min-width: 0;
-  min-height: 1.5rem;
+  min-height: 2rem;
   padding: 0.125rem 0.5rem;
   font-size: 0.75rem;
   font-weight: 550;
@@ -253,7 +248,7 @@ async function remove(key: string, index: number) {
   position: absolute;
   top: calc(100% + 0.375rem);
   z-index: 8;
-  width: 100%;
+  width: max(100%, min(19rem, 100vw - 3rem));
   max-height: min(24rem, 50dvh);
   padding: 0.375rem;
   overflow-y: auto;
@@ -261,7 +256,7 @@ async function remove(key: string, index: number) {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--control-radius);
-  box-shadow: 0.1875rem 0.1875rem 0 var(--line);
+  box-shadow: 0 0.75rem 2rem rgb(15 32 60 / 14%);
 }
 
 .group-select__option {
@@ -308,9 +303,9 @@ async function remove(key: string, index: number) {
   transform: rotate(45deg);
 }
 
-.group-select__checkbox:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.group-select__option:has(:focus-visible) {
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 @media (forced-colors: active) {

@@ -18,23 +18,22 @@ import { Link as ChainLink } from 'lucide-vue-next'
   display: none;
 }
 
-@media (min-width: 80rem) {
+@media (min-width: 62rem) {
   .link-drawing {
     --drawing-guide: color-mix(in srgb, var(--accent) 32%, transparent);
 
-    position: absolute;
-    inset: 0 0 0 25%;
     display: flex;
+    grid-column: 2 / -1;
     align-items: flex-start;
     justify-content: center;
-    padding-top: clamp(2rem, 5vw, 6rem);
+    padding-block: var(--directory-gap);
     overflow: clip;
     pointer-events: none;
   }
 
   .link-drawing__figure {
     position: relative;
-    width: clamp(16rem, 24vw, 28rem);
+    width: clamp(13rem, 21vw, 24rem);
     aspect-ratio: 1;
     background: linear-gradient(
       135deg,

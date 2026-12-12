@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import type { LinkGroup } from '@/composables/useLinkDirectory'
+import LinkBlueprintDrawing from './LinkBlueprintDrawing.vue'
 import LinkGroupCard from './LinkGroupCard.vue'
 
 const props = defineProps<{ groups: LinkGroup[] }>()
 const grid = useTemplateRef<HTMLElement>('grid')
 const columnCount = ref(4)
+const previewLimit = computed(() => (columnCount.value <= 2 ? 4 : undefined))
 let observer: ResizeObserver | undefined
 
 onMounted(() => {
@@ -23,10 +25,14 @@ const columns = computed(() => {
     groups: [] as LinkGroup[]
   }))
   // Estimate one row per heading, link and additional description.
-  const items = props.groups.map((group) => ({
-    group,
-    weight: 1 + group.links.length + group.links.filter((link) => link.description).length
-  }))
+  const items = props.groups.map((group) => {
+    const links = group.links.slice(0, previewLimit.value)
+    const more = links.length < group.links.length
+    return {
+      group,
+      weight: 1 + links.length + links.filter((link) => link.description).length + Number(more)
+    }
+  })
   if (columnCount.value > 1) items.sort((a, b) => b.weight - a.weight)
   for (const item of items) {
     const shortest = stacks.reduce((a, b) => (a.weight <= b.weight ? a : b))
@@ -40,8 +46,14 @@ const columns = computed(() => {
 <template>
   <div ref="grid" class="link-grid">
     <div v-for="(column, index) in columns" :key="index" class="link-grid__column">
-      <LinkGroupCard v-for="group in column.groups" :key="group.key" :group="group" />
+      <LinkGroupCard
+        v-for="group in column.groups"
+        :key="group.key"
+        :group="group"
+        :preview-limit="previewLimit"
+      />
     </div>
+    <LinkBlueprintDrawing />
   </div>
 </template>
 
@@ -65,6 +77,18 @@ const columns = computed(() => {
 @media (min-width: 48rem) {
   .link-grid {
     --columns: 2;
+  }
+}
+
+@media (min-width: 62rem) {
+  .link-grid {
+    --columns: 3;
+
+    grid-template-rows: auto 1fr;
+  }
+
+  .link-grid__column:first-child {
+    grid-row: 1 / 3;
   }
 }
 

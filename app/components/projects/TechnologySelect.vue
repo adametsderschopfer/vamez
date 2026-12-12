@@ -199,13 +199,17 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside))
   margin-bottom: 0.25rem;
   color: var(--ink);
   background: var(--surface-soft);
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 0.5rem;
 }
 
-.technology-select__option:focus-within,
 .technology-select__option:has(:checked) {
   background: var(--surface-soft);
+}
+
+.technology-select__search:focus,
+.technology-select__option:focus-within {
+  background: var(--accent-soft);
 }
 
 .technology-select__checkbox {

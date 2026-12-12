@@ -39,6 +39,7 @@
   --section-gap: clamp(3.5rem, 7vw, 6.25rem);
   --content-width: 1988px;
   --grid-gap: clamp(1rem, 2vw, 2rem);
+  --directory-spacing: clamp(1.25rem, 2vw, 2rem);
   --header-height: 4.75rem;
   --page-background: var(--page-bg);
   --card-surface: var(--surface);
@@ -135,8 +136,14 @@ a {
   text-underline-offset: 0.2em;
 }
 
-a:focus-visible,
-button:focus-visible {
+input:focus,
+:where(h1, h2, main, section, div)[tabindex='-1']:focus,
+a:not([href]):focus {
+  outline: none;
+}
+
+a[href]:focus-visible,
+button:enabled:focus-visible {
   outline: 2px solid var(--card-accent);
   outline-offset: 5px;
 }

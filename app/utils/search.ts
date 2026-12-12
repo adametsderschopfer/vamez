@@ -101,7 +101,7 @@ function queryTerm(raw: string) {
   return { literal, layouts: [...new Set(layouts)], latin: latinSpellings(literal) }
 }
 
-export function linkSearchTerms(query: string) {
+export function searchTerms(query: string) {
   const parts = query
     .normalize('NFKC')
     .toLowerCase()
@@ -158,7 +158,7 @@ function fieldScore(field: SearchField, { literal, layouts, latin }: SearchTerm)
   return Infinity
 }
 
-export function linkSearchScore(fields: SearchField[], terms: SearchTerm[]) {
+export function searchScore(fields: SearchField[], terms: SearchTerm[]) {
   let score = 0
   for (const term of terms) {
     let best = Infinity
@@ -169,4 +169,16 @@ export function linkSearchScore(fields: SearchField[], terms: SearchTerm[]) {
     score += best
   }
   return score
+}
+
+export function createSearchIndex<T>(items: T[], getFields: (item: T) => SearchField[]) {
+  const entries = items.map((item) => ({ item, fields: getFields(item) }))
+  return (terms: SearchTerm[]) => {
+    if (!terms.length) return items
+    return entries
+      .map(({ item, fields }) => ({ item, score: searchScore(fields, terms) }))
+      .filter(({ score }) => Number.isFinite(score))
+      .sort((a, b) => a.score - b.score)
+      .map(({ item }) => item)
+  }
 }

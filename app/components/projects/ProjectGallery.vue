@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import DirectoryHeader from '@/components/DirectoryHeader.vue'
+import DirectoryNoMatches from '@/components/DirectoryNoMatches.vue'
+import { createSearchIndex, indexField, searchTerms } from '@/utils/search'
 import CompanyRail from './CompanyRail.vue'
 import ProjectFilters from './ProjectFilters.vue'
 import ProjectCard from './ProjectCard.vue'
@@ -18,11 +21,27 @@ const technologies = computed(() =>
     )
   ].sort()
 )
+const query = shallowRef('')
+const header = useTemplateRef('header')
+const index = computed(() =>
+  (companies.value ?? []).map((company) => {
+    const name = indexField(company.name, 0)
+    const search = createSearchIndex(company.projects, (project) => [
+      indexField(project.title, 0),
+      name,
+      ...(project.stack ?? []).map((technology) => indexField(technology, 1)),
+      indexField(project.label ?? '', 1),
+      indexField(project.description, 2)
+    ])
+    return { company, search }
+  })
+)
+const terms = computed(() => searchTerms(query.value))
 const filtered = computed(() =>
-  (companies.value ?? [])
-    .map((company) => ({
+  index.value
+    .map(({ company, search }) => ({
       ...company,
-      projects: company.projects.filter((project) => {
+      projects: search(terms.value).filter((project) => {
         const app =
           project.preview?.kind === 'app' ||
           project.stack?.some((item) =>
@@ -46,10 +65,12 @@ const { active, navigate } = useCompanyScroll(root, () =>
 </script>
 
 <template>
-  <div class="project-gallery">
+  <section class="project-gallery site-container" aria-labelledby="portfolio-title">
+    <DirectoryHeader ref="header" v-model="query" section="portfolio" />
     <ProjectFilters
       v-model:kind="kind"
       v-model:selected-technologies="selectedTechnologies"
+      class="project-gallery__filters"
       :technologies="technologies"
       :count="count"
     />
@@ -75,8 +96,13 @@ const { active, navigate } = useCompanyScroll(root, () =>
         </section>
       </div>
     </div>
+    <DirectoryNoMatches
+      v-else-if="terms.length"
+      :message="t('portfolio.noMatches')"
+      @reset="header?.resetSearch()"
+    />
     <p v-else class="project-gallery__empty">{{ t('portfolio.empty') }}</p>
-  </div>
+  </section>
 </template>
 
 <style scoped>
@@ -87,6 +113,10 @@ const { active, navigate } = useCompanyScroll(root, () =>
   --company-picker-space: 0.5rem;
 
   padding-bottom: var(--company-group-gap);
+}
+
+.project-gallery__filters {
+  margin-top: var(--directory-spacing);
 }
 
 .project-gallery__layout {

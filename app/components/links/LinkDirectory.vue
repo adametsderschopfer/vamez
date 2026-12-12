@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Search } from 'lucide-vue-next'
-import LinkBlueprintDrawing from './LinkBlueprintDrawing.vue'
+import { Link2 } from 'lucide-vue-next'
+import DirectoryHeader from '@/components/DirectoryHeader.vue'
 import LinkGroupGrid from './LinkGroupGrid.vue'
 import LinkGroupSelect from './LinkGroupSelect.vue'
 
@@ -11,174 +11,160 @@ const { data: groups, error } = await useAsyncData(
   { transform: (groups) => groups.filter((group) => group.links.length > 0) }
 )
 if (error.value) throw createError(error.value)
-const { query, selectedKeys, selectedGroups, visibleGroups, reset } = useLinkDirectory(groups)
-const searchInput = useTemplateRef<HTMLInputElement>('searchInput')
+const { query, selectedKeys, selectedGroups, visibleGroups } = useLinkDirectory(groups)
+const header = useTemplateRef('header')
+const count = computed(() =>
+  visibleGroups.value.reduce((sum, group) => sum + group.links.length, 0)
+)
 
 function resetSearch() {
-  reset()
-  searchInput.value?.focus()
+  selectedKeys.value = []
+  header.value?.resetSearch()
 }
 </script>
 
 <template>
   <section class="directory site-container" aria-labelledby="links-title">
-    <div class="directory__toolbar">
-      <h1 id="links-title" class="directory__title">{{ t('links.title') }}</h1>
-      <LinkGroupSelect v-model="selectedKeys" :groups="groups ?? []" :chips="selectedGroups" />
-      <label class="directory__search">
-        <Search :size="20" aria-hidden="true" />
-        <input
-          ref="searchInput"
-          v-model="query"
-          type="search"
-          :aria-label="t('links.search')"
-          :placeholder="t('links.searchPlaceholder')"
-        />
-      </label>
+    <DirectoryHeader ref="header" v-model="query" section="links" />
+    <div class="directory__sheet">
+      <div class="directory__toolbar">
+        <LinkGroupSelect v-model="selectedKeys" :groups="groups ?? []" :chips="selectedGroups" />
+        <span class="directory__ruler" aria-hidden="true" />
+        <span class="directory__count" role="status">
+          <Link2 :size="18" aria-hidden="true" />
+          {{ t('links.count', { count }) }}
+        </span>
+      </div>
+      <LinkGroupGrid v-if="visibleGroups.length" :groups="visibleGroups" />
+      <div v-else-if="groups?.length" class="directory__empty">
+        <h2 role="status">{{ t('links.noMatches') }}</h2>
+        <button type="button" class="site-button site-button--secondary" @click="resetSearch">
+          {{ t('links.reset') }}
+        </button>
+      </div>
+      <p v-else class="directory__empty">{{ t('links.soon') }}</p>
     </div>
-
-    <div v-if="visibleGroups.length" class="directory__body">
-      <LinkGroupGrid :groups="visibleGroups" />
-      <LinkBlueprintDrawing v-if="visibleGroups.length === 1 && !query.trim()" />
-    </div>
-    <div v-else-if="groups?.length" class="directory__empty">
-      <h2>{{ t('links.noMatches') }}</h2>
-      <button type="button" class="directory__reset" @click="resetSearch">
-        {{ t('links.reset') }}
-      </button>
-    </div>
-    <p v-else class="directory__empty">{{ t('links.soon') }}</p>
   </section>
 </template>
 
 <style scoped>
 .directory {
-  --directory-gap: clamp(0.875rem, 1.4vw, 1.5rem);
-  --directory-control-height: 3rem;
-  --title-ink: #f8fbff;
-  --title-grid: rgb(225 239 255 / 8%);
-  --title-field: light-dark(#1d4993, #153b65);
-
-  padding-block: 0.5rem clamp(2rem, 4vw, 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--directory-spacing);
+  padding-block-end: var(--section-gap);
 }
 
-.directory__title {
-  margin: 0;
-  font-size: clamp(2.25rem, 3.75vw, 3.75rem);
-  font-weight: 750;
-  line-height: 1.05;
-  color: var(--title-ink);
-  letter-spacing: -0.055em;
-  text-box: trim-both cap alphabetic;
+.directory__sheet {
+  --directory-gap: clamp(1rem, 1.4vw, 1.5rem);
+  --directory-control-height: 2.875rem;
+  --sheet-paper: light-dark(#edf4ff, #102845);
+  --sheet-step: 1.25rem;
+  --sheet-module: calc(4 * var(--sheet-step));
+  --sheet-rule: color-mix(in srgb, var(--accent) 15%, transparent);
+  --sheet-hairline: color-mix(in srgb, var(--accent) 6%, transparent);
+  --sheet-mark: color-mix(in srgb, var(--accent) 48%, transparent);
+  --sheet-mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  position: relative;
+  padding: clamp(1rem, 2vw, 2.5rem);
+  background: var(--sheet-paper);
+  border-radius: var(--card-radius);
+  isolation: isolate;
 }
 
-.directory__search {
-  display: flex;
-  gap: 0.625rem;
-  align-items: center;
-  min-width: 0;
-  min-height: var(--directory-control-height);
-  padding-inline: 0.875rem;
-  color: var(--muted);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--control-radius);
-}
+.directory__sheet::before {
+  --grid-fade:
+    transparent, #000 var(--sheet-step), #000 calc(100% - var(--sheet-step)), transparent;
 
-.directory__search:focus-within {
-  outline: 2px solid var(--title-ink);
-  outline-offset: 2px;
-  border-color: var(--accent);
-}
-
-.directory__search input {
-  flex: 1;
-  align-self: stretch;
-  min-width: 0;
-  padding: 0;
-  font-size: 0.9375rem;
-  color: var(--ink);
-  outline: none;
-  background: transparent;
-  border: 0;
-}
-
-.directory__search input::placeholder {
-  color: var(--muted);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: '';
+  background-image:
+    linear-gradient(to right, var(--sheet-rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--sheet-rule) 1px, transparent 1px),
+    linear-gradient(to right, var(--sheet-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--sheet-hairline) 1px, transparent 1px);
+  background-size:
+    var(--sheet-module) var(--sheet-module),
+    var(--sheet-module) var(--sheet-module),
+    var(--sheet-step) var(--sheet-step),
+    var(--sheet-step) var(--sheet-step);
+  border-radius: inherit;
+  mask-image:
+    linear-gradient(to right, var(--grid-fade)), linear-gradient(to bottom, var(--grid-fade));
+  mask-composite: intersect;
 }
 
 .directory__toolbar {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(max-content, 1fr) clamp(11rem, 14vw, 17rem) clamp(
-      17rem,
-      21vw,
-      26rem
-    );
+  grid-template-columns: minmax(0, 19rem) 1fr auto;
   gap: var(--directory-gap);
   align-items: center;
-  padding: clamp(1.125rem, 2vw, 2rem) var(--directory-gap);
-  margin-bottom: var(--sheet-step);
-  background-color: var(--title-field);
-  background-image:
-    linear-gradient(to right, var(--title-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--title-grid) 1px, transparent 1px);
-  background-size: var(--sheet-step) var(--sheet-step);
-  border: 1px solid var(--accent);
+  margin-bottom: var(--directory-gap);
 }
 
-.directory__toolbar::after {
-  position: absolute;
-  inset: auto 0 0;
-  height: 0.25rem;
-  pointer-events: none;
-  content: '';
-  background: repeating-linear-gradient(
-    to right,
-    rgb(255 255 255 / 45%) 0 1px,
-    transparent 1px var(--sheet-step)
-  );
+.directory__ruler {
+  height: 1rem;
+  color: var(--sheet-mark);
+  background:
+    repeating-linear-gradient(to right, currentcolor 0 1px, transparent 1px var(--sheet-module)),
+    repeating-linear-gradient(to right, currentcolor 0 1px, transparent 1px var(--sheet-step))
+      bottom / 100% 60%,
+    repeating-linear-gradient(
+        to right,
+        currentcolor 0 1px,
+        transparent 1px calc(var(--sheet-step) / 4)
+      )
+      bottom / 100% 30%;
+  background-repeat: no-repeat;
+  border-inline-end: 1px solid;
+  border-bottom: 1px solid;
 }
 
-.directory__body {
-  position: relative;
+.directory__count {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  white-space: nowrap;
 }
 
 .directory__empty {
   padding: var(--grid-gap);
+  margin: 0;
   text-align: center;
   background: var(--surface);
-  border: 1px dashed var(--accent);
-  border-radius: var(--control-radius);
+  border-radius: calc(var(--card-radius) * 0.65);
 }
 
 .directory__empty h2 {
-  margin: 0 0 0.75rem;
+  margin: 0 0 1rem;
 }
 
-.directory__reset {
-  padding: 0.5rem;
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: underline;
-  cursor: pointer;
-  background: transparent;
-  border: 0;
-}
+@media (max-width: 36rem) {
+  .directory__sheet {
+    --directory-gap: 0.75rem;
 
-@media (max-width: 56rem) {
-  .directory__toolbar {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    padding: var(--directory-gap);
+    margin-inline: calc(var(--page-gutter) * -0.5);
   }
 
-  .directory__title {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 600px) {
   .directory__toolbar {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .directory__ruler {
+    display: none;
+  }
+
+  .directory__count {
+    font-size: 0.8125rem;
   }
 }
 </style>

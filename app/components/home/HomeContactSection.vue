@@ -2,7 +2,6 @@
 import contactEnvelope from '@/assets/images/contact-envelope.webp'
 import { vScrollReveal } from '@/directives/scrollReveal'
 import HomeContactCard from './HomeContactCard.vue'
-import HomeSocialLinks from './HomeSocialLinks.vue'
 
 const { t } = useI18n()
 </script>
@@ -33,7 +32,7 @@ const { t } = useI18n()
         decoding="async"
       />
     </section>
-    <HomeSocialLinks />
+    <slot />
   </div>
 </template>
 
