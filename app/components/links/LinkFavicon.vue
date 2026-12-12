@@ -1,8 +1,17 @@
 <script setup lang="ts">
 const props = defineProps<{ url: string }>()
+const icons = import.meta.glob<string>('@/assets/link-icons/*.{svg,webp}', {
+  eager: true,
+  query: '?url',
+  import: 'default'
+})
+const domain = computed(() => new URL(props.url).hostname)
 const src = computed(() => {
-  const host = new URL(props.url).hostname
-  return `https://favicon.yandex.net/favicon/v2/${encodeURIComponent(host)}?size=32`
+  const host = domain.value
+  const local = Object.entries(icons).find(
+    ([path]) => path.endsWith('/' + host + '.svg') || path.endsWith('/' + host + '.webp')
+  )
+  return local?.[1] ?? `https://favicon.yandex.net/favicon/v2/${encodeURIComponent(host)}?size=32`
 })
 const image = useTemplateRef<HTMLImageElement>('image')
 const unavailable = ref(false)
@@ -14,13 +23,22 @@ function checkImage() {
   }
 }
 
+watch(src, () => {
+  unavailable.value = false
+})
 onMounted(checkImage)
 </script>
 
 <template>
-  <span class="link-favicon" :class="{ 'link-favicon--empty': unavailable }" aria-hidden="true">
+  <span class="link-favicon" aria-hidden="true">
+    <span v-if="unavailable">{{
+      domain
+        .replace(/^www\./, '')
+        .charAt(0)
+        .toUpperCase()
+    }}</span>
     <img
-      v-if="!unavailable"
+      v-else
       ref="image"
       class="link-favicon__image"
       :src="src"
@@ -49,12 +67,6 @@ onMounted(checkImage)
   background-color: var(--favicon-surface);
   border: 1px solid var(--line);
   border-radius: 0.375rem;
-}
-
-.link-favicon--empty {
-  background-color: transparent;
-  border-color: var(--muted);
-  border-style: dashed;
 }
 
 .link-favicon__image {
