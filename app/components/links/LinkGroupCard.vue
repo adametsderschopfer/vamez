@@ -5,22 +5,47 @@ import LinkFavicon from './LinkFavicon.vue'
 
 const { group, previewLimit } = defineProps<{
   group: LinkGroup
-  previewLimit: number | undefined
+  previewLimit: number
 }>()
 const { t } = useI18n()
-const expanded = shallowRef(false)
-const list = useTemplateRef('list')
-const links = computed(() =>
-  previewLimit && !expanded.value ? group.links.slice(0, previewLimit) : group.links
+const batchSize = 10
+const shownCount = shallowRef(0)
+const card = useTemplateRef('card')
+const links = computed(() => group.links.slice(0, Math.max(previewLimit, shownCount.value)))
+const nextCount = computed(() => Math.min(batchSize, group.links.length - links.value.length))
+let expansion: Animation | undefined
+
+watch(
+  () => group.links,
+  () => {
+    expansion?.cancel()
+    shownCount.value = 0
+  }
 )
-const remaining = computed(() => group.links.length - links.value.length)
 
 async function showMore(event: MouseEvent) {
+  const element = card.value
+  if (!element) return
+
   const firstNewIndex = links.value.length
-  expanded.value = true
-  if (event.detail !== 0) return
+  const startHeight = element.offsetHeight
+  expansion?.cancel()
+  shownCount.value = firstNewIndex + nextCount.value
   await nextTick()
-  list.value?.querySelectorAll('a')[firstNewIndex]?.focus()
+
+  if (event.detail === 0) {
+    element.querySelectorAll('a')[firstNewIndex]?.focus()
+    return
+  }
+
+  const style = getComputedStyle(element)
+  const time = style.getPropertyValue('--motion-state').trim()
+  const duration = parseFloat(time) * (time.endsWith('ms') ? 1 : 1000)
+  if (!duration) return
+  expansion = element.animate(
+    { height: [`${startHeight}px`, `${element.offsetHeight}px`] },
+    { duration, easing: style.getPropertyValue('--ease-out') }
+  )
 }
 
 function domain(url: string) {
@@ -33,7 +58,7 @@ function linkLabel(link: LinkGroup['links'][number]) {
 </script>
 
 <template>
-  <section class="link-group" :aria-labelledby="'links-' + group.key">
+  <section ref="card" class="link-group" :aria-labelledby="'links-' + group.key">
     <header class="link-group__header">
       <Folder :size="21" fill="currentColor" :stroke-width="1.5" aria-hidden="true" />
       <h2 :id="'links-' + group.key" class="link-group__title">{{ group.name }}</h2>
@@ -43,7 +68,7 @@ function linkLabel(link: LinkGroup['links'][number]) {
         >{{ group.links.length }}</span
       >
     </header>
-    <ul ref="list" class="link-group__list">
+    <ul class="link-group__list">
       <li v-for="link in links" :key="link.url" class="link-group__item">
         <a
           :href="link.url"
@@ -69,13 +94,13 @@ function linkLabel(link: LinkGroup['links'][number]) {
       </li>
     </ul>
     <button
-      v-if="remaining"
+      v-if="nextCount"
       class="link-group__more"
       type="button"
       data-cursor-size="small"
       @click="showMore"
     >
-      {{ t('links.showMore', { count: remaining }) }}
+      {{ t('links.showMore', { count: nextCount }) }}
       <ChevronDown :size="17" aria-hidden="true" />
     </button>
   </section>
@@ -85,6 +110,8 @@ function linkLabel(link: LinkGroup['links'][number]) {
 .link-group {
   --group-gutter: clamp(1rem, 1.35vw, 1.375rem);
 
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   overflow: hidden;
   background: var(--surface);
   border-radius: calc(var(--card-radius) * 0.65);
@@ -135,6 +162,10 @@ function linkLabel(link: LinkGroup['links'][number]) {
   padding: 0;
   margin: 0;
   list-style: none;
+}
+
+.link-group__list {
+  overflow: clip;
 }
 
 .link-group__item {
@@ -235,6 +266,7 @@ function linkLabel(link: LinkGroup['links'][number]) {
 
 .link-group__more {
   display: flex;
+  overflow-anchor: none;
   gap: 0.375rem;
   align-items: center;
   justify-content: center;
