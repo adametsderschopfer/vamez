@@ -272,7 +272,7 @@ function linkLabel(link: LinkGroup['links'][number]) {
   justify-content: center;
   width: calc(100% - 2 * var(--group-gutter));
   min-height: 2.75rem;
-  margin: 0 auto var(--group-gutter);
+  margin: calc(var(--group-gutter) / 2) auto var(--group-gutter);
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--accent);

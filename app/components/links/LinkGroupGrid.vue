@@ -6,7 +6,7 @@ import LinkGroupCard from './LinkGroupCard.vue'
 const props = defineProps<{ groups: LinkGroup[] }>()
 const grid = useTemplateRef<HTMLElement>('grid')
 const columnCount = ref(4)
-const previewLimit = computed(() => (columnCount.value <= 2 ? 4 : 12))
+const previewLimit = computed(() => (columnCount.value <= 2 ? 4 : 8))
 let observer: ResizeObserver | undefined
 
 onMounted(() => {
