@@ -5,26 +5,25 @@ import ProjectCard from './ProjectCard.vue'
 
 const { projects } = defineProps<{ projects: ProjectSummary[] }>()
 const { t } = useI18n()
-const batchSize = 4
-const limit = shallowRef(batchSize)
+const previewLimit = 4
+const expanded = shallowRef(false)
 const grid = useTemplateRef('grid')
-const visible = computed(() => projects.slice(0, limit.value))
-const nextCount = computed(() => Math.min(batchSize, projects.length - visible.value.length))
+const visible = computed(() => (expanded.value ? projects : projects.slice(0, previewLimit)))
+const hiddenCount = computed(() => projects.length - visible.value.length)
 
 watch(
   () => projects,
   () => {
-    limit.value = batchSize
+    expanded.value = false
   }
 )
 
 async function showMore(event: MouseEvent) {
-  const firstNewIndex = visible.value.length
-  limit.value += batchSize
+  expanded.value = true
   if (event.detail !== 0) return
 
   await nextTick()
-  const item = grid.value?.children[firstNewIndex]
+  const item = grid.value?.children[previewLimit]
   if (item instanceof HTMLElement) (item.querySelector('a') ?? item).focus()
 }
 </script>
@@ -36,13 +35,13 @@ async function showMore(event: MouseEvent) {
     </li>
   </ul>
   <button
-    v-if="nextCount"
+    v-if="hiddenCount"
     type="button"
     class="company-projects__more site-button site-button--secondary"
     data-cursor-size="small"
     @click="showMore"
   >
-    {{ t('portfolio.showMore', { count: nextCount }) }}
+    {{ t('portfolio.showMore', { count: hiddenCount }) }}
     <ChevronDown :size="18" aria-hidden="true" />
   </button>
 </template>
