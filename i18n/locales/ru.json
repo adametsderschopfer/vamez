@@ -227,6 +227,7 @@
     "role": "Роль",
     "back": "На главную",
     "count": "Проектов: {count}",
+    "showMore": "Показать ещё · {count}",
     "empty": "По этим фильтрам проектов нет.",
     "technology": "Все технологии",
     "selectedTechnologies": "Технологии · {count}",

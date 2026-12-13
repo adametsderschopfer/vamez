@@ -4,7 +4,7 @@ import DirectoryNoMatches from '@/components/DirectoryNoMatches.vue'
 import { createSearchIndex, indexField, searchTerms } from '@/utils/search'
 import CompanyRail from './CompanyRail.vue'
 import ProjectFilters from './ProjectFilters.vue'
-import ProjectCard from './ProjectCard.vue'
+import CompanyProjectGrid from './CompanyProjectGrid.vue'
 
 const { t } = useI18n()
 const { data: companies, error } = await useWorkCases()
@@ -88,11 +88,7 @@ const { active, navigate } = useCompanyScroll(root, () =>
           <h2 :id="`company-${company.key}`" class="project-gallery__company">
             {{ company.name }} <span>{{ company.projects.length }}</span>
           </h2>
-          <ul class="project-gallery__grid">
-            <li v-for="project in company.projects" :key="project.key">
-              <ProjectCard :project="project" />
-            </li>
-          </ul>
+          <CompanyProjectGrid :projects="company.projects" />
         </section>
       </div>
     </div>
@@ -158,26 +154,11 @@ const { active, navigate } = useCompanyScroll(root, () =>
   border-radius: 2rem;
 }
 
-.project-gallery__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gallery-gap);
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
 .project-gallery__empty {
   padding: 3rem 1rem;
   text-align: center;
   background: var(--surface-soft);
   border-radius: var(--card-radius);
-}
-
-@media (min-width: 1280px) {
-  .project-gallery__grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 799px) {
@@ -188,12 +169,6 @@ const { active, navigate } = useCompanyScroll(root, () =>
 
   .project-gallery__group {
     scroll-margin-top: calc(var(--company-picker-height) + 3 * var(--company-picker-space));
-  }
-}
-
-@media (max-width: 600px) {
-  .project-gallery__grid {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

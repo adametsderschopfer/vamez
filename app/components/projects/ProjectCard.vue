@@ -1,21 +1,8 @@
 <script setup lang="ts">
 import { ArrowUpRight, Sparkles } from 'lucide-vue-next'
-import type { WorkProject } from '@/types/workCases'
+import type { ProjectSummary } from '@/types/workCases'
 import HomeProjectPreview from '@/components/home/HomeProjectPreview.vue'
 import ProjectCardFrame from './ProjectCardFrame.vue'
-
-type ProjectSummary = Pick<
-  WorkProject,
-  | 'key'
-  | 'company'
-  | 'title'
-  | 'description'
-  | 'preview'
-  | 'logo'
-  | 'label'
-  | 'url'
-  | 'isPlaceholder'
->
 
 defineProps<{ project: ProjectSummary; showWebsite?: boolean }>()
 const { t } = useI18n()
