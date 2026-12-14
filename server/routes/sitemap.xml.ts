@@ -1,5 +1,6 @@
 import { defineEventHandler, setHeader } from 'h3'
 import { queryCollection } from '@nuxt/content/server'
+import { sitemapPaths } from '../../shared/sitemap'
 
 function escapeXml(value: string): string {
   return value
@@ -17,17 +18,7 @@ export default defineEventHandler(async (event) => {
     .select('path')
     .order('path', 'ASC')
     .all()
-  const paths = [
-    '/',
-    '/projects',
-    '/personal-projects',
-    '/articles',
-    ...articles.map(({ path }) => path),
-    '/links',
-    '/books',
-    '/legal',
-    '/privacy'
-  ]
+  const paths = [...sitemapPaths, ...articles.map(({ path }) => path)]
 
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +

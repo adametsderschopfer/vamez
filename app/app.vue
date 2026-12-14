@@ -29,6 +29,8 @@ const pageMeta = computed(() => {
       }
     case 'article':
       return { title: 'articles.seoTitle', description: 'articles.description', type: 'WebPage' }
+    case 'sitemap':
+      return { title: 'sitemap.title', description: 'sitemap.description', type: 'CollectionPage' }
     case 'links':
       return { title: 'links.title', description: 'links.description', type: 'CollectionPage' }
     case 'books':

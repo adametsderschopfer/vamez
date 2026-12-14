@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url'
+import { sitemapPaths } from './shared/sitemap'
 import webpImages from './tools/webp-module'
 
 const appBaseURL = (process.env.NUXT_APP_BASE_URL || '/').replace(/\/?$/, '/')
@@ -25,17 +26,7 @@ export default defineNuxtConfig({
     prerender: {
       concurrency: 10,
       crawlLinks: true,
-      routes: [
-        '/',
-        '/projects',
-        '/personal-projects',
-        '/articles',
-        '/links',
-        '/books',
-        '/legal',
-        '/privacy',
-        '/sitemap.xml'
-      ]
+      routes: [...sitemapPaths, '/sitemap.xml']
     }
   },
   routeRules: {

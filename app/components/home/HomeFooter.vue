@@ -31,6 +31,9 @@ const year = new Date().getFullYear()
     <div class="home-footer__meta">
       <span>© {{ year }} · {{ t('footer.rightsReserved') }}</span>
       <div class="home-footer__links">
+        <NuxtLink class="home-footer__link" to="/sitemap">
+          {{ t('sitemap.title') }}
+        </NuxtLink>
         <NuxtLink class="home-footer__link" to="/legal">
           {{ t('home.legal.title') }}
         </NuxtLink>
