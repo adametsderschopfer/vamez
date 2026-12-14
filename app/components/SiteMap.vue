@@ -48,7 +48,7 @@ const sections = computed(() =>
 
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding-block: 1rem var(--section-gap);
+  padding-block: 0.5rem var(--section-gap);
 }
 
 .site-map__title {
@@ -56,10 +56,10 @@ const sections = computed(() =>
   grid-column: 1 / -1;
   justify-self: center;
   margin: 0 0 var(--branch);
-  font-size: var(--section-title-size);
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
   font-weight: 750;
-  line-height: 1.1;
-  letter-spacing: -0.045em;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
 }
 
 .site-map__title::after {
