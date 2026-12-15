@@ -1,0 +1,23 @@
+{
+  "key": "inspiring-sites",
+  "order": 21,
+  "name": "Сайты, которые меня вдохновляют",
+  "links": [
+    {
+      "name": "Skillspace",
+      "url": "https://skillspace.ru/"
+    },
+    {
+      "url": "https://b2b.aviasales.ru/",
+      "tags": ["шедевр"]
+    },
+    {
+      "name": "PRISM Live Studio",
+      "url": "https://prismlive.com/"
+    },
+    {
+      "name": "AppBusters",
+      "url": "https://appbusters.io/"
+    }
+  ]
+}

@@ -6,6 +6,11 @@
     {
       "name": "Streamline",
       "url": "https://www.streamlinehq.com/"
+    },
+    {
+      "name": "SVGR Playground",
+      "url": "https://react-svgr.com/playground/",
+      "description": "Преобразует SVG-иконки в компоненты React Native."
     }
   ]
 }

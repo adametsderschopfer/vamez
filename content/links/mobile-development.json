@@ -1,0 +1,12 @@
+{
+  "key": "mobile-development",
+  "order": 22,
+  "name": "Мобильная разработка",
+  "links": [
+    {
+      "name": "React Native Upgrade Helper",
+      "url": "https://react-native-community.github.io/upgrade-helper/",
+      "description": "Показывает, какие файлы проекта нужно изменить для обновления React Native."
+    }
+  ]
+}
