@@ -1,0 +1,11 @@
+{
+  "key": "ui-kit-web",
+  "order": 23,
+  "name": "UI Kit – Web",
+  "links": [
+    {
+      "name": "Angular Material",
+      "url": "https://material.angular.dev/"
+    }
+  ]
+}
