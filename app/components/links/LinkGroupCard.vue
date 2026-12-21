@@ -86,7 +86,16 @@ function linkLabel(link: LinkGroup['links'][number]) {
             {{ link.description }}
           </p>
           <ul v-if="link.tags?.length" class="link-group__tags">
-            <li v-for="tag in link.tags" :key="tag" class="link-group__tag">
+            <li
+              v-for="tag in link.tags"
+              :key="tag"
+              class="link-group__tag"
+              :class="{
+                'link-group__tag--angular': tag === 'Angular',
+                'link-group__tag--react': tag === 'React',
+                'link-group__tag--vue': tag === 'Vue'
+              }"
+            >
               {{ tag }}
             </li>
           </ul>
@@ -262,6 +271,27 @@ function linkLabel(link: LinkGroup['links'][number]) {
   color: var(--muted);
   background: var(--surface-soft);
   border-radius: 0.375rem;
+}
+
+.link-group__tag--angular {
+  --angular-red: #c3002f;
+
+  color: white;
+  background: var(--angular-red);
+}
+
+.link-group__tag--react {
+  --react-blue: #61dafb;
+
+  color: #082f49;
+  background: var(--react-blue);
+}
+
+.link-group__tag--vue {
+  --vue-green: #42b883;
+
+  color: #06291f;
+  background: var(--vue-green);
 }
 
 .link-group__more {

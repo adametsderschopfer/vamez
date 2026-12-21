@@ -5,7 +5,38 @@
   "links": [
     {
       "name": "Angular Material",
-      "url": "https://material.angular.dev/"
+      "url": "https://material.angular.dev/",
+      "tags": ["Angular"]
+    },
+    {
+      "name": "Taiga UI",
+      "url": "https://taiga-ui.dev/",
+      "tags": ["Angular"]
+    },
+    {
+      "name": "HeroUI",
+      "url": "https://heroui.com/",
+      "tags": ["React"]
+    },
+    {
+      "name": "Reka UI",
+      "url": "https://reka-ui.com/",
+      "tags": ["Vue"]
+    },
+    {
+      "name": "PrimeNG",
+      "url": "https://primeng.dev/",
+      "tags": ["Angular"]
+    },
+    {
+      "name": "NG-ZORRO",
+      "url": "https://ng.ant.design/",
+      "tags": ["Angular"]
+    },
+    {
+      "name": "Spartan",
+      "url": "https://www.spartan.ng/",
+      "tags": ["Angular"]
     }
   ]
 }
