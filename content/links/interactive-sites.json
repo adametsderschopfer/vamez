@@ -1,0 +1,13 @@
+{
+  "key": "interactive-sites",
+  "order": 24,
+  "name": "Интерактивные сайты",
+  "links": [
+    {
+      "name": "git.gp",
+      "url": "https://www.git.gp/",
+      "description": "Сайт превращает вашу активность на GitHub в гоночный маршрут.",
+      "tags": ["игра"]
+    }
+  ]
+}
