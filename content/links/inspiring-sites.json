@@ -1,7 +1,7 @@
 {
   "key": "inspiring-sites",
   "order": 21,
-  "name": "Сайты, которые меня вдохновляют",
+  "name": "Красивый дизайн сайтов",
   "links": [
     {
       "name": "Skillspace",
@@ -22,6 +22,10 @@
     {
       "name": "Академия Авторов",
       "url": "https://creatoracademy.ru/"
+    },
+    {
+      "name": "Zarub",
+      "url": "https://zarub.io/"
     }
   ]
 }
