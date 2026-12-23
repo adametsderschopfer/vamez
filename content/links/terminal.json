@@ -1,0 +1,12 @@
+{
+  "key": "terminal",
+  "order": 26,
+  "name": "Все для терминала",
+  "links": [
+    {
+      "name": "CLI Kit",
+      "url": "https://github.com/benjilx/cli-kit",
+      "description": "Индикаторы загрузки и шкалы прогресса из текстовых символов для терминала."
+    }
+  ]
+}
