@@ -1,0 +1,12 @@
+{
+  "key": "activators",
+  "order": 25,
+  "name": "Активаторы",
+  "links": [
+    {
+      "name": "Massgrave",
+      "url": "https://massgrave.dev/",
+      "description": "Активация Windows и продуктов Microsoft."
+    }
+  ]
+}
