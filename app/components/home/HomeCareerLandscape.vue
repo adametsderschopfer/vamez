@@ -211,8 +211,9 @@ function formatMonth(month: string) {
 }
 
 .career-landscape__stage:first-child .career-landscape__panel {
+  --panel-offset: 0%;
+
   left: 0;
-  translate: 0;
 }
 
 .career-landscape__stage:nth-child(2) {
@@ -314,9 +315,8 @@ function formatMonth(month: string) {
   color: var(--on-accent);
   pointer-events: none;
   opacity: 0;
-  transform: scale(0.94);
+  transform: translateX(var(--panel-offset, -50%)) scale(var(--panel-scale, 0.94));
   transform-origin: center var(--pivot);
-  translate: -50%;
   transition:
     opacity var(--motion-fast) ease,
     transform var(--motion-state) var(--ease-out),
@@ -360,10 +360,11 @@ function formatMonth(month: string) {
 }
 
 .career-landscape__stage--active .career-landscape__panel {
+  --panel-scale: 1;
+
   visibility: visible;
   pointer-events: auto;
   opacity: 1;
-  transform: none;
   transition-delay: 0s;
 }
 
@@ -400,9 +401,10 @@ function formatMonth(month: string) {
 
 @container (width > 60rem) and (width < 78rem) {
   .career-landscape__stage:last-child .career-landscape__panel {
+    --panel-offset: 0%;
+
     right: 0;
     left: auto;
-    translate: 0;
   }
 }
 
