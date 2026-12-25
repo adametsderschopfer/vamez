@@ -8,6 +8,7 @@ export function usePersonalProjects({ featuredOnly = false } = {}) {
         'key',
         'company',
         'title',
+        'summary',
         'description',
         'preview',
         'logo',

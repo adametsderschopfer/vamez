@@ -1,0 +1,23 @@
+{
+  "key": "dalekie",
+  "company": "personal",
+  "featured": true,
+  "order": 2,
+  "title": "Далекие",
+  "summary": "Студия, где мы создаём собственные мобильные приложения.",
+  "description": "В студии «Далекие» мы придумываем, разрабатываем и выпускаем свои мобильные приложения.",
+  "stack": ["Nuxt", "Vue", "TypeScript"],
+  "url": "https://dalekiestudio.ru/",
+  "logo": {
+    "src": "/images/projects/dalekie.svg",
+    "width": 48,
+    "height": 48
+  },
+  "preview": {
+    "kind": "website",
+    "src": "/images/projects/dalekie.webp",
+    "width": 1280,
+    "height": 800,
+    "alt": "Главная страница студии «Далекие» с заголовком «Создаём и развиваем цифровые продукты»."
+  }
+}

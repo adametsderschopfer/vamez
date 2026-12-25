@@ -1,20 +1,18 @@
 <script setup lang="ts">
+import ProjectCardLink from './ProjectCardLink.vue'
+
 defineProps<{ href?: string }>()
 </script>
 
 <template>
-  <component
-    :is="href ? 'a' : 'article'"
-    class="project-card-frame"
-    v-bind="href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {}"
-  >
+  <ProjectCardLink :href="href" class="project-card-frame">
     <div class="project-card-frame__visual">
       <slot name="visual" />
     </div>
     <div v-if="$slots.default" class="project-card-frame__body">
       <slot />
     </div>
-  </component>
+  </ProjectCardLink>
 </template>
 
 <style scoped>

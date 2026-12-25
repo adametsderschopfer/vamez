@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import type { ArticleSummary } from '@/composables/useArticles'
-import UpcomingCard from '@/components/UpcomingCard.vue'
 import ArticleMeta from './ArticleMeta.vue'
 import ArticleCover from './ArticleCover.vue'
+import UpcomingArticleCard from './UpcomingArticleCard.vue'
 
 defineProps<{ article?: ArticleSummary }>()
-const { t } = useI18n()
 </script>
 
 <template>
@@ -17,7 +16,7 @@ const { t } = useI18n()
     <h3 class="articles-card__title">{{ article.title }}</h3>
     <p v-if="article.description" class="articles-card__description">{{ article.description }}</p>
   </NuxtLink>
-  <UpcomingCard v-else>{{ t('articles.upcoming') }}</UpcomingCard>
+  <UpcomingArticleCard v-else />
 </template>
 
 <style scoped>

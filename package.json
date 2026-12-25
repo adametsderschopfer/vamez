@@ -19,25 +19,26 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "@nuxt/content": "^3.16.2",
-    "@nuxtjs/i18n": "^10.6.0",
+    "@nuxt/content": "^3.17.1",
+    "@nuxtjs/i18n": "^10.8.0",
     "lucide-vue-next": "^1.0.0",
-    "nuxt": "^4.5.2",
-    "vue": "^3.5.43",
-    "vue-router": "^5.3.1"
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.7"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
-    "eslint": "^10.11.0",
-    "eslint-config-prettier": "^10.1.8",
-    "postcss-html": "^2.0.0",
-    "prettier": "^3.9.9",
-    "sharp": "^0.35.5",
-    "stylelint": "^17.15.0",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "postcss-html": "^2.0.1",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "stylelint": "^18.3.0",
     "stylelint-config-html": "^2.0.0",
-    "stylelint-config-recess-order": "^7.8.0",
-    "stylelint-config-standard": "^40.0.0",
+    "stylelint-config-recess-order": "^7.10.2",
+    "stylelint-config-standard": "^41.1.0",
     "typescript": "~6.0.3",
-    "vue-tsc": "^3.3.11"
+    "vue-tsc": "^3.4.4"
   }
 }

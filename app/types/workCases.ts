@@ -9,6 +9,7 @@ export type ProjectSummary = Pick<
   | 'key'
   | 'company'
   | 'title'
+  | 'summary'
   | 'description'
   | 'preview'
   | 'logo'

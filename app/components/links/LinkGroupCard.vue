@@ -296,13 +296,13 @@ function linkLabel(link: LinkGroup['links'][number]) {
 
 .link-group__more {
   display: flex;
-  overflow-anchor: none;
   gap: 0.375rem;
   align-items: center;
   justify-content: center;
   width: calc(100% - 2 * var(--group-gutter));
   min-height: 2.75rem;
   margin: calc(var(--group-gutter) / 2) auto var(--group-gutter);
+  overflow-anchor: none;
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--accent);

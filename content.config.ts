@@ -120,6 +120,7 @@ export default defineContentConfig({
         order: z.number().int().nonnegative(),
         title: z.string(),
         label: z.string().optional(),
+        summary: z.string().trim().min(1).optional(),
         description: z.string(),
         sections: z
           .array(

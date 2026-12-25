@@ -3,8 +3,8 @@ import HomeHeader from '@/components/home/HomeHeader.vue'
 import HomeHeroSection from '@/components/home/HomeHeroSection.vue'
 import HomePersonalProjectsSection from '@/components/home/HomePersonalProjectsSection.vue'
 import HomeContactSection from '@/components/home/HomeContactSection.vue'
-import HomeArticleSlider from '@/components/home/HomeArticleSlider.vue'
 import HomeAboutSection from '@/components/home/HomeAboutSection.vue'
+import HomeArticleSlider from '@/components/home/HomeArticleSlider.vue'
 import HomeFooter from '@/components/home/HomeFooter.vue'
 import { vScrollReveal } from '@/directives/scrollReveal'
 </script>
@@ -16,8 +16,8 @@ import { vScrollReveal } from '@/directives/scrollReveal'
       <HomeHeroSection />
       <HomePersonalProjectsSection />
       <HomeContactSection />
-      <HomeArticleSlider />
       <HomeAboutSection />
+      <HomeArticleSlider />
     </main>
     <HomeFooter v-scroll-reveal />
   </div>

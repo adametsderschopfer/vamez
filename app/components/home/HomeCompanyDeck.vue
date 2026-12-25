@@ -81,8 +81,8 @@ const cards = computed(() =>
   position: relative;
   min-width: 0;
   padding-bottom: 1rem;
-  scroll-margin-top: 1rem;
   overflow-anchor: none;
+  scroll-margin-top: 1rem;
   isolation: isolate;
 }
 

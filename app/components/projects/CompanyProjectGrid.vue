@@ -50,9 +50,9 @@ async function showMore(event: MouseEvent) {
 .company-projects__more {
   --button-ink: var(--accent);
 
-  overflow-anchor: none;
   width: 100%;
   margin-top: var(--gallery-gap);
+  overflow-anchor: none;
 }
 
 .company-projects__grid {

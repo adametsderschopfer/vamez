@@ -57,7 +57,7 @@ const socials = [
       rel="noopener noreferrer"
     >
       <span class="home-social-icons__icon">
-        <component :is="social.icon" :size="22" :stroke-width="1.8" aria-hidden="true" />
+        <component :is="social.icon" :stroke-width="1.8" aria-hidden="true" />
       </span>
       {{ social.name }}
     </a>
@@ -104,15 +104,14 @@ const socials = [
   flex-wrap: wrap;
   gap: 0.75rem 0.25rem;
   justify-content: space-between;
-  max-width: 22rem;
   container-type: inline-size;
 }
 
 .home-social-icons__link {
   display: grid;
-  gap: 0.375rem;
+  gap: clamp(0.375rem, 1.8cqi, 0.5rem);
   justify-items: center;
-  font-size: clamp(0.6875rem, 4cqi, 0.8125rem);
+  font-size: clamp(0.6875rem, 3.4cqi, 0.9375rem);
   font-weight: 550;
   color: var(--muted);
   letter-spacing: -0.02em;
@@ -123,12 +122,17 @@ const socials = [
 .home-social-icons__icon {
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: clamp(2.75rem, 14.5cqi, 3.625rem);
+  aspect-ratio: 1;
   color: var(--social-color);
   background: var(--surface);
   border-radius: 50%;
   transition: background-color var(--motion-fast) ease;
+}
+
+.home-social-icons__icon svg {
+  width: 50%;
+  height: 50%;
 }
 
 .home-social-icons__link:is(:hover, :focus-visible) {

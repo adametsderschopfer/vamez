@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import UpcomingCard from '@/components/UpcomingCard.vue'
 
+defineProps<{ compact?: boolean }>()
+
 const { t } = useI18n()
 </script>
 
 <template>
-  <UpcomingCard class="upcoming-project">
-    <svg class="upcoming-project__shapes" viewBox="0 0 240 112" fill="none" aria-hidden="true">
+  <UpcomingCard class="upcoming-project" :class="{ 'upcoming-project--compact': compact }">
+    <svg viewBox="0 0 240 112" fill="none" aria-hidden="true">
       <circle cx="55" cy="54" r="37" fill="currentColor" fill-opacity=".16" />
       <circle cx="55" cy="54" r="37" stroke="currentColor" />
       <path d="M142 14 190 98H94Z" fill="currentColor" fill-opacity=".09" stroke="currentColor" />
@@ -26,14 +28,19 @@ const { t } = useI18n()
 
 <style scoped>
 .upcoming-project {
-  gap: 0.75rem;
   min-height: 12rem;
   font-size: var(--font-size-label);
   line-height: 1.4;
   border-radius: min(var(--card-radius), 1.75rem);
 }
 
-.upcoming-project__shapes {
-  width: min(70%, 8rem);
+.upcoming-project--compact {
+  --upcoming-icon-size: 5.5rem;
+
+  gap: 0.5rem;
+  min-height: 7.5rem;
+  padding: 0.75rem;
+  font-size: var(--font-size-meta);
+  border-radius: min(var(--card-radius), 1.375rem);
 }
 </style>

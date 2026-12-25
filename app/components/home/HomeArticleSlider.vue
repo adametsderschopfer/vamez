@@ -107,7 +107,7 @@ onBeforeUnmount(() => resize?.disconnect())
   --slide-gap: clamp(0.875rem, 1.8vw, 2rem);
   --slide-duration: 460ms;
 
-  padding-block: var(--section-gap);
+  padding-bottom: var(--section-gap);
 }
 
 .home-articles__heading,
